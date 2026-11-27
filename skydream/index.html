@@ -2,658 +2,818 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sky Dream — Lot paralotnią w tandemie pod Łodzią · 250 zł</title>
-<meta name="description" content="Lot paralotnią w tandemie z pilotem w Tuszynie, 20 km od Łodzi. Start za wyciągarką na ok. 400 m. 250 zł. Voucher prezentowy na e-mail.">
+<meta name="description" content="Lot paralotnią w tandemie z pilotem w Tuszynie, 25 min od Łodzi. Start za wyciągarką na ok. 400 m. 250 zł. Voucher prezentowy na e-mail.">
 <meta property="og:title" content="Sky Dream — poleć 400 m nad Tuszynem za 250 zł">
-<meta property="og:description" content="Tandem z pilotem, bez doświadczenia. Voucher prezentowy na e-mail.">
 <meta property="og:image" content="img/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<!-- TODO przed startem reklam: wklej tutaj Google Tag (gtag.js / GTM) i Meta Pixel. Zdarzenia: lead_whatsapp, click_call, click_whatsapp (patrz window.dataLayer w skrypcie na dole). -->
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--
+  PROTOTYP. Dane oznaczone „przykład” lub * są wymyślone na potrzeby makiety:
+  imię pilota, staż, liczba lotów, ocena Google, opinie, ceny dodatków, ważność vouchera, godziny, regulamin odwołań.
+  Ilustracje (data-scene) i karty wideo to zaślepki — podmień na prawdziwe zdjęcia i filmy z lotów.
+  TODO: Google Tag + Meta Pixel. Zdarzenia w dataLayer: lead_whatsapp, click_call, click_whatsapp.
+-->
 <style>
+/* Layout: dzienne niebo. Jasne pasy, jeden ciemny pas „horyzontu” (pilot), cały żółty pas vouchera, niebieski finał. */
 :root{
-  --bg:#050a17; --bg2:#081127; --surface:#0c1730; --surface2:#101e3d;
-  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
-  --text:#eef3ff; --muted:#93a3c4; --dim:#5f6f92;
-  --sky:#4fb3ff; --sky2:#8fd8ff; --violet:#7b8cff;
-  --sun:#ffc928; --sun2:#ffb000; --ink:#062c58;
-  --r:20px; --r-sm:12px;
-  --f-head:'Sora',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
+  color-scheme:light;
+  --paper:#f6fafd;
+  --white:#ffffff;
+  --sky-50:#e4f2fc;
+  --sky-100:#c9e5f8;
+  --sky:#1e8fe1;
+  --sky-deep:#0b5fa5;
+  --ink:#0e2238;
+  --ink-2:#4a5f78;
+  --ink-3:#7f91a6;
+  --ink-soft:#a9bbd0;
+  --ink-card:#152f4d;
+  --ink-line:#23466d;
+  --sun:#ffc928;
+  --sun-deep:#f2a900;
+  --sun-soft:#fff3c9;
+  --coral:#ff7a59;
+  --line:#dbe7f1;
+  --r:22px;
+  --f-display:'Unbounded','Arial Black',system-ui,sans-serif;
+  --f-body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-.eyebrow{font:500 12px/1.4 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--sky)}
-.eyebrow::before{content:"";display:inline-block;width:18px;height:1px;background:currentColor;vertical-align:middle;margin-right:10px;opacity:.7}
-h1,h2,h3{font-family:var(--f-head);letter-spacing:-.025em;margin:0}
-h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;font-weight:700;margin:14px 0 18px}
-h3{font-size:20px;font-weight:600;line-height:1.25}
-.grad{background:linear-gradient(90deg,var(--sky),var(--sky2) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sunt{color:var(--sun)}
-.lead{color:var(--muted);font-size:18px;max-width:640px}
-section{padding:110px 0;position:relative}
-.sec-head{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
-.sec-head p{color:var(--muted);margin:0}
-.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(28px,3.8vw,46px);line-height:1.08;font-weight:700;margin:12px 0 16px}
+h3{font-size:19px;line-height:1.25;font-weight:600}
+p{margin:0}
+.lead{font-size:19px;color:var(--ink-2);max-width:620px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:800 13px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--sky-deep)}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px var(--sun-soft)}
+.hl{background:linear-gradient(transparent 62%,var(--sun) 62%,var(--sun) 92%,transparent 92%);padding:0 .08em}
+.sky-t{color:var(--sky)}
+section{padding-block:96px;position:relative}
+.head{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:end;margin-bottom:48px}
+.head>*{min-width:0}
+.head p{color:var(--ink-2)}
+.ex{display:inline-block;font:800 10px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--coral);border:1px solid currentColor;border-radius:6px;padding:4px 6px;vertical-align:middle}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;border-radius:999px;padding:16px 28px;font:600 15px/1 var(--f-body);transition:transform .2s,box-shadow .2s,background .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;border-radius:16px;padding:17px 26px;font:800 16px/1 var(--f-body);transition:transform .18s,box-shadow .18s,background .18s,border-color .18s}
 .btn:hover{transform:translateY(-2px)}
-.btn-sun{background:var(--sun);color:var(--ink);box-shadow:0 10px 30px rgba(255,201,40,.25)}
-.btn-sun:hover{box-shadow:0 14px 40px rgba(255,201,40,.4)}
-.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line2)}
-.btn-ghost:hover{border-color:var(--sky)}
-.btn-sky{background:linear-gradient(90deg,#3a8dff,#6a7dff);color:#fff;box-shadow:0 10px 30px rgba(74,140,255,.3)}
-.arrow{transition:transform .2s}.btn:hover .arrow{transform:translateX(4px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.btn-sun{background:var(--sun);color:var(--ink);box-shadow:0 6px 0 var(--sun-deep),0 14px 30px rgba(242,169,0,.28)}
+.btn-sun:hover{box-shadow:0 8px 0 var(--sun-deep),0 18px 36px rgba(242,169,0,.35)}
+.btn-sun:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sun-deep)}
+.btn-line{background:var(--white);color:var(--ink);border:2px solid var(--sky-100)}
+.btn-line:hover{border-color:var(--sky)}
+.btn-ink{background:var(--ink);color:var(--white)}
 
-/* top + nav */
-.topbar{background:linear-gradient(90deg,#0e2a66,#1b3d8f 50%,#0e2a66);text-align:center;padding:9px 16px;font:500 13px/1.4 var(--f-mono);letter-spacing:.06em}
-.topbar b{color:var(--sun)}
-nav{position:sticky;top:0;z-index:50;background:rgba(5,10,23,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
-.logo{display:flex;align-items:center;gap:12px}
-.logo-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--sky),var(--violet));display:grid;place-items:center;font-size:19px}
-.logo b{font:800 17px/1 var(--f-head);letter-spacing:.02em;display:block}
-.logo small{font:500 9px/1 var(--f-mono);letter-spacing:.22em;color:var(--dim);display:block;margin-top:5px}
-.navlinks{display:flex;gap:28px;font-size:14px;color:var(--muted)}
-.navlinks a:hover{color:var(--text)}
-.navcta{display:flex;gap:10px}
-.navcta .btn{padding:12px 20px;font-size:14px}
+/* scenes (zaślepki ilustracji) */
+.scene{position:relative;overflow:hidden;background:var(--sky-100)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.topbar{background:var(--sun);color:var(--ink);text-align:center;padding:10px 16px;font-weight:600;font-size:14px}
+.topbar a{text-decoration:underline;text-underline-offset:3px;font-weight:800}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:70;background:var(--white)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.logo{display:flex;align-items:center;gap:11px}
+.logo svg{flex:none}
+.logo b{font:800 18px/1 var(--f-display);letter-spacing:-.01em}
+.logo b span{color:var(--sky)}
+.logo small{display:block;font-size:11px;color:var(--ink-3);font-weight:700;margin-top:4px;letter-spacing:.04em}
+.navlinks{display:flex;gap:24px;font-weight:600;font-size:15px;color:var(--ink-2)}
+.navlinks a:hover{color:var(--sky)}
+.navcta{display:flex;gap:14px;align-items:center}
+.navcta .btn{padding:13px 18px;font-size:15px;border-radius:13px}
+.navtel{font-weight:800;font-size:15px}
 
 /* hero */
-.hero{padding:70px 0 90px;overflow:hidden;position:relative}
-.hero::before{content:"";position:absolute;inset:-200px -10% auto auto;width:900px;height:900px;background:radial-gradient(circle,rgba(79,179,255,.18),transparent 60%);pointer-events:none}
-.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 30% 40%,#000 10%,transparent 65%);opacity:.5;pointer-events:none}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative;z-index:1}
-.hero .wrap>*,.sec-head>*,.order>*,.faq>*,.voucher-box>*,.reviews-top>*{min-width:0}
-h1,h2{overflow-wrap:break-word}
-.hero h1{font-size:clamp(40px,6vw,76px);line-height:1;font-weight:800;margin:22px 0 24px}
-.hero .lead{margin:0 0 34px}
-.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
-.hero-note{margin-top:26px;display:flex;gap:22px;flex-wrap:wrap}
-.hero-note span{font:500 12px/1.4 var(--f-mono);letter-spacing:.08em;color:var(--muted)}
-.hero-note span::before{content:"●";color:var(--sky);margin-right:8px;font-size:9px;vertical-align:2px}
-.hero-visual{position:relative}
-.hero-img{border-radius:28px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 40px 100px rgba(0,0,0,.55);aspect-ratio:4/4.4}
-.hero-img img{width:100%;height:100%;object-fit:cover;object-position:78% 40%}
-.chip{position:absolute;background:rgba(9,18,40,.82);backdrop-filter:blur(12px);border:1px solid var(--line2);border-radius:16px;padding:14px 18px;box-shadow:0 20px 40px rgba(0,0,0,.35);animation:float 6s ease-in-out infinite}
-.chip b{font:700 28px/1 var(--f-head);display:block}
-.chip span{font:500 10px/1.3 var(--f-mono);letter-spacing:.14em;color:var(--muted);text-transform:uppercase;display:block;margin-top:6px}
-.chip.c1{top:28px;left:-34px}.chip.c2{bottom:110px;right:-26px;animation-delay:-2s}.chip.c3{bottom:-22px;left:40px;animation-delay:-4s}
-@keyframes float{50%{transform:translateY(-10px)}}
+.hero{background:linear-gradient(180deg,var(--sky-50),var(--paper) 85%);overflow:hidden;padding-block:64px 90px}
+.cloud{position:absolute;border-radius:999px;background:var(--white);opacity:.85;pointer-events:none}
+.cloud::before,.cloud::after{content:"";position:absolute;background:var(--white);border-radius:50%}
+.cl1{width:220px;height:60px;top:70px;left:-40px;animation:drift 40s ease-in-out infinite}
+.cl1::before{width:100px;height:100px;top:-46px;left:40px}.cl1::after{width:70px;height:70px;top:-30px;left:120px}
+.cl2{width:160px;height:44px;top:40px;right:38%;opacity:.6;animation:drift 55s ease-in-out infinite reverse}
+.cl2::before{width:70px;height:70px;top:-32px;left:30px}.cl2::after{width:50px;height:50px;top:-20px;left:85px}
+@keyframes drift{50%{transform:translateX(60px)}}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero .wrap>*{min-width:0}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 7px;font-weight:600;font-size:14px;color:var(--ink-2);box-shadow:0 4px 14px rgba(14,34,56,.06)}
+.pill i{font-style:normal;background:var(--coral);color:var(--white);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
+.hero h1{font-size:clamp(36px,5.2vw,66px);line-height:1.03;font-weight:800;margin:22px 0}
+.hero .lead{margin-bottom:32px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.trust{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;align-items:center}
+.trust div{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-2);line-height:1.3}
+.trust b{display:block;color:var(--ink);font-size:16px}
+.trust .stars{color:var(--sun-deep);font-size:16px;letter-spacing:1px}
+.trust .em{font-size:26px}
+.hero-vis{position:relative;padding:20px 10px 30px}
+.window{border-radius:200px 200px 32px 32px;overflow:hidden;aspect-ratio:4/4.6;border:8px solid var(--white);box-shadow:0 30px 70px rgba(14,58,100,.22);max-width:100%}
+.window img{width:100%;height:100%;object-fit:cover;object-position:78% 38%}
+.alti{position:absolute;left:-18px;bottom:60px;background:var(--white);border-radius:20px;padding:16px 18px;box-shadow:0 18px 40px rgba(14,34,56,.16);display:flex;gap:14px;align-items:center}
+.gauge{width:56px;height:56px;border-radius:50%;background:conic-gradient(var(--sky) 0 0%,var(--sky-50) 0% 100%);display:grid;place-items:center}
+.gauge::after{content:"";width:40px;height:40px;border-radius:50%;background:var(--white)}
+.alti small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase}
+.alti b{font:800 28px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.tag-price{position:absolute;right:-6px;top:56px;background:var(--sun);border-radius:20px;padding:14px 18px;box-shadow:0 18px 40px rgba(242,169,0,.35);transform:rotate(4deg)}
+.tag-price small{display:block;font-weight:800;font-size:12px}
+.tag-price b{font:800 30px/1 var(--f-display)}
+.tag-live{position:absolute;right:20px;bottom:0;background:var(--ink);color:var(--white);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center}
+.tag-live::before{content:"";width:8px;height:8px;border-radius:50%;background:#45d38a;box-shadow:0 0 0 4px rgba(69,211,138,.25)}
 
-/* ticker */
-.ticker{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:16px 0}
-.ticker-track{display:flex;gap:46px;white-space:nowrap;width:max-content;animation:tick 38s linear infinite}
-.ticker span{font:500 13px/1 var(--f-mono);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
-.ticker span::before{content:"✦";color:var(--sun);margin-right:14px}
-@keyframes tick{to{transform:translateX(-50%)}}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-40px;position:relative;z-index:2}
+.fact{background:var(--white);border-radius:var(--r);padding:24px;box-shadow:0 10px 30px rgba(14,34,56,.07)}
+.fact b{display:block;font:800 30px/1 var(--f-display);color:var(--sky-deep);font-variant-numeric:tabular-nums}
+.fact span{display:block;margin-top:8px;color:var(--ink-2);font-size:15px}
 
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
-.stat{padding:30px 28px;border-right:1px solid var(--line)}
-.stat:last-child{border:0}
-.stat b{font:700 clamp(34px,4vw,48px)/1 var(--f-head);letter-spacing:-.03em;display:block}
-.stat span{display:block;margin-top:12px;font:500 11px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+/* reels */
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.reel{position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;box-shadow:0 20px 40px rgba(14,34,56,.14);color:var(--white);display:block;max-width:100%}
+.reel .scene,.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,34,56,0) 45%,rgba(14,34,56,.75))}
+.reel .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;transition:transform .2s}
+.reel:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+.reel .cap{position:absolute;left:16px;right:16px;bottom:16px;z-index:2}
+.reel .cap b{display:block;font:700 16px/1.25 var(--f-display)}
+.reel .cap span{font-size:13px;opacity:.85}
+.reel .dur{position:absolute;top:14px;left:14px;z-index:2;background:rgba(14,34,56,.6);border-radius:8px;padding:4px 8px;font-size:12px;font-weight:800}
+.reel .ph{position:absolute;top:14px;right:14px;z-index:2}
+.reel .ph .ex{color:var(--white);border-color:rgba(255,255,255,.7)}
+
+/* timeline */
+.flight{display:grid;grid-template-columns:110px 1fr}
+.alt-axis{position:relative;border-right:2px dashed var(--sky-100)}
+.alt-axis span{position:absolute;right:14px;font-weight:800;font-size:13px;color:var(--ink-3);transform:translateY(-50%)}
+.moments{display:grid;gap:14px;padding-left:28px}
+.moment{display:grid;grid-template-columns:110px 1fr;gap:22px;background:var(--white);border-radius:18px;padding:22px 24px;border:1px solid var(--line);position:relative}
+.moment::before{content:"";position:absolute;left:-37px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--sun);border:3px solid var(--white);box-shadow:0 0 0 2px var(--sun-deep)}
+.moment .t{font:700 15px/1.2 var(--f-display);color:var(--sky)}
+.moment .t small{display:block;font:700 13px/1.4 var(--f-body);color:var(--ink-3);margin-top:6px}
+.moment p{color:var(--ink-2);margin-top:6px}
 
 /* compare */
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.cmp{border:1px solid var(--line);border-radius:var(--r);padding:36px;background:var(--surface)}
-.cmp.us{background:linear-gradient(160deg,#10275a,#0b1835 60%);border-color:rgba(79,179,255,.35);position:relative;overflow:hidden}
-.cmp.us::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,201,40,.25),transparent 70%)}
-.cmp .price{font:800 64px/1 var(--f-head);letter-spacing:-.04em;margin:18px 0 6px}
-.cmp.them .price{color:var(--dim);font-size:48px}
-.cmp ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px;color:var(--muted)}
-.cmp li{padding-left:28px;position:relative}
-.cmp li::before{content:"";position:absolute;left:0;top:9px;width:14px;height:2px;background:var(--dim)}
-.cmp.us li::before{content:"✓";background:none;top:0;color:var(--sun);font-weight:700}
-.cmp.us li{color:var(--text)}
-.footnote{margin-top:18px;font-size:13px;color:var(--dim)}
-
-/* steps */
-.steps{display:grid;gap:0;border-top:1px solid var(--line)}
-.step{display:grid;grid-template-columns:90px 1fr 1.3fr;gap:30px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start;transition:background .2s}
-.step:hover{background:linear-gradient(90deg,rgba(79,179,255,.05),transparent)}
-.step .n{font:500 13px/1 var(--f-mono);color:var(--sky);letter-spacing:.12em;padding-top:6px}
-.step h3{font-size:24px}
-.step p{margin:0;color:var(--muted)}
+.cmp{background:var(--white);border-radius:28px;padding:40px;border:1px solid var(--line)}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:center}
+.bar .lbl b{display:block;font-weight:800}
+.bar .lbl span{font-size:14px;color:var(--ink-3)}
+.track{background:var(--sky-50);border-radius:12px;height:46px}
+.fill{height:100%;border-radius:12px;background:var(--sky-100);display:flex;align-items:center;padding-left:14px;font-weight:800;font-size:15px;white-space:nowrap}
+.bar.us .fill{background:var(--sun)}
+.bar.us .lbl b{color:var(--sky-deep)}
+.cmp-note{margin-top:22px;font-size:13px;color:var(--ink-3)}
 
 /* pricing */
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.plan{border:1px solid var(--line);border-radius:var(--r);padding:34px 30px;background:var(--surface);display:flex;flex-direction:column;position:relative;transition:transform .25s,border-color .25s}
-.plan:hover{transform:translateY(-4px);border-color:var(--line2)}
-.plan.hot{border-color:var(--sun);background:linear-gradient(180deg,#13254d,var(--surface) 70%)}
-.badge{position:absolute;top:-13px;left:30px;background:var(--sun);color:var(--ink);font:600 11px/1 var(--f-mono);letter-spacing:.12em;padding:7px 12px;border-radius:999px;text-transform:uppercase}
-.plan .tag{font:500 11px/1 var(--f-mono);letter-spacing:.16em;color:var(--sky);text-transform:uppercase}
-.plan h3{font-size:24px;margin:14px 0 6px}
-.plan .p{font:800 52px/1 var(--f-head);letter-spacing:-.04em;margin:18px 0 4px}
-.plan .p small{font:500 16px var(--f-body);color:var(--muted);letter-spacing:0}
-.plan .per{font:500 11px/1.4 var(--f-mono);color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
-.plan ul{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:11px;color:var(--muted);font-size:15px;flex:1}
-.plan li::before{content:"—";color:var(--sky);margin-right:10px}
-.plan .btn{justify-content:center}
-.addons{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.addon{border:1px dashed var(--line2);border-radius:var(--r-sm);padding:20px 22px;display:flex;gap:16px;align-items:center}
-.addon i{font-style:normal;font-size:26px}
-.addon b{display:block;font-weight:600}
-.addon span{font-size:14px;color:var(--muted)}
+.plan{background:var(--white);border:2px solid var(--line);border-radius:26px;padding:32px 28px;display:flex;flex-direction:column;position:relative}
+.plan.hot{border-color:var(--sun);box-shadow:0 24px 50px rgba(242,169,0,.18)}
+.ribbon{position:absolute;top:-15px;left:26px;background:var(--coral);color:var(--white);font-weight:800;font-size:13px;padding:7px 14px;border-radius:999px}
+.plan .nm{font-weight:800;color:var(--sky-deep);font-size:15px}
+.plan h3{margin:10px 0 0;font-size:21px}
+.plan .p{font:800 48px/1 var(--f-display);margin:22px 0 4px;letter-spacing:-.03em}
+.plan .p small{font:700 18px var(--f-body);letter-spacing:0}
+.plan .per{color:var(--ink-3);font-size:14px}
+.plan ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px;flex:1;color:var(--ink-2);font-size:16px}
+.plan li{padding-left:28px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--sky-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231e8fe1' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat}
+.addons{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.addon{background:var(--sky-50);border-radius:18px;padding:18px 20px}
+.addon .top{display:flex;justify-content:space-between;gap:10px;font-weight:800}
+.addon .top em{font-style:normal;color:var(--sky-deep);white-space:nowrap}
+.addon span{display:block;font-size:14px;color:var(--ink-2);margin-top:4px}
 
 /* voucher */
-.voucher-box{border-radius:28px;border:1px solid rgba(79,179,255,.25);background:radial-gradient(circle at 85% 10%,rgba(123,140,255,.22),transparent 45%),linear-gradient(160deg,#0f2250,#08122a 65%);padding:64px;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;overflow:hidden}
-.occ{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 32px}
-.occ span{border:1px solid var(--line2);border-radius:999px;padding:9px 16px;font-size:14px;color:var(--muted)}
-.vrules{display:grid;gap:14px;margin:0 0 34px;padding:0;list-style:none}
-.vrules li{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:start;color:var(--muted)}
-.vrules li b{color:var(--text);font-weight:600}
-.vrules .k{font:500 12px/1 var(--f-mono);color:var(--sun);border:1px solid rgba(255,201,40,.35);border-radius:8px;height:32px;display:grid;place-items:center}
-.vcard{position:relative;aspect-ratio:1.6/1;border-radius:22px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5);transform:rotate(-4deg);border:1px solid rgba(255,255,255,.18)}
-.vcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.1)}
-.vcard::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(6,20,50,.92) 30%,rgba(6,20,50,.2));z-index:1}
-.vcard .in{position:relative;z-index:2;padding:28px;height:100%;display:flex;flex-direction:column;justify-content:space-between}
-.vcard .t{font:500 10px/1 var(--f-mono);letter-spacing:.22em;color:var(--sun)}
-.vcard .h{font:800 30px/1.05 var(--f-head);letter-spacing:-.02em;margin-top:10px}
-.vcard .f{display:flex;justify-content:space-between;align-items:end;font:500 10px/1.5 var(--f-mono);letter-spacing:.14em;color:var(--muted)}
-.vcard .f b{font:800 26px/1 var(--f-head);color:var(--text);letter-spacing:-.02em}
-.vcard2{position:absolute;inset:auto -30px -40px auto;width:70%;aspect-ratio:1.6/1;border-radius:22px;background:linear-gradient(135deg,var(--sun),var(--sun2));transform:rotate(7deg);z-index:-1;opacity:.9}
-.vwrap{position:relative;z-index:0;padding:30px}
+.vband{background:var(--sun);overflow:hidden}
+.vband::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%)}
+.vband .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;position:relative}
+.vband .wrap>*{min-width:0}
+.vband .kicker{color:var(--ink)}
+.vband .kicker::before{background:var(--white);box-shadow:0 0 0 4px rgba(255,255,255,.4)}
+.vband .lead{color:#3d3a2a}
+.occ{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.occ span{background:rgba(255,255,255,.6);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+.vlist{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:10px}
+.vlist li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.vlist li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:8px;background:var(--ink);color:var(--sun);display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:2px}
+.ticket{background:var(--white);border-radius:24px;box-shadow:0 30px 60px rgba(120,80,0,.25);transform:rotate(-3deg);display:grid;grid-template-columns:1fr 120px;overflow:hidden;max-width:100%}
+.ticket .main{padding:26px}
+.ticket .main small{font-weight:800;font-size:11px;letter-spacing:.14em;color:var(--sky);text-transform:uppercase}
+.ticket .main h3{font:800 24px/1.1 var(--f-display);margin:10px 0 14px}
+.ticket .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;color:var(--ink-3)}
+.ticket .row b{display:block;color:var(--ink);font-size:15px}
+.ticket .stub{background:var(--sky);color:var(--white);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border-left:3px dashed var(--white);padding:12px}
+.ticket .stub b{font:800 28px/1 var(--f-display)}
+.ticket .stub span{font-size:12px;font-weight:700;margin-top:6px}
+.ticket-photo{height:150px;border-radius:20px;overflow:hidden;margin-top:18px;transform:rotate(2deg);box-shadow:0 20px 40px rgba(120,80,0,.2);max-width:100%}
+.ticket-photo img{width:100%;height:100%;object-fit:cover}
 
-/* for whom */
-.who{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.who div{background:var(--bg);padding:34px 30px;transition:background .2s}
-.who div:hover{background:var(--surface)}
-.who .n{font:500 12px/1 var(--f-mono);color:var(--dim);letter-spacing:.12em}
-.who .ico{font-size:30px;margin:18px 0 14px}
-.who p{color:var(--muted);margin:10px 0 0;font-size:15px}
+/* pilot */
+.inkband{background:var(--ink);color:var(--white)}
+.inkband .kicker{color:var(--sky-100)}
+.inkband .head p{color:var(--ink-soft)}
+.pilot{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+.pilot>*{min-width:0}
+.pilot-card{background:var(--ink-card);border-radius:26px;overflow:hidden}
+.pilot-card img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 20%}
+.pilot-card .in{padding:24px}
+.pilot-card h3{font-size:21px}
+.pilot-card p{color:var(--ink-soft);margin-top:8px;font-size:15px}
+.creds{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cred{border:1px solid var(--ink-line);border-radius:20px;padding:22px}
+.cred .ic{width:42px;height:42px;border-radius:12px;background:#1b3c63;display:grid;place-items:center;margin-bottom:14px;font-size:20px}
+.cred b{display:block;font-size:17px}
+.cred span{display:block;color:var(--ink-soft);font-size:15px;margin-top:6px}
+.bignums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.bignums div{background:var(--ink-card);border-radius:20px;padding:20px}
+.bignums b{display:block;font:800 32px/1 var(--f-display);color:var(--sun);font-variant-numeric:tabular-nums}
+.bignums span{display:block;color:var(--ink-soft);font-size:14px;margin-top:8px}
 
-/* safety */
-.safety{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.panel{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:36px}
-.req{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:0}
-.req li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--muted)}
-.req li:last-child{border:0}
-.req li b{color:var(--text);font-weight:600;text-align:right}
-.pilot{display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:center;margin-top:24px}
-.pilot img{width:140px;height:170px;object-fit:cover;border-radius:16px;border:1px solid var(--line2)}
-.pilot p{color:var(--muted);margin:8px 0 0;font-size:15px}
-.weather{margin-top:20px;padding:20px 22px;border-radius:var(--r-sm);background:rgba(79,179,255,.08);border:1px solid rgba(79,179,255,.22);font-size:15px;color:var(--muted)}
-.weather b{color:var(--text)}
+/* fears */
+.fears{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.fear{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:26px 28px}
+.fear .q{font:700 18px/1.3 var(--f-display);display:flex;gap:12px;align-items:center}
+.fear .q::before{content:"?";flex:none;width:30px;height:30px;border-radius:10px;background:var(--coral);color:var(--white);display:grid;place-items:center;font-size:16px}
+.fear p{color:var(--ink-2);margin-top:12px}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:230px 230px;gap:14px}
+.gal>*{border-radius:22px;overflow:hidden;position:relative;background:var(--sky-100);min-width:0}
+.gal>*:first-child{grid-row:span 2}
+.gal img,.gal .scene{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.gal .lab{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:800;z-index:2}
+
+/* ugc strip */
+.ugc{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.ugc figure{margin:0;flex:0 0 220px;scroll-snap-align:start;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:10px 10px 14px}
+.ugc .scene,.ugc img{height:220px;border-radius:14px;width:100%;object-fit:cover;position:relative}
+.ugc figcaption{font-size:14px;color:var(--ink-2);margin-top:10px;padding:0 4px}
+.ugc figcaption b{color:var(--ink)}
+
+/* who */
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.who>div{background:var(--white);border-radius:22px;padding:26px;border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.who>div:hover{border-color:var(--sky);transform:translateY(-3px)}
+.who .e{width:48px;height:48px;border-radius:14px;background:var(--sun-soft);display:grid;place-items:center;font-size:24px;margin-bottom:16px}
+.who p{color:var(--ink-2);margin-top:8px;font-size:15px}
 
 /* reviews */
-.reviews-top{display:grid;grid-template-columns:.8fr 2fr;gap:40px;align-items:start}
-.rating b{font:800 96px/.9 var(--f-head);letter-spacing:-.05em;display:block}
-.rating .mono{color:var(--sun);margin:14px 0}
-.rating p{color:var(--muted);font-size:15px}
-.revs{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.rev{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:28px;position:relative}
-.rev .stars{color:var(--sun);letter-spacing:3px;font-size:14px}
-.rev p{margin:14px 0 20px;font-size:15px;color:#d5def2}
-.rev .who2{font:500 11px/1.4 var(--f-mono);letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
-.rev .who2 b{color:var(--text)}
-.sample{position:absolute;top:16px;right:16px;font:600 10px/1 var(--f-mono);letter-spacing:.12em;color:#1a1200;background:#ffd84d;padding:5px 8px;border-radius:6px}
+.revtop{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:36px}
+.score{display:flex;align-items:center;gap:18px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px 24px}
+.score b{font:800 48px/1 var(--f-display)}
+.score .stars{color:var(--sun-deep);font-size:20px;letter-spacing:2px}
+.score span{display:block;font-size:14px;color:var(--ink-3)}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column}
+.rev .top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--white);flex:none}
+.rev .top b{display:block;font-size:15px}
+.rev .top span{font-size:13px;color:var(--ink-3)}
+.rev .stars{color:var(--sun-deep);letter-spacing:2px;font-size:14px}
+.rev p{color:var(--ink-2);font-size:15px;margin-top:8px;flex:1}
+.rev .tagp{margin-top:16px;align-self:flex-start;background:var(--sky-50);color:var(--sky-deep);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:800}
+
+/* where */
+.where{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+.where>*{min-width:0}
+.mapcard{background:var(--sky-50);border-radius:26px;padding:26px;position:relative;overflow:hidden;min-height:340px}
+.mapcard svg{position:absolute;inset:0;width:100%;height:100%}
+.mapcard .lbl{position:relative;background:var(--white);border-radius:16px;padding:14px 18px;display:inline-block;box-shadow:0 10px 24px rgba(14,34,56,.1);max-width:100%}
+.mapcard .lbl b{display:block;font-family:var(--f-display);font-size:16px}
+.mapcard .lbl span{font-size:14px;color:var(--ink-2)}
+.mapcard .btn{position:absolute;right:22px;bottom:22px}
+.info{display:grid;gap:12px}
+.info>div{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px 22px;display:grid;grid-template-columns:110px 1fr;gap:14px}
+.info b{font-size:13px;color:var(--ink-3);font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding-top:3px}
 
 /* faq */
-.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
-details{border-bottom:1px solid var(--line);padding:22px 0}
-details:first-of-type{border-top:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font:600 18px/1.35 var(--f-head);letter-spacing:-.01em}
+.faq{display:grid;grid-template-columns:.75fr 1.25fr;gap:56px}
+.faq>*{min-width:0}
+details{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:0 24px;margin-bottom:10px}
+details[open]{border-color:var(--sky-100);background:var(--white)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-weight:800;font-size:17px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:400 26px/1 var(--f-body);color:var(--sky);transition:transform .25s}
+summary::after{content:"";flex:none;width:28px;height:28px;border-radius:9px;background:var(--sky-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231e8fe1' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .25s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--muted);margin:14px 0 0;max-width:680px}
+details p{color:var(--ink-2);padding-bottom:20px;margin-top:-4px}
 
-/* form */
-.order{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.form{border:1px solid var(--line2);border-radius:28px;background:var(--surface);padding:36px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
-.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:999px;padding:5px;margin-bottom:26px;border:1px solid var(--line)}
-.tabs button{border:0;background:none;color:var(--muted);font:600 14px var(--f-body);padding:12px;border-radius:999px;cursor:pointer}
-.tabs button.on{background:var(--sun);color:var(--ink)}
-.field{margin-bottom:16px}
-.field label{display:block;font:500 11px/1 var(--f-mono);letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:9px}
-.field input,.field select{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:15px 16px;color:var(--text);font:16px var(--f-body);outline:none;transition:border-color .2s}
-.field input:focus,.field select:focus{border-color:var(--sky)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.check{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px;margin:6px 0 20px;cursor:pointer}
-.check input{width:18px;height:18px;accent-color:var(--sun)}
-.total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);margin-bottom:18px}
-.total span{font:500 11px/1 var(--f-mono);letter-spacing:.14em;color:var(--muted)}
-.total b{font:800 34px/1 var(--f-head);letter-spacing:-.03em}
-.form .btn{width:100%;justify-content:center;padding:19px}
-.form small{display:block;text-align:center;color:var(--dim);margin-top:14px;font-size:13px}
-.hide{display:none}
-.contact-list{display:grid;gap:12px;margin-top:30px}
-.contact-list a{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--surface);transition:border-color .2s}
-.contact-list a:hover{border-color:var(--sky)}
-.contact-list i{font-style:normal;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--bg);font-size:20px}
-.contact-list b{display:block;font-weight:600}
-.contact-list span{font-size:13px;color:var(--muted)}
+/* order */
+.order{background:linear-gradient(180deg,var(--paper),var(--sky-50))}
+.order .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:start}
+.order .wrap>*{min-width:0}
+.guar{display:grid;gap:12px;margin-top:28px}
+.guar>div{display:flex;gap:14px;align-items:flex-start;background:var(--white);border-radius:16px;padding:16px 18px;border:1px solid var(--line)}
+.guar i{font-style:normal;font-size:22px;line-height:1.2}
+.guar b{display:block}
+.guar span{font-size:14px;color:var(--ink-2)}
+.form{background:var(--white);border-radius:28px;padding:34px;box-shadow:0 30px 70px rgba(14,58,100,.14);border:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--sky-50);border-radius:16px;padding:6px;margin-bottom:24px}
+.tabs button{border:0;background:none;color:var(--ink-2);font:800 15px var(--f-body);padding:13px 8px;border-radius:12px;cursor:pointer}
+.tabs button.on{background:var(--white);color:var(--ink);box-shadow:0 4px 12px rgba(14,34,56,.1)}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:800;font-size:14px;margin-bottom:7px}
+.field input,.field select{width:100%;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);font:16px var(--f-body);outline:none;transition:border-color .2s}
+.field input:focus,.field select:focus{border-color:var(--sky);background:var(--white)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row2>*{min-width:0}
+.check{display:flex;gap:10px;align-items:center;color:var(--ink-2);font-size:15px;margin:4px 0 18px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--sky)}
+.total{display:flex;justify-content:space-between;align-items:center;background:var(--sun-soft);border-radius:16px;padding:16px 20px;margin-bottom:16px}
+.total span{font-weight:800}
+.total b{font:800 30px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.form .btn{width:100%}
+.form small{display:block;text-align:center;color:var(--ink-3);margin-top:14px;font-size:14px}
+.err{color:var(--coral);font-weight:700;font-size:14px;margin:-4px 0 12px}
+.hide{display:none!important}
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.contacts a{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:800;font-size:15px}
+.contacts a span{display:block;font-size:13px;color:var(--ink-3);font-weight:600}
 
 /* final + footer */
-.final{text-align:center;padding:120px 0;background:radial-gradient(ellipse at 50% 0%,rgba(79,179,255,.2),transparent 60%)}
-.final h2{font-size:clamp(36px,6vw,72px);max-width:900px;margin:18px auto 22px}
-.final .lead{margin:0 auto 36px}
-footer{border-top:1px solid var(--line);padding:36px 0 110px;color:var(--dim);font-size:14px}
+.final{background:var(--sky);color:var(--white);text-align:center;overflow:hidden}
+.final h2{font-size:clamp(32px,5vw,60px);max-width:860px;margin:10px auto 18px}
+.final p{color:#dff0fd;max-width:560px;margin:0 auto 32px;font-size:19px}
+.final .kicker{color:var(--white)}
+.final .ctas{justify-content:center}
+.final .btn-line{background:transparent;color:var(--white);border-color:rgba(255,255,255,.55)}
+footer{background:var(--ink);color:var(--ink-soft);padding-block:40px calc(110px + env(safe-area-inset-bottom,0px));font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer a:hover{color:var(--text)}
+footer a:hover{color:var(--white)}
 
-/* floating */
-.fab{position:fixed;right:22px;bottom:22px;z-index:60;display:grid;gap:10px}
-.fab a{display:flex;align-items:center;gap:10px;background:rgba(12,23,48,.92);backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:999px;padding:11px 18px 11px 12px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.fab a i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px}
-.fab .wa i{background:#25d366}.fab .tel i{background:var(--sky)}
-.fab .main{background:var(--sun);color:var(--ink);border-color:transparent}
-.fab .main i{background:var(--ink);color:var(--sun)}
-.toast{position:fixed;left:22px;bottom:22px;z-index:60;max-width:330px;background:rgba(12,23,48,.95);backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:18px;padding:16px 42px 16px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.5);transform:translateY(160%);transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}
-.toast.show{transform:none}
-.toast .ic{width:44px;height:44px;flex:none;border-radius:12px;background:linear-gradient(135deg,var(--sun),var(--sun2));display:grid;place-items:center;font-size:22px}
-.toast b{display:block;font-size:14px}
-.toast span{font-size:13px;color:var(--muted)}
-.toast button{position:absolute;top:10px;right:10px;background:none;border:0;color:var(--dim);font-size:18px;cursor:pointer}
+.fab{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;gap:10px;align-items:center}
+.fab a{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;box-shadow:0 12px 30px rgba(14,34,56,.25)}
+.fab .wa{background:#25d366}.fab .tel{background:var(--sky)}
+.fab .main{width:auto;padding:0 22px;background:var(--sun);font-weight:800;color:var(--ink)}
 .mbar{display:none}
 
-/* reveal */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
-.rv.in{opacity:1;transform:none}
+.rv{transition:opacity .6s,transform .6s}
+.js .rv:not(.in){opacity:.001;transform:translateY(18px)}
 
-@media (max-width:980px){
-  .navlinks{display:none}
-  .hero .wrap,.sec-head,.compare,.voucher-box,.safety,.reviews-top,.faq,.order{grid-template-columns:1fr}
-  .voucher-box{padding:40px 26px;gap:30px}
-  .plans,.addons,.who,.revs{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .step{grid-template-columns:50px 1fr}.step p{grid-column:2}
-  .chip.c1{left:10px}.chip.c2{right:10px}
-  section{padding:80px 0}
-  .faq{gap:20px}
+@media (max-width:1000px){
+  .navlinks,.navtel{display:none}
+  .hero .wrap,.head,.vband .wrap,.pilot,.where,.faq,.order .wrap{grid-template-columns:1fr}
+  .plans,.revs{grid-template-columns:1fr}
+  .who,.fears,.reels{grid-template-columns:1fr 1fr}
+  .facts,.addons{grid-template-columns:1fr 1fr}
+  .bar{grid-template-columns:1fr;gap:8px}
+  .hero-vis{max-width:520px;margin:0 auto;width:100%}
 }
 @media (max-width:640px){
-  .wrap{padding:0 16px}
-  .hero h1{font-size:38px}
-  .vwrap{padding:16px 6px}.vcard .h{font-size:22px}.vcard .in{padding:20px}
-  .navcta .btn-ghost{display:none}
-  .hero{padding:40px 0 70px}
-  .hero-img{aspect-ratio:4/4}
-  .chip{padding:10px 14px}.chip b{font-size:20px}
-  .chip.c2{bottom:80px}
-  .cmp,.panel,.form{padding:26px 20px}
-  .cmp .price{font-size:52px}
-  .row2{grid-template-columns:1fr}
-  .pilot{grid-template-columns:1fr}
-  .fab,.toast{display:none}
-  .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(5,10,23,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line2)}
-  .mbar a{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:13px 6px;font-weight:600;font-size:14px;border:1px solid var(--line2)}
-  .mbar a.go{background:var(--sun);color:var(--ink);border-color:transparent}
+  section{padding-block:68px}
+  body{font-size:16px}
+  .hero{padding-block:40px 70px}
+  .alti{left:0;bottom:40px;padding:12px 14px}.alti b{font-size:22px}.gauge{width:44px;height:44px}.gauge::after{width:30px;height:30px}
+  .tag-price{right:0;top:30px;padding:10px 14px}.tag-price b{font-size:24px}
+  .who,.fears,.creds,.contacts,.row2{grid-template-columns:1fr}
+  .reels{grid-template-columns:1fr 1fr;gap:10px}.reel .cap b{font-size:14px}.reel .play{width:48px;height:48px}
+  .bignums{gap:8px}.bignums div{padding:14px}.bignums b{font-size:22px}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:220px 150px 150px}
+  .gal>*:first-child{grid-column:span 2;grid-row:auto}
+  .flight{grid-template-columns:1fr}.alt-axis{display:none}.moments{padding-left:0}.moment::before{display:none}
+  .moment{grid-template-columns:1fr;gap:6px}
+  .cmp,.form{padding:24px 18px}
+  .info>div{grid-template-columns:1fr;gap:4px}
+  .ticket{grid-template-columns:1fr 92px}.ticket .stub b{font-size:21px}.ticket .main{padding:20px}.ticket .main h3{font-size:20px}
+  .mapcard .btn{left:22px;right:22px}
+  .fab{display:none}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:var(--white);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(14,34,56,.08)}
+  .mbar a{display:flex;align-items:center;justify-content:center;border-radius:14px;padding:14px 6px;font-weight:800;font-size:15px;background:var(--sky-50)}
+  .mbar a.go{background:var(--sun)}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv:not(.in){opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
 
-<div class="topbar">🎄 PREZENT NA ŚWIĘTA: <b>VOUCHER NA LOT</b> WYSYŁAMY E-MAILEM · LOT W SEZONIE</div>
+<div class="topbar">🎄 Voucher na Święta: zamów do 22 grudnia — wyślemy na e-mail w 24 h. <a href="#rezerwacja" data-mode="voucher">Zamów voucher →</a></div>
 
 <nav>
   <div class="wrap">
-    <a href="#top" class="logo"><span class="logo-mark">🪂</span><span><b>SKY DREAM</b><small>LOTY TANDEMOWE · TUSZYN</small></span></a>
-    <div class="navlinks">
-      <a href="#lot">Lot</a><a href="#cennik">Cennik</a><a href="#voucher">Voucher</a><a href="#bezpieczenstwo">Bezpieczeństwo</a><a href="#faq">FAQ</a><a href="#kontakt">Kontakt</a>
-    </div>
+    <a href="#top" class="logo" aria-label="Sky Dream — strona główna">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#1e8fe1"/><path d="M8 17c4-6 20-6 24 0" stroke="#ffc928" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M11 17l9 12 9-12" stroke="#fff" stroke-width="1.6" fill="none"/><circle cx="20" cy="30" r="3" fill="#fff"/></svg>
+      <span><b>Sky<span>Dream</span></b><small>Loty tandemowe · Tuszyn</small></span>
+    </a>
+    <div class="navlinks"><a href="#lot">Jak to wygląda</a><a href="#filmy">Filmy</a><a href="#cennik">Cennik</a><a href="#voucher">Voucher</a><a href="#pilot">Pilot</a><a href="#opinie">Opinie</a><a href="#faq">FAQ</a></div>
     <div class="navcta">
-      <a href="#voucher" class="btn btn-ghost">🎁 Voucher</a>
+      <a class="navtel" href="tel:+48577470043" data-ev="click_call">577 470 043</a>
       <a href="#rezerwacja" class="btn btn-sun" data-mode="lot">Zarezerwuj lot</a>
     </div>
   </div>
 </nav>
 
-<!-- HERO -->
 <header class="hero" id="top">
+  <div class="cloud cl1"></div><div class="cloud cl2"></div>
   <div class="wrap">
     <div>
-      <div class="eyebrow">Tandem z pilotem · 20 km od Łodzi</div>
-      <h1>Poleć <span class="grad">400 m</span> nad Tuszynem. Bez&nbsp;doświadczenia.</h1>
-      <p class="lead">Lot paralotnią w tandemie z doświadczonym pilotem. Start za wyciągarką, około 5 minut w powietrzu i widoki, których nie zobaczysz z ziemi. Wystarczy odrobina odwagi i kilka kroków przy starcie.</p>
-      <div class="hero-ctas">
-        <a href="#rezerwacja" class="btn btn-sun" data-mode="lot">Zarezerwuj lot — 250 zł <span class="arrow">→</span></a>
-        <a href="#rezerwacja" class="btn btn-ghost" data-mode="voucher">🎁 Kup voucher na prezent</a>
+      <span class="pill"><i>Bez kursu</i> Pierwszy lot? Nie potrzebujesz doświadczenia</span>
+      <h1>Poleć <span class="hl">400 m</span> nad Tuszynem. <span class="sky-t">Za 250 zł.</span></h1>
+      <p class="lead">Lot paralotnią w tandemie z licencjonowanym pilotem, 25 minut od Łodzi. Start za wyciągarką, bez skakania z góry. Ty podziwiasz widoki, pilot zajmuje się resztą.</p>
+      <div class="ctas">
+        <a href="#rezerwacja" class="btn btn-sun" data-mode="lot">Zarezerwuj lot →</a>
+        <a href="#rezerwacja" class="btn btn-line" data-mode="voucher">🎁 Kup voucher na prezent</a>
       </div>
-      <div class="hero-note"><span>Bez doświadczenia</span><span>Nagranie lotu</span><span>Voucher na e-mail</span></div>
+      <div class="trust">
+        <div><span class="stars">★★★★★</span><span><b>4,9 w Google*</b>87 opinii</span></div>
+        <div><span class="em">🪂</span><span><b>1 500+ lotów*</b>od 2018 roku</span></div>
+        <div><span class="em">🛡️</span><span><b>OC + NNW*</b>ubezpieczenie pasażera</span></div>
+      </div>
     </div>
-    <div class="hero-visual">
-      <div class="hero-img"><img src="img/hero.jpg" alt="Lot paralotnią w tandemie z pilotem Sky Dream" fetchpriority="high"></div>
-      <div class="chip c1"><b class="grad">~400 m</b><span>wysokość startu</span></div>
-      <div class="chip c2"><b>~5 min</b><span>w powietrzu</span></div>
-      <div class="chip c3"><b class="sunt">250 zł</b><span>za osobę</span></div>
+    <div class="hero-vis">
+      <div class="window"><img src="img/hero.jpg" alt="Pasażerka i pilot Sky Dream w locie tandemowym" fetchpriority="high"></div>
+      <div class="alti" aria-label="Wysokość lotu około 400 metrów">
+        <div class="gauge" id="gauge"></div>
+        <div><small>Wysokość</small><b><span id="altNum">400</span> m</b></div>
+      </div>
+      <div class="tag-price"><small>Lot w tandemie</small><b>250 zł</b></div>
+      <div class="tag-live">Vouchery dostępne cały rok</div>
     </div>
   </div>
 </header>
 
-<div class="ticker" aria-hidden="true"><div class="ticker-track">
-  <span>Lot w tandemie z pilotem</span><span>Start za wyciągarką</span><span>Ok. 400 m nad ziemią</span><span>Nagranie lotu</span><span>Voucher prezentowy</span><span>20 km od Łodzi</span><span>Waga 40–90 kg</span><span>Bez doświadczenia</span>
-  <span>Lot w tandemie z pilotem</span><span>Start za wyciągarką</span><span>Ok. 400 m nad ziemią</span><span>Nagranie lotu</span><span>Voucher prezentowy</span><span>20 km od Łodzi</span><span>Waga 40–90 kg</span><span>Bez doświadczenia</span>
-</div></div>
+<div class="wrap">
+  <div class="facts">
+    <div class="fact rv"><b>~400 m</b><span>wysokość po starcie za wyciągarką</span></div>
+    <div class="fact rv"><b>~5 min</b><span>czystego lotu w powietrzu</span></div>
+    <div class="fact rv"><b>25 min</b><span>dojazdu z centrum Łodzi (A1)</span></div>
+    <div class="fact rv"><b>40–90 kg</b><span>waga pasażera, bez sztywnego limitu wieku</span></div>
+  </div>
+</div>
 
-<!-- STATS + COMPARE -->
-<section id="lot">
+<!-- REELS -->
+<section id="filmy">
   <div class="wrap">
-    <div class="stats rv">
-      <div class="stat"><b class="grad">400 m</b><span>wysokość po starcie</span></div>
-      <div class="stat"><b>~5 min</b><span>czysty czas lotu</span></div>
-      <div class="stat"><b class="sunt">250 zł</b><span>cena za osobę</span></div>
-      <div class="stat"><b>20 km</b><span>od centrum Łodzi</span></div>
+    <div class="head rv">
+      <div><span class="kicker">Zobacz, zanim polecisz</span><h2>Prawdziwe emocje <span class="sky-t">w 30 sekund</span></h2></div>
+      <p>Start, cisza na 400 metrach i pierwsze słowa po lądowaniu. Wszystkie filmy kręcimy kamerą na kasku pilota — taki film możesz mieć też Ty.</p>
     </div>
-
-    <div class="sec-head rv" style="margin-top:110px">
-      <div>
-        <div class="eyebrow">Dlaczego Sky Dream</div>
-        <h2>Ten sam lot. <span class="grad">Bez pośredników.</span></h2>
-      </div>
-      <p>Kupujesz bezpośrednio u nas, a nie przez serwis z voucherami. Dlatego lot w tandemie kosztuje 250 zł, a termin ustalasz z nami osobiście, przez telefon albo WhatsApp.</p>
+    <div class="reels">
+      <a class="reel rv" href="https://www.tiktok.com/@_sky_dream_pl" target="_blank" rel="noopener"><div class="scene" data-scene="launch"></div><span class="dur">0:24</span><span class="ph"><span class="ex">zaślepka</span></span><span class="play"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#0e2238"/></svg></span><span class="cap"><b>Start za wyciągarką</b><span>Kilka kroków i jesteś w górze</span></span></a>
+      <a class="reel rv" href="https://www.tiktok.com/@_sky_dream_pl" target="_blank" rel="noopener"><img src="img/hero.jpg" alt="" style="object-position:72% 45%"><span class="dur">0:31</span><span class="ph"><span class="ex">zaślepka</span></span><span class="play"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#0e2238"/></svg></span><span class="cap"><b>„Nie wierzę, że to robię!”</b><span>Reakcja Karoliny na 400 m</span></span></a>
+      <a class="reel rv" href="https://www.tiktok.com/@_sky_dream_pl" target="_blank" rel="noopener"><div class="scene" data-scene="sunset"></div><span class="dur">0:18</span><span class="ph"><span class="ex">zaślepka</span></span><span class="play"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#0e2238"/></svg></span><span class="cap"><b>Lot o zachodzie słońca</b><span>Najpiękniejsza godzina w sezonie</span></span></a>
+      <a class="reel rv" href="https://www.tiktok.com/@_sky_dream_pl" target="_blank" rel="noopener"><div class="scene" data-scene="landing"></div><span class="dur">0:27</span><span class="ph"><span class="ex">zaślepka</span></span><span class="play"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#0e2238"/></svg></span><span class="cap"><b>Lądowanie i uśmiech</b><span>Kawalerski Pawła, 4 loty</span></span></a>
     </div>
-    <div class="compare">
-      <div class="cmp them rv">
-        <div class="mono">Serwisy prezentowe · region łódzki</div>
-        <div class="price">500–799 zł</div>
-        <div class="mono">za lot za wyciągarką</div>
-        <ul>
-          <li>Prowizja pośrednika w cenie</li>
-          <li>Termin przez formularz i infolinię serwisu</li>
-          <li>Loty dalej od Łodzi</li>
-        </ul>
-      </div>
-      <div class="cmp us rv">
-        <div class="mono" style="color:var(--sun)">Sky Dream · Tuszyn</div>
-        <div class="price">250 zł</div>
-        <div class="mono">lot w tandemie z pilotem</div>
-        <ul>
-          <li>Kontakt bezpośrednio z organizatorem</li>
-          <li>Termin dopasowany do Ciebie i pogody</li>
-          <li>20 km od Łodzi, dojazd ok. 25 min</li>
-          <li>Możliwość nagrania lotu na pamiątkę</li>
-        </ul>
-      </div>
-    </div>
-    <p class="footnote">Ceny serwisów: przykładowe oferty lotów paralotnią za wyciągarką w województwie łódzkim, stan na listopad 2026.</p>
   </div>
 </section>
 
-<!-- HOW -->
-<section style="background:var(--bg2)">
+<!-- TIMELINE -->
+<section id="lot" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div>
-        <div class="eyebrow">Jak to wygląda</div>
-        <h2>Od rezerwacji do lądowania <span class="grad">w 5 krokach</span></h2>
-      </div>
-      <p>Cały lot prowadzi pilot. Ty siedzisz wygodnie w uprzęży i patrzysz. Całe spotkanie trwa dłużej niż sam lot, bo dochodzi przygotowanie i odprawa.</p>
+    <div class="head rv">
+      <div><span class="kicker">Lot minuta po minucie</span><h2>Co poczujesz <span class="sky-t">w powietrzu</span></h2></div>
+      <p>Cała przygoda trwa około godziny: przygotowanie, odprawa, lot i zdjęcia po lądowaniu. Sam lot to około 5 minut, w które zmieści się więcej emocji niż w cały weekend.</p>
     </div>
-    <div class="steps">
-      <div class="step rv"><span class="n">01</span><h3>Rezerwacja</h3><p>Wypełniasz krótki formularz albo piszesz na WhatsApp. Podajesz liczbę osób i preferowany termin.</p></div>
-      <div class="step rv"><span class="n">02</span><h3>Potwierdzenie terminu</h3><p>Kontaktujemy się z Tobą, sprawdzamy prognozę i potwierdzamy dokładne miejsce startu w rejonie Tuszyna.</p></div>
-      <div class="step rv"><span class="n">03</span><h3>Odprawa na miejscu</h3><p>Zakładasz kask i uprząż. Pilot tłumaczy, jak wygląda start: wystarczy kilka kroków.</p></div>
-      <div class="step rv"><span class="n">04</span><h3>Start za wyciągarką</h3><p>Wyciągarka płynnie wynosi paralotnię na wysokość około 400 metrów. Bez skoku, bez stresu.</p></div>
-      <div class="step rv"><span class="n">05</span><h3>Lot i lądowanie</h3><p>Około 5 minut w powietrzu, widok na okolice Tuszyna z góry. Jeśli wybierzesz nagranie, wracasz do domu z filmem.</p></div>
+    <div class="flight">
+      <div class="alt-axis" aria-hidden="true"><span style="top:4%">400 m</span><span style="top:30%">300 m</span><span style="top:55%">150 m</span><span style="top:80%">50 m</span><span style="top:97%">0 m</span></div>
+      <div class="moments">
+        <div class="moment rv"><div class="t">−30 min<small>na ziemi</small></div><div><h3>Odprawa i sprzęt</h3><p>Pilot zakłada Ci uprząż i kask, pokazuje, jak wygląda start. Możesz zadać każde pytanie — nikt się nie spieszy.</p></div></div>
+        <div class="moment rv"><div class="t">0:00<small>start</small></div><div><h3>Kilka kroków i jesteś w powietrzu</h3><p>Wyciągarka płynnie ciągnie linę, skrzydło łapie wiatr. Robisz kilka kroków — i ziemia po prostu odjeżdża w dół.</p></div></div>
+        <div class="moment rv"><div class="t">0:40<small>~400 m</small></div><div><h3>Cisza i widok</h3><p>Lina się odczepia. Zostaje szum wiatru i panorama okolic Tuszyna: lasy, pola, a przy dobrej widoczności Łódź na horyzoncie.</p></div></div>
+        <div class="moment rv"><div class="t">2:30<small>szybowanie</small></div><div><h3>Twoja chwila</h3><p>Chcesz łagodnie — lecimy spokojnie. Chcesz emocji — pilot zrobi kilka zakrętów. Ręce wolne, kamera nagrywa.</p></div></div>
+        <div class="moment rv"><div class="t">~5:00<small>lądowanie</small></div><div><h3>Miękkie lądowanie na łące</h3><p>Lądujesz na nogach albo na siedząco w uprzęży. Po wszystkim dostajesz film z lotu i zdjęcia na pamiątkę.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cmp rv">
+      <div class="head" style="margin-bottom:30px">
+        <div><span class="kicker">Co dostajesz za 250 zł</span><h2>Najtańszy sposób, żeby <span class="hl">naprawdę polecieć</span></h2></div>
+        <p>Porównaj z innymi atrakcjami „w powietrzu”. Kupujesz bezpośrednio u nas, bez prowizji serwisów z voucherami.</p>
+      </div>
+      <div class="bars">
+        <div class="bar us"><div class="lbl"><b>Sky Dream · tandem</b><span>ok. 5 min lotu, 400 m</span></div><div class="track"><div class="fill" style="width:20%">250 zł</div></div></div>
+        <div class="bar"><div class="lbl"><b>Tunel aerodynamiczny</b><span>ok. 2 min, w hali</span></div><div class="track"><div class="fill" style="width:24%">~300 zł</div></div></div>
+        <div class="bar"><div class="lbl"><b>Paralotnia przez serwis z voucherami</b><span>za wyciągarką, region łódzki</span></div><div class="track"><div class="fill" style="width:52%">500–799 zł</div></div></div>
+        <div class="bar"><div class="lbl"><b>Lot balonem</b><span>ok. 1 h, w grupie</span></div><div class="track"><div class="fill" style="width:72%">~900 zł</div></div></div>
+        <div class="bar"><div class="lbl"><b>Skok spadochronowy w tandemie</b><span>ok. 1 min spadania</span></div><div class="track"><div class="fill" style="width:100%">1 000–1 250 zł</div></div></div>
+      </div>
+      <p class="cmp-note">Ceny orientacyjne innych atrakcji w Polsce, listopad 2026*. Długość paska = cena, skala 0–1 250 zł.</p>
     </div>
   </div>
 </section>
 
 <!-- PRICING -->
-<section id="cennik">
+<section id="cennik" style="padding-top:20px">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div>
-        <div class="eyebrow">Cennik</div>
-        <h2>Jedna cena. <span class="grad">Bez gwiazdek.</span></h2>
-      </div>
-      <p>250 zł za osobę. Lecicie we dwoje albo całą grupą? Każdy leci osobno z pilotem, reszta ogląda i nagrywa z ziemi.</p>
+    <div class="head rv">
+      <div><span class="kicker">Cennik</span><h2>Jedna cena za osobę. <span class="sky-t">Bez gwiazdek.</span></h2></div>
+      <p>Każdy pasażer leci osobno z pilotem. W grupie reszta czeka na ziemi, kibicuje i nagrywa — to połowa zabawy.</p>
     </div>
     <div class="plans">
       <div class="plan rv">
-        <span class="tag">Solo</span>
-        <h3>Lot dla jednej osoby</h3>
-        <div class="p">250 <small>zł</small></div>
-        <span class="per">1 osoba · ok. 5 min lotu</span>
-        <ul><li>Lot w tandemie z pilotem</li><li>Start za wyciągarką, ok. 400 m</li><li>Kask i sprzęt w cenie</li><li>Odprawa przed lotem</li></ul>
-        <a href="#rezerwacja" class="btn btn-ghost" data-mode="lot" data-qty="1">Rezerwuję</a>
+        <span class="nm">Solo</span><h3>Lot dla jednej osoby</h3>
+        <div class="p">250 <small>zł</small></div><span class="per">1 osoba · ok. 5 min lotu</span>
+        <ul><li>Lot w tandemie z pilotem</li><li>Start za wyciągarką, ok. 400 m</li><li>Kask, uprząż i odprawa</li><li>Ubezpieczenie OC + NNW*</li></ul>
+        <a href="#rezerwacja" class="btn btn-line" data-mode="lot" data-qty="1">Rezerwuję</a>
       </div>
       <div class="plan hot rv">
-        <span class="badge">Najczęściej wybierany</span>
-        <span class="tag">Dla dwojga</span>
-        <h3>Lot dla pary lub przyjaciół</h3>
-        <div class="p">500 <small>zł</small></div>
-        <span class="per">2 osoby · każda leci z pilotem</span>
-        <ul><li>Dwa loty w tandemie, jeden termin</li><li>Jedno wspólne wspomnienie</li><li>Idealne na rocznicę lub Walentynki</li><li>Możliwy wspólny voucher na prezent</li></ul>
+        <span class="ribbon">Najczęściej wybierany</span>
+        <span class="nm">Dla dwojga</span><h3>Para lub przyjaciele</h3>
+        <div class="p">500 <small>zł</small></div><span class="per">2 osoby · jeden termin</span>
+        <ul><li>Dwa loty w tandemie jednego dnia</li><li>Nagrywacie się nawzajem z ziemi</li><li>Wspólny voucher w jednej kopercie</li><li>Idealne na rocznicę i Walentynki</li></ul>
         <a href="#rezerwacja" class="btn btn-sun" data-mode="lot" data-qty="2">Rezerwuję dla dwojga</a>
       </div>
       <div class="plan rv">
-        <span class="tag">Grupa</span>
-        <h3>Ekipa 3–4 osoby</h3>
-        <div class="p">750–1000 <small>zł</small></div>
-        <span class="per">250 zł za osobę</span>
-        <ul><li>Urodziny, wieczór kawalerski i panieński</li><li>Wszyscy w jeden dzień</li><li>Kto czeka, ten nagrywa z ziemi</li><li>Większa grupa: ustalamy indywidualnie</li></ul>
-        <a href="#rezerwacja" class="btn btn-ghost" data-mode="lot" data-qty="3">Rezerwuję dla grupy</a>
+        <span class="nm">Ekipa</span><h3>Grupa 3–6 osób</h3>
+        <div class="p">250 <small>zł / os.</small></div><span class="per">urodziny, kawalerski, panieński</span>
+        <ul><li>Wszyscy lecą jednego dnia</li><li>Termin dopasowany do grupy</li><li>Przy 5+ osobach film dla każdego gratis*</li><li>Większe grupy i firmy — indywidualnie</li></ul>
+        <a href="#rezerwacja" class="btn btn-line" data-mode="lot" data-qty="4">Rezerwuję dla grupy</a>
       </div>
     </div>
     <div class="addons">
-      <div class="addon rv"><i>📷</i><div><b>Nagranie lotu</b><span>Film z kamery — zapytaj o cenę przy rezerwacji</span></div></div>
-      <div class="addon rv"><i>✉️</i><div><b>Voucher na e-mail</b><span>Gotowy do wydruku lub wysłania</span></div></div>
-      <div class="addon rv"><i>🎀</i><div><b>Voucher drukowany</b><span>Elegancka wersja papierowa, za dopłatą</span></div></div>
+      <div class="addon rv"><div class="top">📷 Film z lotu<em>+60 zł*</em></div><span>Kamera na kasku, film w dniu lotu</span></div>
+      <div class="addon rv"><div class="top">🖼️ Zdjęcia<em>+30 zł*</em></div><span>Start i lądowanie z ziemi</span></div>
+      <div class="addon rv"><div class="top">✉️ Voucher e-mail<em>0 zł</em></div><span>PDF do wydruku w 24 h</span></div>
+      <div class="addon rv"><div class="top">🎀 W kopercie<em>+30 zł*</em></div><span>Drukowany, wysyłka lub odbiór</span></div>
     </div>
   </div>
 </section>
 
 <!-- VOUCHER -->
-<section id="voucher" style="padding-top:20px">
+<section class="vband" id="voucher">
   <div class="wrap">
-    <div class="voucher-box rv">
-      <div>
-        <div class="eyebrow" style="color:var(--sun)">Voucher prezentowy</div>
-        <h2>Prezent, o którym <span class="grad">będzie opowiadać latami</span></h2>
-        <p class="lead" style="font-size:17px">Skarpetki zapomni do wiosny. Lotu nad Tuszynem — nigdy. Voucher Sky Dream wysyłamy na e-mail, a osoba obdarowana sama wybiera termin lotu w sezonie.</p>
-        <div class="occ"><span>🎄 Święta</span><span>🎂 Urodziny</span><span>❤️ Walentynki</span><span>👨 Dzień Ojca</span><span>💍 Rocznica</span><span>🥂 Wieczór kawalerski</span></div>
-        <ul class="vrules">
-          <li><span class="k">01</span><div><b>Zamawiasz voucher</b> — formularz lub WhatsApp, ustalamy dane i formę płatności.</div></li>
-          <li><span class="k">02</span><div><b>Dostajesz go na e-mail</b> — albo w wersji drukowanej, za dopłatą.</div></li>
-          <li><span class="k">03</span><div><b>Obdarowany dzwoni i wybiera termin</b> — lot dopasowujemy do pogody.</div></li>
-        </ul>
-        <a href="#rezerwacja" class="btn btn-sun" data-mode="voucher">Zamów voucher — od 250 zł <span class="arrow">→</span></a>
+    <div class="rv">
+      <span class="kicker">Voucher prezentowy</span>
+      <h2>Prezent, o którym będzie opowiadać latami</h2>
+      <p class="lead">Skarpetki zapomni do wiosny. Lotu nad Tuszynem — nigdy. Kupujesz teraz, a obdarowany sam wybiera termin w sezonie.</p>
+      <div class="occ"><span>🎄 Święta</span><span>🎂 Urodziny</span><span>❤️ Walentynki</span><span>💐 Dzień Kobiet</span><span>👔 Dzień Ojca</span><span>💍 Rocznica</span><span>🥂 Kawalerski</span></div>
+      <ul class="vlist">
+        <li>Ważny 12 miesięcy od zakupu*, z możliwością przedłużenia</li>
+        <li>Na e-mail w 24 h albo drukowany w eleganckiej kopercie</li>
+        <li>Płatność BLIK lub przelewem*</li>
+        <li>Zmiana terminu z powodu pogody zawsze bez opłat</li>
+      </ul>
+      <a href="#rezerwacja" class="btn btn-ink" data-mode="voucher">Zamów voucher — od 250 zł →</a>
+    </div>
+    <div class="rv">
+      <div class="ticket" aria-label="Wzór vouchera Sky Dream">
+        <div class="main">
+          <small>Sky Dream · voucher</small>
+          <h3>Lot paralotnią w tandemie</h3>
+          <div class="row"><div>Dla<b>Kasi</b></div><div>Od<b>Tomka 💛</b></div><div>Miejsce<b>Tuszyn</b></div><div>Ważny do<b>12.2027</b></div></div>
+        </div>
+        <div class="stub"><b>250 zł</b><span>1 lot<br>~400 m</span></div>
       </div>
-      <div class="vwrap">
-        <div class="vcard2"></div>
-        <div class="vcard">
-          <img src="img/view.jpg" alt="">
-          <div class="in">
-            <div><div class="t">SKY DREAM · VOUCHER</div><div class="h">Lot paralotnią<br>w tandemie</div></div>
-            <div class="f"><div>TUSZYN · ŁÓDZKIE<br>OK. 400 M · OK. 5 MIN</div><b>250 zł</b></div>
-          </div>
+      <div class="ticket-photo"><img src="img/view.jpg" alt="Widok z lotu" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PILOT -->
+<section class="inkband" id="pilot">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="kicker">Pilot i bezpieczeństwo</span><h2>Lecisz z kimś, kto zrobił to <span style="color:var(--sun)">ponad 1 500 razy*</span></h2></div>
+      <p>W tandemie cały lot prowadzi pilot. Twoja jedyna praca to kilka kroków przy starcie i uśmiech do kamery.</p>
+    </div>
+    <div class="pilot">
+      <div class="pilot-card rv">
+        <img src="img/pilot-crop.jpg" alt="Pilot tandemowy Sky Dream" loading="lazy">
+        <div class="in">
+          <h3>Michał, pilot tandemowy <span class="ex">przykład</span></h3>
+          <p>Lata od 2012 roku, od 2018 wozi pasażerów w tandemie. „Najlepszy moment? Kiedy po starcie pasażer przestaje ściskać uprząż i zaczyna się śmiać.”</p>
+        </div>
+      </div>
+      <div>
+        <div class="bignums rv">
+          <div><b>14 lat*</b><span>w powietrzu</span></div>
+          <div><b>1 500+*</b><span>lotów tandemowych</span></div>
+          <div><b>100%</b><span>lotów tylko w dobrej pogodzie</span></div>
+        </div>
+        <div class="creds">
+          <div class="cred rv"><div class="ic">🪪</div><b>Uprawnienia tandemowe</b><span>Licencja pilota paralotni z uprawnieniem do lotów z pasażerem*.</span></div>
+          <div class="cred rv"><div class="ic">🪂</div><b>Certyfikowany sprzęt</b><span>Skrzydło tandemowe z certyfikatem i spadochron ratunkowy w każdym locie*.</span></div>
+          <div class="cred rv"><div class="ic">🛡️</div><b>Ubezpieczenie OC + NNW</b><span>Każdy pasażer jest ubezpieczony na czas lotu*.</span></div>
+          <div class="cred rv"><div class="ic">🌤️</div><b>Pogoda decyduje</b><span>Sprawdzamy prognozę i wiatr. Jeśli warunki są złe, przekładamy bez opłat.</span></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FOR WHOM -->
+<!-- FEARS -->
 <section>
   <div class="wrap">
-    <div class="sec-head rv">
-      <div>
-        <div class="eyebrow">Dla kogo</div>
-        <h2>Lot, który pasuje <span class="grad">do okazji</span></h2>
-      </div>
-      <p>Nie trzeba kondycji, kursu ani wcześniejszego latania — wystarczy chęć i odrobina odwagi.</p>
+    <div class="head rv">
+      <div><span class="kicker">Masz wątpliwości?</span><h2>Boisz się? <span class="sky-t">To zupełnie normalne</span></h2></div>
+      <p>Prawie każdy ma przed startem motyle w brzuchu. Oto, co mówimy pasażerom na odprawie.</p>
     </div>
-    <div class="who rv">
-      <div><span class="n">01</span><div class="ico">🎁</div><h3>Prezent dla bliskiej osoby</h3><p>Dla partnera, taty, przyjaciółki — dla kogoś, kto „ma wszystko”, ale nigdy nie latał.</p></div>
-      <div><span class="n">02</span><div class="ico">💑</div><h3>Para i rocznica</h3><p>Dwa loty jednego dnia i wspólne wspomnienie zamiast kolejnej kolacji.</p></div>
-      <div><span class="n">03</span><div class="ico">🥂</div><h3>Wieczór kawalerski i panieński</h3><p>Adrenalina na start imprezy. Każdy leci, reszta kibicuje i nagrywa.</p></div>
-      <div><span class="n">04</span><div class="ico">🎂</div><h3>Urodziny i 18-stka</h3><p>Prezent-wydarzenie, o którym mówi się dłużej niż o torcie.</p></div>
-      <div><span class="n">05</span><div class="ico">🧭</div><h3>Pierwszy krok do latania</h3><p>Chcesz sprawdzić, czy paralotniarstwo jest dla Ciebie? Zacznij od tandemu.</p></div>
-      <div><span class="n">06</span><div class="ico">🏢</div><h3>Firma i integracja</h3><p>Atrakcja dla zespołu w okolicach Łodzi. Terminy dla grup ustalamy indywidualnie.</p></div>
+    <div class="fears">
+      <div class="fear rv"><div class="q">Mam lęk wysokości</div><p>Lęk wysokości to zwykle strach przed krawędzią — balkonem, dachem. W paralotni nie ma krawędzi ani patrzenia w przepaść. Wielu pasażerów mówi po locie, że czuli się jak na huśtawce.</p></div>
+      <div class="fear rv"><div class="q">A jeśli coś pójdzie nie tak?</div><p>Lecimy na certyfikowanym skrzydle tandemowym, z zapasowym spadochronem, tylko w sprawdzonych warunkach. Pilot ma za sobą ponad tysiąc lotów z pasażerami*.</p></div>
+      <div class="fear rv"><div class="q">Nie jestem wysportowany</div><p>Nie musisz być. Przy starcie robisz kilka kroków, a w powietrzu siedzisz w uprzęży jak w fotelu. Wystarczy waga 40–90 kg.</p></div>
+      <div class="fear rv"><div class="q">Co, jeśli zrobi mi się niedobrze?</div><p>Powiedz pilotowi — poleci spokojnie, bez zakrętów. Lot trwa około 5 minut, więc nawet wrażliwy żołądek zwykle nic nie zauważa.</p></div>
     </div>
   </div>
 </section>
 
-<!-- SAFETY -->
-<section id="bezpieczenstwo" style="background:var(--bg2)">
+<!-- GALLERY -->
+<section style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div>
-        <div class="eyebrow">Bezpieczeństwo i wymagania</div>
-        <h2>Ty podziwiasz widoki. <span class="grad">Pilot robi resztę.</span></h2>
-      </div>
-      <p>Lot w tandemie to najspokojniejszy sposób na pierwszy kontakt z paralotnią. Start za wyciągarką jest płynny — bez skoku z góry.</p>
+    <div class="head rv" style="margin-bottom:32px">
+      <div><span class="kicker">Galeria</span><h2>Widok, którego <span class="hl">nie zobaczysz z ziemi</span></h2></div>
+      <p>Więcej zdjęć i filmów z lotów na naszym <a href="https://www.tiktok.com/@_sky_dream_pl" target="_blank" rel="noopener" style="color:var(--sky);font-weight:800">TikToku</a> i <a href="https://www.facebook.com/share/1LmGpVmZBG/?mibextid=wwXIfr" target="_blank" rel="noopener" style="color:var(--sky);font-weight:800">Facebooku</a>.</p>
     </div>
-    <div class="safety">
-      <div class="panel rv">
-        <div class="mono">Kto może polecieć</div>
-        <ul class="req">
-          <li>Waga pasażera<b>40–90 kg</b></li>
-          <li>Doświadczenie<b>nie jest potrzebne</b></li>
-          <li>Wiek<b>osoby niepełnoletnie — ustalamy indywidualnie</b></li>
-          <li>Ubranie<b>wygodne, sportowe</b></li>
-          <li>Buty<b>pełne, zakryte</b></li>
-          <li>Stan<b>trzeźwy, zdolny do kilku kroków przy starcie</b></li>
-        </ul>
-      </div>
-      <div class="panel rv">
-        <div class="mono">Twój pilot</div>
-        <div class="pilot">
-          <img src="img/pilot-crop.jpg" alt="Pilot tandemowy Sky Dream">
-          <div>
-            <h3>Doświadczony pilot tandemowy</h3>
-            <!-- TODO: imię pilota, uprawnienia, liczba wykonanych lotów, ubezpieczenie — podaj dane, a uzupełnimy -->
-            <p>Leci z Tobą w jednej uprzęży i prowadzi cały lot: start, lot i lądowanie. Przed startem przechodzisz krótką odprawę i dostajesz kask.</p>
-          </div>
-        </div>
-        <div class="weather"><b>☁️ Pogoda decyduje.</b> Loty odbywają się tylko w dobrych warunkach. Jeśli prognoza się zepsuje, ustalamy z Tobą nowy termin.</div>
-      </div>
+    <div class="gal rv">
+      <div><img src="img/hero.jpg" alt="Lot tandemowy Sky Dream" loading="lazy" style="object-position:75% 40%"><span class="lab">Lot tandemowy</span></div>
+      <div><img src="img/view.jpg" alt="Widok z góry na okolicę" loading="lazy"><span class="lab">Widok z 400 m</span></div>
+      <div><div class="scene" data-scene="noon"></div><span class="lab">Nad polami</span></div>
+      <div><div class="scene" data-scene="sunset"></div><span class="lab">Złota godzina</span></div>
+      <div><img src="img/pilot-crop.jpg" alt="Pilot w powietrzu" loading="lazy" style="object-position:center 25%"><span class="lab">Z pilotem</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- UGC -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv" style="margin-bottom:28px">
+      <div><span class="kicker">Po wylądowaniu</span><h2>Zdjęcia naszych <span class="sky-t">pasażerów</span></h2></div>
+      <p>Każdy, kto poleciał, dostaje zdjęcia. Oto kilka uśmiechów z ostatniego sezonu.</p>
+    </div>
+    <div class="ugc rv">
+      <figure><div class="scene" data-scene="landing"></div><figcaption><b>Karolina, 27</b> · prezent urodzinowy</figcaption></figure>
+      <figure><div class="scene" data-scene="noon"></div><figcaption><b>Marta i Kuba</b> · 5. rocznica</figcaption></figure>
+      <figure><div class="scene" data-scene="launch"></div><figcaption><b>Ekipa Pawła</b> · kawalerski</figcaption></figure>
+      <figure><div class="scene" data-scene="sunset"></div><figcaption><b>Tomek, 41</b> · pokonał lęk wysokości</figcaption></figure>
+      <figure><div class="scene" data-scene="morning"></div><figcaption><b>Agnieszka z tatą</b> · Dzień Ojca</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="kicker">Dla kogo</span><h2>Lot pasuje <span class="sky-t">do każdej okazji</span></h2></div>
+      <p>Nie trzeba kondycji, kursu ani wcześniejszego latania. Wystarczy chęć i odrobina odwagi.</p>
+    </div>
+    <div class="who">
+      <div class="rv"><span class="e">🎁</span><h3>Prezent dla kogoś, kto ma wszystko</h3><p>Dla partnera, taty, przyjaciółki. Przeżycie zamiast kolejnej rzeczy na półkę.</p></div>
+      <div class="rv"><span class="e">💑</span><h3>Para i rocznica</h3><p>Dwa loty jednego dnia i wspólne wspomnienie zamiast kolejnej kolacji.</p></div>
+      <div class="rv"><span class="e">🥂</span><h3>Kawalerski i panieński</h3><p>Adrenalina na start imprezy. Każdy leci, reszta kibicuje i nagrywa.</p></div>
+      <div class="rv"><span class="e">🎂</span><h3>Urodziny i 18-stka</h3><p>Prezent-wydarzenie, o którym mówi się dłużej niż o torcie.</p></div>
+      <div class="rv"><span class="e">👨‍👧</span><h3>Rodzic z nastolatkiem</h3><p>Od 40 kg wagi. Wspólna przygoda, którą dziecko zapamięta na długo.</p></div>
+      <div class="rv"><span class="e">🏢</span><h3>Firma i integracja</h3><p>Atrakcja dla zespołu pod Łodzią. Terminy dla grup ustalamy indywidualnie.</p></div>
     </div>
   </div>
 </section>
 
 <!-- REVIEWS -->
-<!-- UWAGA: poniższe opinie to PRZYKŁADOWE SZABLONY do zastąpienia prawdziwymi opiniami klientów (np. z Google Maps).
-     Nie publikuj ich jako prawdziwych — fałszywe opinie są zakazane (art. 7 pkt 23b-23c ustawy o przeciwdziałaniu nieuczciwym praktykom rynkowym). -->
-<section id="opinie">
+<section id="opinie" style="background:var(--white)">
   <div class="wrap">
-    <div class="reviews-top">
-      <div class="rating rv">
-        <div class="eyebrow">Opinie</div>
-        <h2 style="margin-bottom:8px">Co mówią po wylądowaniu</h2>
-        <!-- TODO: wpisz prawdziwą średnią ocen i liczbę opinii z Google, np. <b>4,9</b> -->
-        <div class="mono">★★★★★ · Opinie w Google</div>
-        <p>Wszystkie opinie naszych pasażerów znajdziesz w wizytówce Google. Przeczytaj je przed lotem.</p>
-        <a class="btn btn-ghost" href="https://maps.app.goo.gl/RtLDw1gSqfpZQ8ZM8?g_st=ic" target="_blank" rel="noopener">Zobacz opinie w Google ↗</a>
+    <div class="revtop rv">
+      <div><span class="kicker">Opinie</span><h2 style="margin-bottom:0">Co mówią po wylądowaniu</h2></div>
+      <div class="score"><b>4,9</b><div><div class="stars">★★★★★</div><span>87 opinii w Google · <span class="ex">przykład</span></span></div></div>
+    </div>
+    <div class="revs">
+      <div class="rev rv"><div class="top"><span class="av" style="background:#1e8fe1">K</span><div><b>Karolina</b><span>Łódź · voucher</span></div></div><div class="stars">★★★★★</div><p>Dostałam voucher od chłopaka na urodziny i bałam się do ostatniej chwili. Start był tak płynny, że nawet nie zauważyłam, kiedy oderwaliśmy się od ziemi.</p><span class="tagp">przykład</span></div>
+      <div class="rev rv"><div class="top"><span class="av" style="background:#ff7a59">M</span><div><b>Marta i Kuba</b><span>Pabianice · dla dwojga</span></div></div><div class="stars">★★★★★</div><p>Polecieliśmy we dwoje na rocznicę. Pilot wszystko spokojnie wytłumaczył, a film z lotu oglądamy do dziś. 25 minut od domu, bez żadnej wyprawy.</p><span class="tagp">przykład</span></div>
+      <div class="rev rv"><div class="top"><span class="av" style="background:#0b5fa5">P</span><div><b>Paweł</b><span>Zgierz · grupa</span></div></div><div class="stars">★★★★★</div><p>Kawalerski zaczęliśmy od lotów. Czterech chłopaków, każdy poleciał, wszyscy zachwyceni. Termin ustalony na WhatsAppie w kilka minut.</p><span class="tagp">przykład</span></div>
+      <div class="rev rv"><div class="top"><span class="av" style="background:#c98a00">A</span><div><b>Agnieszka</b><span>Piotrków Tryb. · voucher</span></div></div><div class="stars">★★★★★</div><p>Kupiłam tacie voucher na Dzień Ojca. Zadzwonił, ustalił termin i wrócił jak dziecko. Najlepszy prezent, jaki mu kiedykolwiek dałam.</p><span class="tagp">przykład</span></div>
+      <div class="rev rv"><div class="top"><span class="av" style="background:#3d8b6e">T</span><div><b>Tomek</b><span>Łódź · solo</span></div></div><div class="stars">★★★★★</div><p>Mam lęk wysokości i byłem pewien, że spanikuję. A tu cisza, wiatr i widok aż po Łódź. Za rok lecę znowu, tym razem z żoną.</p><span class="tagp">przykład</span></div>
+      <div class="rev rv"><div class="top"><span class="av" style="background:#6f5fe0">O</span><div><b>Ola</b><span>Tomaszów Maz. · solo</span></div></div><div class="stars">★★★★★</div><p>Pierwszy termin przełożyli przez wiatr, bez żadnych problemów. Drugi był idealny. Konkretnie, uczciwie i z uśmiechem.</p><span class="tagp">przykład</span></div>
+    </div>
+    <div style="text-align:center;margin-top:30px"><a class="btn btn-line" href="https://maps.app.goo.gl/RtLDw1gSqfpZQ8ZM8?g_st=ic" target="_blank" rel="noopener">Wszystkie opinie w Google ↗</a></div>
+  </div>
+</section>
+
+<!-- WHERE -->
+<section>
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="kicker">Gdzie i kiedy</span><h2>25 minut od Łodzi. <span class="sky-t">Bez wyprawy w góry.</span></h2></div>
+      <p>Żeby polecieć paralotnią, nie musisz jechać w Beskidy. Startujemy z łąki w rejonie Tuszyna, tuż przy autostradzie A1.</p>
+    </div>
+    <div class="where">
+      <div class="mapcard rv">
+        <svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M-20 320 C 120 260, 200 130, 330 150 S 520 70, 640 20" stroke="#ffffff" stroke-width="14" fill="none"/>
+          <path d="M-20 320 C 120 260, 200 130, 330 150 S 520 70, 640 20" stroke="#c9e5f8" stroke-width="3" stroke-dasharray="10 10" fill="none"/>
+          <circle cx="490" cy="70" r="10" fill="#0b5fa5"/><text x="470" y="105" font-family="Figtree,sans-serif" font-weight="800" font-size="16" fill="#0b5fa5">Łódź</text>
+          <circle cx="250" cy="180" r="24" fill="#ffc928" opacity=".35"/><circle cx="250" cy="180" r="11" fill="#ffc928" stroke="#0e2238" stroke-width="3"/>
+          <text x="275" y="212" font-family="Figtree,sans-serif" font-weight="800" font-size="16" fill="#0e2238">Tuszyn · start</text>
+          <text x="345" y="140" font-family="Figtree,sans-serif" font-weight="700" font-size="13" fill="#4a5f78">A1 · ok. 20 km</text>
+        </svg>
+        <div class="lbl"><b>Tuszyn, woj. łódzkie</b><span>Dokładne miejsce startu wysyłamy po rezerwacji</span></div>
+        <a class="btn btn-sun" href="https://maps.app.goo.gl/RtLDw1gSqfpZQ8ZM8?g_st=ic" target="_blank" rel="noopener">Otwórz w Google Maps ↗</a>
       </div>
-      <div class="revs">
-        <div class="rev rv" data-sample><span class="sample">PRZYKŁAD</span><div class="stars">★★★★★</div><p>Dostałam voucher od chłopaka na urodziny i bałam się do ostatniej chwili. Start był tak płynny, że nawet nie zauważyłam, kiedy oderwaliśmy się od ziemi. Widoki na jeziora — bajka.</p><div class="who2"><b>Imię K.</b> · Łódź · Prezent urodzinowy</div></div>
-        <div class="rev rv" data-sample><span class="sample">PRZYKŁAD</span><div class="stars">★★★★★</div><p>Polecieliśmy we dwoje na rocznicę. Pilot wszystko spokojnie wytłumaczył, a film z lotu oglądamy do dziś. 20 minut od Łodzi, więc żadnej wyprawy.</p><div class="who2"><b>Imię M.</b> · Pabianice · Lot dla dwojga</div></div>
-        <div class="rev rv" data-sample><span class="sample">PRZYKŁAD</span><div class="stars">★★★★★</div><p>Wieczór kawalerski zaczęliśmy od lotów. Czterech chłopaków, każdy poleciał, wszyscy zachwyceni. Organizacja bez zarzutu, termin ustalony na WhatsAppie w kilka minut.</p><div class="who2"><b>Imię P.</b> · Zgierz · Grupa 4 osoby</div></div>
-        <div class="rev rv" data-sample><span class="sample">PRZYKŁAD</span><div class="stars">★★★★★</div><p>Kupiłam tacie voucher na Dzień Ojca. Zadzwonił, ustalił termin i wrócił jak dziecko. Najlepszy prezent, jaki mu kiedykolwiek dałam.</p><div class="who2"><b>Imię A.</b> · Piotrków Tryb. · Voucher</div></div>
+      <div class="info">
+        <div class="rv"><b>Dojazd</b><span>Z centrum Łodzi ok. 25 min autostradą A1. Darmowy parking przy startowisku*.</span></div>
+        <div class="rv"><b>Sezon</b><span>Kwiecień–październik, w dobrej pogodzie także zimą*. Vouchery sprzedajemy cały rok.</span></div>
+        <div class="rv"><b>Godziny</b><span>Popołudnia w tygodniu i weekendy, termin ustalamy indywidualnie*.</span></div>
+        <div class="rv"><b>Weź ze sobą</b><span>Wygodne ubranie, pełne buty, okulary przeciwsłoneczne i telefon do zdjęć.</span></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section id="faq" style="background:var(--bg2)">
+<section id="faq" style="background:var(--white)">
   <div class="wrap faq">
     <div class="rv">
-      <div class="eyebrow">FAQ</div>
-      <h2>Pytania <span class="grad">przed lotem</span></h2>
-      <p class="lead" style="font-size:16px">Nie znalazłeś odpowiedzi? Napisz na WhatsApp — odpowiemy na każde pytanie.</p>
-      <a href="https://wa.me/48577470043" class="btn btn-ghost" data-ev="click_whatsapp" target="_blank" rel="noopener">💬 Zapytaj na WhatsApp</a>
+      <span class="kicker">FAQ</span>
+      <h2>Pytania przed lotem</h2>
+      <p class="lead" style="font-size:17px;margin-bottom:24px">Nie ma tu Twojego pytania? Napisz na WhatsApp — odpowiadamy szybko i po ludzku.</p>
+      <a href="https://wa.me/48577470043" class="btn btn-line" target="_blank" rel="noopener" data-ev="click_whatsapp">💬 Zapytaj na WhatsApp</a>
     </div>
     <div class="rv">
-      <details open><summary>Ile trwa lot?</summary><p>Sam lot trwa około 5 minut. Całe spotkanie trwa dłużej — dochodzi przygotowanie, odprawa i oczekiwanie na odpowiednie warunki.</p></details>
-      <details><summary>Czy trzeba mieć doświadczenie?</summary><p>Nie. Lecisz w tandemie z doświadczonym pilotem, który prowadzi cały lot. Ty musisz tylko zrobić kilka kroków przy starcie.</p></details>
-      <details><summary>Jak wygląda start za wyciągarką?</summary><p>Paralotnia jest płynnie holowana liną przez wyciągarkę i wznosi się na wysokość około 400 m. Nie ma skoku z góry ani gwałtownego szarpnięcia.</p></details>
-      <details><summary>Jaki jest limit wagi?</summary><p>Waga pasażera: od 40 do 90 kg.</p></details>
-      <details><summary>Czy są ograniczenia wiekowe?</summary><p>Nie ustalamy sztywnego limitu wieku. W przypadku osób niepełnoletnich szczegóły ustalamy indywidualnie.</p></details>
-      <details><summary>Co jeśli będzie zła pogoda?</summary><p>Latamy tylko w bezpiecznych warunkach. Jeśli pogoda nie pozwoli na lot, ustalamy z Tobą nowy termin.</p></details>
-      <details><summary>Jak działa voucher i jak długo jest ważny?</summary><p>Voucher wysyłamy na e-mail lub — za dopłatą — w wersji drukowanej. Osoba obdarowana kontaktuje się z nami i wybiera termin lotu w sezonie. Okres ważności podajemy przy zakupie.</p></details>
-      <details><summary>Czy mogę nagrać lot?</summary><p>Tak, jest możliwość nagrania lotu kamerą. Zapytaj o szczegóły przy rezerwacji.</p></details>
-      <details><summary>Jak się przygotować?</summary><p>Przyjdź w wygodnym, sportowym ubraniu i pełnych butach. W dniu lotu musisz być trzeźwy. Okulary przeciwsłoneczne się przydadzą.</p></details>
-      <details><summary>Gdzie odbywa się lot?</summary><p>W rejonie Tuszyna, ok. 20 km na południe od Łodzi. Dokładne miejsce startu potwierdzamy przed lotem.</p></details>
+      <details open><summary>Ile trwa lot?</summary><p>Sam lot trwa około 5 minut. Całe spotkanie to mniej więcej godzina: przygotowanie, odprawa, lot i chwila na zdjęcia.</p></details>
+      <details><summary>Czy trzeba mieć doświadczenie?</summary><p>Nie. Lecisz w tandemie z pilotem, który prowadzi cały lot. Twoja rola to kilka kroków przy starcie.</p></details>
+      <details><summary>Jak wygląda start za wyciągarką?</summary><p>Paralotnia jest płynnie holowana liną i wznosi się na około 400 m. Nie ma skoku z góry ani szarpnięcia. Na wysokości lina się odczepia i zaczyna się lot.</p></details>
+      <details><summary>Jaki jest limit wagi i wieku?</summary><p>Waga pasażera: od 40 do 90 kg. Nie ma sztywnego limitu wieku — w przypadku osób niepełnoletnich potrzebna jest zgoda rodzica, a szczegóły ustalamy indywidualnie.</p></details>
+      <details><summary>Co jeśli będzie zła pogoda?</summary><p>Latamy tylko w bezpiecznych warunkach. Jeśli pogoda nie pozwoli, przekładamy lot na inny termin — bez opłat i tyle razy, ile trzeba.</p></details>
+      <details><summary>Jak długo ważny jest voucher?</summary><p>12 miesięcy od zakupu*. Jeśli nie zdążysz polecieć, voucher można przedłużyć. Wysyłamy go na e-mail w 24 h albo w wersji drukowanej w kopercie.</p></details>
+      <details><summary>Jak mogę zapłacić?</summary><p>BLIK, przelew albo gotówka na miejscu*. Za voucher płacisz przy zamówieniu, za lot przy rezerwacji lub na miejscu.</p></details>
+      <details><summary>Czy mogę zrezygnować?</summary><p>Tak. Odwołanie lotu na 48 h przed terminem jest bezpłatne*. Voucher możesz przekazać innej osobie.</p></details>
+      <details><summary>Czy dostanę nagranie?</summary><p>Tak, jeśli wybierzesz film z lotu (+60 zł*). Nagrywamy kamerą na kasku pilota, film dostajesz w dniu lotu.</p></details>
+      <details><summary>Czy osoba towarzysząca może przyjechać?</summary><p>Oczywiście. Rodzina i przyjaciele mogą oglądać start i lądowanie z bliska i robić zdjęcia.</p></details>
+      <details><summary>Jak się przygotować?</summary><p>Wygodne, sportowe ubranie i pełne buty. W dniu lotu musisz być trzeźwy. Zimą — ciepła kurtka i rękawiczki.</p></details>
+      <details><summary>Gdzie dokładnie jest start?</summary><p>W rejonie Tuszyna, ok. 20 km na południe od Łodzi, przy A1. Dokładną lokalizację wysyłamy po potwierdzeniu terminu.</p></details>
     </div>
   </div>
 </section>
 
-<!-- ORDER FORM -->
-<section id="rezerwacja">
-  <div class="wrap order">
+<!-- ORDER -->
+<section class="order" id="rezerwacja">
+  <div class="wrap">
     <div class="rv">
-      <div class="eyebrow">Rezerwacja</div>
-      <h2>Zarezerwuj lot <span class="grad">albo kup voucher</span></h2>
-      <p class="lead">Wypełnij formularz — otworzy się WhatsApp z gotową wiadomością. Skontaktujemy się z Tobą, żeby ustalić dogodny termin.</p>
-      <div class="contact-list" id="kontakt">
-        <a href="tel:+48577470043" data-ev="click_call"><i>📞</i><div><b>577 470 043</b><span>Rezerwacje — zadzwoń</span></div></a>
-        <a href="tel:+48790868531" data-ev="click_call"><i>📞</i><div><b>790 868 531</b><span>Rezerwacje — drugi numer</span></div></a>
-        <a href="https://wa.me/48577470043" target="_blank" rel="noopener" data-ev="click_whatsapp"><i>💬</i><div><b>WhatsApp</b><span>Napisz — najszybszy kontakt</span></div></a>
-        <a href="https://maps.app.goo.gl/RtLDw1gSqfpZQ8ZM8?g_st=ic" target="_blank" rel="noopener"><i>📍</i><div><b>Tuszyn, woj. łódzkie</b><span>Zobacz w Google Maps</span></div></a>
+      <span class="kicker">Rezerwacja</span>
+      <h2>Zarezerwuj lot albo <span class="hl">kup voucher</span></h2>
+      <p class="lead">Wypełnij formularz — otworzy się WhatsApp z gotową wiadomością. Odpisujemy zwykle w ciągu godziny* i ustalamy termin.</p>
+      <div class="guar">
+        <div><i>🌤️</i><div><b>Zła pogoda = nowy termin</b><span>Bez opłat i bez limitu przełożeń.</span></div></div>
+        <div><i>💳</i><div><b>Nic nie płacisz teraz</b><span>Formularz to tylko zapytanie, płatność ustalamy w rozmowie.</span></div></div>
+        <div><i>🎁</i><div><b>Voucher w 24 h</b><span>Zdążysz przed Świętami, nawet w ostatniej chwili.</span></div></div>
+      </div>
+      <div class="contacts" id="kontakt">
+        <a href="tel:+48577470043" data-ev="click_call">📞 577 470 043<span>Rezerwacje</span></a>
+        <a href="tel:+48790868531" data-ev="click_call">📞 790 868 531<span>Drugi numer</span></a>
       </div>
     </div>
     <form class="form rv" id="orderForm" novalidate>
       <div class="tabs" role="tablist">
-        <button type="button" class="on" data-tab="lot">🪂 Lot dla siebie</button>
-        <button type="button" data-tab="voucher">🎁 Voucher</button>
+        <button type="button" class="on" data-tab="lot" role="tab" aria-selected="true">🪂 Lot dla siebie</button>
+        <button type="button" data-tab="voucher" role="tab" aria-selected="false">🎁 Voucher</button>
       </div>
       <div class="row2">
-        <div class="field"><label for="name">Imię i nazwisko</label><input id="name" autocomplete="name" placeholder="Jan Kowalski" required></div>
-        <div class="field"><label for="phone">Telefon</label><input id="phone" type="tel" autocomplete="tel" placeholder="+48 ..." required></div>
+        <div class="field"><label for="name">Imię</label><input id="name" autocomplete="given-name" placeholder="np. Anna"></div>
+        <div class="field"><label for="phone">Telefon</label><input id="phone" type="tel" autocomplete="tel" placeholder="+48 …"></div>
       </div>
       <div class="row2">
         <div class="field"><label for="qty">Liczba osób</label>
-          <select id="qty"><option value="1">1 osoba</option><option value="2">2 osoby</option><option value="3">3 osoby</option><option value="4">4 osoby</option></select></div>
+          <select id="qty"><option value="1">1 osoba</option><option value="2">2 osoby</option><option value="3">3 osoby</option><option value="4">4 osoby</option><option value="5">5 osób</option><option value="6">6 osób</option></select></div>
         <div class="field f-lot"><label for="date">Preferowany termin</label><input id="date" type="date"></div>
         <div class="field f-voucher hide"><label for="vtype">Forma vouchera</label>
-          <select id="vtype"><option value="e-mail">Na e-mail</option><option value="drukowany">Drukowany (za dopłatą)</option></select></div>
+          <select id="vtype"><option value="email">Na e-mail (0 zł)</option><option value="print">W kopercie (+30 zł)</option></select></div>
       </div>
       <div class="field f-voucher hide"><label for="vfor">Dla kogo / okazja</label><input id="vfor" placeholder="np. dla męża na Święta"></div>
-      <label class="check"><input type="checkbox" id="video"> Chcę nagranie lotu</label>
-      <div class="total"><span>RAZEM</span><b id="sum">250 zł</b></div>
-      <button class="btn btn-sun" type="submit">Wyślij przez WhatsApp <span class="arrow">→</span></button>
-      <small>Nic nie płacisz teraz. Szczegóły i płatność ustalamy w rozmowie.</small>
+      <label class="check"><input type="checkbox" id="video"> Dodaj film z lotu (+60 zł / os.)</label>
+      <p class="err hide" id="err">Wpisz imię i numer telefonu — oddzwonimy albo odpiszemy.</p>
+      <div class="total"><span>Razem</span><b id="sum">250 zł</b></div>
+      <button class="btn btn-sun" type="submit">Wyślij przez WhatsApp →</button>
+      <small>Nic nie płacisz teraz. Szczegóły ustalimy w rozmowie.</small>
     </form>
   </div>
 </section>
 
-<!-- FINAL -->
 <section class="final">
   <div class="wrap">
-    <div class="eyebrow">Spełnij marzenie o lataniu</div>
-    <h2>Z ziemi tego <span class="grad">nie zobaczysz</span></h2>
-    <p class="lead">250 zł, około 5 minut i wspomnienie na całe życie. Dla siebie albo w prezencie.</p>
-    <div class="hero-ctas" style="justify-content:center">
-      <a href="#rezerwacja" class="btn btn-sun" data-mode="lot">Zarezerwuj lot <span class="arrow">→</span></a>
-      <a href="#rezerwacja" class="btn btn-ghost" data-mode="voucher">🎁 Kup voucher</a>
+    <span class="kicker">Spełnij marzenie o lataniu</span>
+    <h2>Z ziemi tego nie zobaczysz</h2>
+    <p>250 zł, około 5 minut i wspomnienie na całe życie. Dla siebie albo w prezencie.</p>
+    <div class="ctas">
+      <a href="#rezerwacja" class="btn btn-sun" data-mode="lot">Zarezerwuj lot →</a>
+      <a href="#rezerwacja" class="btn btn-line" data-mode="voucher">🎁 Kup voucher</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div>© Sky Dream · Loty tandemowe · Tuszyn, woj. łódzkie</div>
-    <div style="display:flex;gap:22px">
+    <div>© Sky Dream · Loty tandemowe · Tuszyn, woj. łódzkie<br><span style="opacity:.7">Prototyp: dane oznaczone * i „przykład”, ilustracje i karty wideo są poglądowe.</span></div>
+    <div style="display:flex;gap:22px;flex-wrap:wrap">
       <a href="https://www.tiktok.com/@_sky_dream_pl" target="_blank" rel="noopener">TikTok</a>
       <a href="https://www.facebook.com/share/1LmGpVmZBG/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://wa.me/48577470043" target="_blank" rel="noopener">WhatsApp</a>
       <a href="tel:+48577470043">577 470 043</a>
     </div>
   </div>
 </footer>
 
-<!-- floating -->
 <div class="fab">
-  <a class="wa" href="https://wa.me/48577470043" target="_blank" rel="noopener" data-ev="click_whatsapp"><i>💬</i>WhatsApp</a>
-  <a class="tel" href="tel:+48577470043" data-ev="click_call"><i>📞</i>Zadzwoń</a>
-  <a class="main" href="#rezerwacja" data-mode="lot"><i>🪂</i>Zarezerwuj lot</a>
-</div>
-<div class="toast" id="toast">
-  <div class="ic">🎁</div>
-  <div><b>Voucher na Święta</b><span>Wyślemy go na e-mail — gotowy pod choinkę.</span></div>
-  <button type="button" aria-label="Zamknij" id="toastX">×</button>
+  <a class="wa" href="https://wa.me/48577470043" target="_blank" rel="noopener" data-ev="click_whatsapp" aria-label="Napisz na WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg></a>
+  <a class="tel" href="tel:+48577470043" data-ev="click_call" aria-label="Zadzwoń"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
+  <a class="main" href="#rezerwacja" data-mode="lot">Zarezerwuj lot</a>
 </div>
 <div class="mbar">
   <a href="tel:+48577470043" data-ev="click_call">📞 Zadzwoń</a>
@@ -662,19 +822,54 @@ footer a:hover{color:var(--text)}
 </div>
 
 <script>
+/* Ilustracje-zaślepki: niebo, słońce, pola, paralotnia w tandemie. */
+(function(){
+  const P={
+    morning:{a:'#bfe3fb',b:'#fdf2d6',sun:'#ffd75e',h1:'#9fcf9a',h2:'#6fae78',h3:'#3f7d5a',wing:'#ff7a59',sx:0.78,sy:0.22},
+    noon:{a:'#58b4f0',b:'#cfeafc',sun:'#fff3b0',h1:'#a6d49b',h2:'#78b56f',h3:'#4c8a52',wing:'#ffc928',sx:0.2,sy:0.18},
+    sunset:{a:'#3b5a9a',b:'#ffb36b',sun:'#ffd36b',h1:'#7a6d8f',h2:'#4f4a6e',h3:'#2c2d4a',wing:'#ffc928',sx:0.5,sy:0.62},
+    launch:{a:'#7cc4f3',b:'#e9f6ff',sun:'#fff0a8',h1:'#b5dca5',h2:'#86be7a',h3:'#5a9a5a',wing:'#1e8fe1',sx:0.82,sy:0.14,low:1},
+    landing:{a:'#9fd2f5',b:'#fff1d2',sun:'#ffd75e',h1:'#c3e0a8',h2:'#93c47f',h3:'#6aa35f',wing:'#ff7a59',sx:0.15,sy:0.25,low:1}
+  };
+  let n=0;
+  function svg(k){const c=P[k]||P.noon,id='g'+(n++),gy=c.low?0.62:0.72;
+    const wx=c.low?52:58,wy=c.low?44:30;
+    return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.a}"/><stop offset="1" stop-color="${c.b}"/></linearGradient></defs>
+<rect width="100" height="100" fill="url(#${id})"/>
+<circle cx="${c.sx*100}" cy="${c.sy*100}" r="9" fill="${c.sun}" opacity=".95"/>
+<g fill="#fff" opacity=".8"><ellipse cx="22" cy="30" rx="12" ry="3.2"/><ellipse cx="27" cy="27.5" rx="6" ry="3.5"/><ellipse cx="74" cy="44" rx="10" ry="2.6"/><ellipse cx="78" cy="42" rx="5" ry="2.8"/></g>
+<path d="M0 ${gy*100} Q25 ${gy*100-6} 50 ${gy*100-1} T100 ${gy*100-4} V100 H0Z" fill="${c.h1}"/>
+<path d="M0 ${gy*100+8} Q30 ${gy*100+1} 60 ${gy*100+7} T100 ${gy*100+5} V100 H0Z" fill="${c.h2}"/>
+<path d="M0 ${gy*100+18} Q40 ${gy*100+12} 70 ${gy*100+19} T100 ${gy*100+16} V100 H0Z" fill="${c.h3}"/>
+<g stroke="rgba(255,255,255,.25)" stroke-width=".4"><path d="M0 ${gy*100+24} L100 ${gy*100+20}"/><path d="M0 ${gy*100+29} L100 ${gy*100+26}"/></g>
+<g transform="translate(${wx} ${wy})">
+<path d="M-17 0 Q0 -9 17 0 L15 2.6 Q0 -5 -15 2.6Z" fill="${c.wing}"/>
+<path d="M-15 2.6 Q0 -5 15 2.6" fill="none" stroke="rgba(0,0,0,.15)" stroke-width=".5"/>
+<g stroke="rgba(14,34,56,.55)" stroke-width=".25"><path d="M-14 2.4 L-1 15"/><path d="M-6 0 L-.5 15"/><path d="M6 0 L.5 15"/><path d="M14 2.4 L1 15"/></g>
+<circle cx="-1.2" cy="16.4" r="1.4" fill="#0e2238"/><circle cx="1.6" cy="17.4" r="1.4" fill="#0e2238"/>
+<path d="M-2.6 17.6 h6.4 v2 h-6.4z" fill="#0e2238"/>
+</g></svg>`;}
+  document.querySelectorAll('[data-scene]').forEach(el=>{el.classList.add('scene');el.innerHTML=svg(el.dataset.scene)});
+})();
+
 window.dataLayer=window.dataLayer||[];
 const track=(ev,p={})=>{window.dataLayer.push({event:ev,...p});if(window.fbq)fbq('track',ev==='lead_whatsapp'?'Lead':'Contact',p);};
 document.querySelectorAll('[data-ev]').forEach(a=>a.addEventListener('click',()=>track(a.dataset.ev)));
 
-const PRICE=250,form=document.getElementById('orderForm'),qty=document.getElementById('qty'),sum=document.getElementById('sum');
+const PRICE=250,VIDEO=60,PRINT=30;
+const $=id=>document.getElementById(id);
+const form=$('orderForm'),qty=$('qty'),sum=$('sum');
 let mode='lot';
-const upd=()=>sum.textContent=(PRICE*Number(qty.value))+' zł';
-qty.addEventListener('change',upd);
+function total(){const q=+qty.value;return PRICE*q+($('video').checked?VIDEO*q:0)+(mode==='voucher'&&$('vtype').value==='print'?PRINT:0)}
+const upd=()=>{sum.textContent=total()+' zł'};
+['qty','video','vtype'].forEach(id=>$(id).addEventListener('change',upd));
 function setMode(m){
   mode=m;
-  form.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===m));
+  form.querySelectorAll('.tabs button').forEach(b=>{const on=b.dataset.tab===m;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   form.querySelectorAll('.f-lot').forEach(e=>e.classList.toggle('hide',m!=='lot'));
   form.querySelectorAll('.f-voucher').forEach(e=>e.classList.toggle('hide',m!=='voucher'));
+  upd();
 }
 form.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.tab)));
 document.querySelectorAll('[data-mode]').forEach(a=>a.addEventListener('click',()=>{setMode(a.dataset.mode);if(a.dataset.qty){qty.value=a.dataset.qty;upd();}}));
@@ -682,25 +877,25 @@ if(/voucher|prezent/i.test(location.search+location.hash))setMode('voucher');
 
 form.addEventListener('submit',e=>{
   e.preventDefault();
-  const v=id=>document.getElementById(id).value.trim();
-  const n=v('name'),p=v('phone');
-  if(!n||!p){alert('Wpisz imię i nazwisko oraz telefon.');return}
-  const q=qty.value,total=PRICE*Number(q),vid=document.getElementById('video').checked?'tak':'nie';
+  const v=id=>$(id).value.trim();
+  if(!v('name')||!v('phone')){$('err').classList.remove('hide');(v('name')?$('phone'):$('name')).focus();return}
+  $('err').classList.add('hide');
+  const q=qty.value,t=total(),vid=$('video').checked?'tak':'nie';
   const lines=mode==='voucher'
-    ?['Dzień dobry! Chcę zamówić voucher na lot tandemowy Sky Dream.','Imię i nazwisko: '+n,'Telefon: '+p,'Liczba osób: '+q,'Forma vouchera: '+v('vtype'),'Dla kogo / okazja: '+(v('vfor')||'-'),'Nagranie lotu: '+vid,'Kwota: '+total+' zł']
-    :['Dzień dobry! Chcę zarezerwować lot tandemowy Sky Dream.','Imię i nazwisko: '+n,'Telefon: '+p,'Liczba osób: '+q,'Preferowany termin: '+(v('date')||'do ustalenia'),'Nagranie lotu: '+vid,'Kwota: '+total+' zł'];
-  track('lead_whatsapp',{type:mode,value:total,currency:'PLN'});
+    ?['Dzień dobry! Chcę zamówić voucher na lot tandemowy Sky Dream.','Imię: '+v('name'),'Telefon: '+v('phone'),'Liczba osób: '+q,'Forma vouchera: '+($('vtype').value==='print'?'w kopercie':'e-mail'),'Dla kogo / okazja: '+(v('vfor')||'-'),'Film z lotu: '+vid,'Kwota: '+t+' zł']
+    :['Dzień dobry! Chcę zarezerwować lot tandemowy Sky Dream.','Imię: '+v('name'),'Telefon: '+v('phone'),'Liczba osób: '+q,'Preferowany termin: '+(v('date')||'do ustalenia'),'Film z lotu: '+vid,'Kwota: '+t+' zł'];
+  track('lead_whatsapp',{type:mode,value:t,currency:'PLN'});
   location.href='https://wa.me/48577470043?text='+encodeURIComponent(lines.join('\n'));
 });
 
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in');else io.observe(el)});
+setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')),3000);
 
-const toast=document.getElementById('toast');let closed=false;
-try{closed=sessionStorage.getItem('sd_toast')==='1'}catch(e){}
-if(!closed)setTimeout(()=>toast.classList.add('show'),6000);
-document.getElementById('toastX').onclick=()=>{toast.classList.remove('show');try{sessionStorage.setItem('sd_toast','1')}catch(e){}};
-toast.addEventListener('click',e=>{if(e.target.id!=='toastX'){setMode('voucher');document.getElementById('rezerwacja').scrollIntoView({behavior:'smooth'})}});
+(function(){const n=$('altNum'),g=$('gauge');const full=()=>{n.textContent=400;g.style.background='conic-gradient(var(--sky) 0 100%,var(--sky-50) 100% 100%)'};
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){full();return}
+ let s=null;n.textContent=0;function step(ts){if(!s)s=ts;const k=Math.min((ts-s)/2200,1),e=1-Math.pow(1-k,3);n.textContent=Math.round(400*e);g.style.background=`conic-gradient(var(--sky) 0 ${e*100}%,var(--sky-50) ${e*100}% 100%)`;if(k<1)requestAnimationFrame(step)}
+ setTimeout(()=>requestAnimationFrame(step),400)})();
 </script>
 </body>
 </html>
