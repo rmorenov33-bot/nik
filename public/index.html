@@ -92,11 +92,12 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .logo b{font:800 18px/1 var(--f-display);letter-spacing:-.01em}
 .logo b span{color:var(--sky)}
 .logo small{display:block;font-size:11px;color:var(--ink-3);font-weight:700;margin-top:4px;letter-spacing:.04em}
-.navlinks{display:flex;gap:24px;font-weight:600;font-size:15px;color:var(--ink-2)}
+.navlinks{display:flex;gap:24px;font-weight:600;font-size:15px;color:var(--ink-2);flex-wrap:nowrap}
+.navlinks a{white-space:nowrap}
 .navlinks a:hover{color:var(--sky)}
-.navcta{display:flex;gap:14px;align-items:center}
-.navcta .btn{padding:13px 18px;font-size:15px;border-radius:13px}
-.navtel{font-weight:800;font-size:15px}
+.navcta{display:flex;gap:14px;align-items:center;flex-wrap:nowrap}
+.navcta .btn{padding:13px 18px;font-size:15px;border-radius:13px;white-space:nowrap}
+.navtel{font-weight:800;font-size:15px;white-space:nowrap}
 
 /* hero */
 .hero{background:linear-gradient(180deg,var(--sky-50),var(--paper) 85%);overflow:hidden;padding-block:64px 90px}
@@ -398,7 +399,7 @@ footer a:hover{color:var(--white)}
 .lang{display:flex;gap:2px;background:var(--sky-50);border-radius:12px;padding:3px}
 .lang button{border:0;background:none;color:var(--ink-2);font:800 12px/1 var(--f-body);padding:9px 9px;border-radius:9px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--white);color:var(--ink);box-shadow:0 2px 8px rgba(6,28,77,.12)}
-.burger{width:46px;height:46px;flex:none;border:0;border-radius:13px;background:var(--ink);cursor:pointer;display:grid;place-content:center;gap:5px}
+.burger{width:46px;height:46px;flex:none;border:0;border-radius:13px;background:var(--ink);cursor:pointer;display:none;place-content:center;gap:5px}
 .burger i{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--white)}
 body.lock{overflow:hidden}
 .menu{position:fixed;inset:0;z-index:90;background:rgba(6,28,77,.55);backdrop-filter:blur(4px);display:flex;justify-content:flex-end}
@@ -520,7 +521,7 @@ img{height:auto}
   .reel{aspect-ratio:4/5}
 }
 
-@media (max-width:1200px){.navlinks{display:none}}
+@media (max-width:1200px){.navlinks{display:none}.burger{display:grid}}
 @media (max-width:420px){.addons{grid-template-columns:1fr}.logo>span{display:none}.lang button{padding:8px 6px}nav .wrap{gap:8px}}
 @media (max-width:1000px){
   .subwrap{grid-template-columns:1fr!important}.subimg{max-width:220px}
