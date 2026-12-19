@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sky Dream — lot paralotnią w tandemie pod Łodzią · 300 zł</title>
-<meta name="description" content="Lot paralotnią w tandemie z pilotem. Stara Wieś (gmina Tuszyn), koło Łodzi. Start za wyciągarką, około 400 m. 300 zł. Vouchery na prezent.">
-<meta property="og:title" content="Sky Dream — wznieś się 400 m nad Tuszynem za 300 zł">
+<title>Sky Dream — lot paralotnią w tandemie pod Łodzią · 299 zł</title>
+<meta name="description" content="Lot paralotnią w tandemie z pilotem. Stara Wieś (gmina Tuszyn), koło Łodzi. Start za wyciągarką, około 400 m. 299 zł. Vouchery na prezent.">
+<meta property="og:title" content="Sky Dream — wznieś się 400 m nad Tuszynem za 299 zł">
 <meta property="og:image" content="img/tandem-air.jpg">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -126,6 +126,18 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .alti{position:absolute;left:-18px;bottom:60px;background:var(--white);border-radius:20px;padding:16px 18px;box-shadow:0 18px 40px rgba(14,34,56,.16);display:flex;gap:14px;align-items:center}
 .gauge{width:56px;height:56px;border-radius:50%;background:conic-gradient(var(--sky) 0 0%,var(--sky-50) 0% 100%);display:grid;place-items:center}
 .gauge::after{content:"";width:40px;height:40px;border-radius:50%;background:var(--white)}
+.hero-form{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 22px 56px rgba(11,58,148,.16)}
+.hero-form h3{font-family:'Unbounded',sans-serif;font-weight:700;font-size:23px;margin:0 0 6px;color:var(--ink)}
+.hero-form .hf-sub{color:var(--ink-2);font-size:14.5px;line-height:1.5;margin:0 0 18px}
+.hero-form input[type=text],.hero-form input[type=tel]{width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:13px 14px;background:#fbfdff;margin-bottom:10px;color:var(--ink)}
+.hero-form input:focus{outline:none;border-color:var(--sky)}
+.hero-form .hf-opt{display:flex;gap:9px;align-items:center;font-size:14px;color:var(--ink-2);margin:2px 0 15px;cursor:pointer}
+.hero-form .hf-opt input{width:18px;height:18px;margin:0;flex:none}
+.hero-form .btn{width:100%}
+.hero-form .hf-note{text-align:center;color:var(--ink-3);font-size:12px;margin:11px 0 0}
+.hero-form .hf-err{color:var(--cta);font-weight:700;font-size:13px;margin:8px 0 0}
+.hero-form.sent{text-align:center}
+.hero-form .tick{width:58px;height:58px;border-radius:50%;background:#17652a;color:#fff;font-size:30px;display:grid;place-items:center;margin:4px auto 14px}
 .alti small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase}
 .alti b{font:800 28px/1 var(--f-display);font-variant-numeric:tabular-nums}
 .tag-price{position:absolute;right:-6px;top:56px;background:var(--sun);border-radius:20px;padding:14px 18px;box-shadow:0 18px 40px rgba(217,154,16,.35);transform:rotate(4deg)}
@@ -585,33 +597,32 @@ img{height:auto}
   <div class="wrap">
     <div>
       <span class="pill"><i>Bez kursu</i> Pierwszy lot? Nie trzeba doświadczenia</span>
-      <h1>Wznieś się na <span class="hl">400 m</span> nad Tuszynem. <span class="sky-t">Za 300 zł.</span></h1>
-      <p class="lead">Lot paralotnią w tandemie z pilotem, 25 minut od Łodzi*. Start za wyciągarką, bez skoków z góry. Ty podziwiasz widoki — pilot robi całą resztę.</p>
-      <div class="ctas">
-        <a href="#rezerwacja" class="btn btn-sun" data-mode="lot">Zarezerwuj lot →</a>
-        <a href="#rezerwacja" class="btn btn-line" data-mode="voucher">🎁 Kup voucher na prezent</a>
-      </div>
+      <h1>Lot paralotnią <span class="hl">w tandemie</span>. <span class="sky-t">Już od 299 zł.</span></h1>
+      <p class="lead">Latamy w okolicach Łodzi — start za wyciągarką, bez skoków z góry. Zostaw kontakt, a oddzwonimy i ustalimy termin.</p>
       <div class="trust">
         <div><span class="stars">★★★★★</span><span><b>4,8 w Google</b>5 ocen</span></div>
-        <div><span class="em">🪂</span><span><b>1 500+ lotów*</b>od 2018 roku</span></div>
-        <div><span class="em">🛡️</span><span><b>OC + NNW*</b>ubezpieczenie pasażera</span></div>
+        <div><span class="em">🪂</span><span><b>1 000 lotów*</b>każdego roku</span></div>
       </div>
     </div>
-    <div class="hero-vis">
-      <div class="window"><img src="img/tandem-air.jpg" srcset="img/tandem-air-800.jpg 800w, img/tandem-air.jpg 1280w" sizes="(max-width:640px) 100vw, 50vw" alt="Pasażer i pilot Sky Dream w locie tandemowym" fetchpriority="high" width="1280" height="852"></div>
-      <div class="alti" aria-label="Wysokość lotu około 400 metrów">
-        <div class="gauge" id="gauge"></div>
-        <div><small>Wysokość</small><b><span id="altNum">400</span> m</b></div>
-      </div>
-      <div class="tag-price"><small>Lot w tandemie</small><b>300 zł</b></div>
-      <div class="tag-live">Vouchery przez cały rok</div>
-    </div>
+    <aside class="hero-form" id="leadbox">
+      <h3>Zarezerwuj lot</h3>
+      <p class="hf-sub">Lot w tandemie — już od <b>299 zł</b>. Zostaw kontakt, a oddzwonimy i ustalimy termin.</p>
+      <form id="heroLead" novalidate>
+        <input id="hlName" type="text" autocomplete="name" placeholder="Imię i nazwisko">
+        <input id="hlPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Numer telefonu">
+        <label class="hf-opt"><input type="checkbox" id="hlVideo"> Nagranie z lotu (GoPro Max 2) +50 zł</label>
+        <button class="btn btn-sun" type="submit">Zarezerwuj lot →</button>
+        <p class="hf-note">Teraz nic nie płacisz. Oddzwonimy, aby ustalić termin.</p>
+        <p class="hf-err" id="hlErr" aria-live="polite"></p>
+      </form>
+    </aside>
   </div>
 </header>
 
 <div class="wrap">
   <div class="facts">
-    <div class="fact rv"><b>~400 m</b><span>wysokość po starcie za wyciągarką*</span></div>
+    <div class="fact rv"><b>~400 m n.p.m.</b><span>wysokość lotu*</span></div>
+    <div class="fact rv"><b>4–15 min</b><span>czas lotu w powietrzu*</span></div>
     <div class="fact rv"><b>40–90 kg</b><span>waga pasażera</span></div>
   </div>
 </div>
@@ -636,11 +647,11 @@ img{height:auto}
   <div class="wrap">
     <div class="cmp rv">
       <div class="head" style="margin-bottom:30px">
-        <div><span class="kicker">Co dostajesz za 300 zł</span><h2>Najtańszy sposób, żeby <span class="hl">naprawdę polecieć</span></h2></div>
+        <div><span class="kicker">Co dostajesz za 299 zł</span><h2>Najtańszy sposób, żeby <span class="hl">naprawdę polecieć</span></h2></div>
         <p>Porównaj z innymi atrakcjami „w powietrzu". Kupujesz bezpośrednio u nas, bez prowizji pośredników.</p>
       </div>
       <div class="bars">
-        <div class="bar us"><div class="lbl"><b>Sky Dream · tandem</b><span>ok. 5 min lotu, 400 m</span></div><div class="track"><div class="fill" style="width:24%">300 zł</div></div></div>
+        <div class="bar us"><div class="lbl"><b>Sky Dream · tandem</b><span>ok. 5 min lotu, 400 m</span></div><div class="track"><div class="fill" style="width:24%">299 zł</div></div></div>
         <div class="bar"><div class="lbl"><b>Tunel aerodynamiczny</b><span>ok. 2 min, w pomieszczeniu</span></div><div class="track"><div class="fill" style="width:24%">~300 zł</div></div></div>
         <div class="bar"><div class="lbl"><b>Paralotnia przez serwis voucherów</b><span>za wyciągarką, woj. łódzkie</span></div><div class="track"><div class="fill" style="width:52%">500–799 zł</div></div></div>
         <div class="bar"><div class="lbl"><b>Lot balonem</b><span>ok. 1 h, w grupie</span></div><div class="track"><div class="fill" style="width:72%">~900 zł</div></div></div>
@@ -661,7 +672,7 @@ img{height:auto}
     <div class="plans">
       <div class="plan rv">
         <span class="nm">Solo</span><h3>Lot dla jednej osoby</h3>
-        <div class="p">300 <small>zł</small></div><span class="per">1 osoba · ok. 5 min lotu</span>
+        <div class="p">299 <small>zł</small></div><span class="per">1 osoba · ok. 5 min lotu</span>
         <ul><li>Lot w tandemie z pilotem</li><li>Start za wyciągarką, ok. 400 m</li><li>Kask, uprząż i instruktaż</li><li>Ubezpieczenie OC + NNW*</li></ul>
         <a href="#rezerwacja" class="btn btn-line" data-mode="lot" data-qty="1">Rezerwuję</a>
       </div>
@@ -697,12 +708,12 @@ img{height:auto}
       <p class="lead">Skarpetki zapomną do wiosny. Lotu nad Tuszynem — nigdy. Kupujesz teraz, a obdarowany sam wybiera termin w sezonie.</p>
       <div class="occ"><span>🎄 Święta</span><span>🎂 Urodziny</span><span>❤️ Walentynki</span><span>💐 Dzień Kobiet</span><span>👔 Dzień Ojca</span><span>💍 Rocznica</span><span>🥂 Wieczór kawalerski</span></div>
       <ul class="vlist">
-        <li>Ważny 12 miesięcy od zakupu*, można przedłużyć</li>
+        <li>Ważny 12 miesięcy od zakupu*</li>
         <li>Na e-mail w 24 h lub w eleganckiej kopercie</li>
         <li>Płatność online przez Przelewy24 (BLIK, karta, przelew)</li>
         <li>Przełożenie z powodu pogody zawsze bezpłatne</li>
       </ul>
-      <a href="#rezerwacja" class="btn btn-ink" data-mode="voucher">Zamów voucher — od 300 zł →</a>
+      <a href="#rezerwacja" class="btn btn-ink" data-mode="voucher">Zamów voucher — od 299 zł →</a>
     </div>
     <div class="rv">
       <div class="ticket" aria-label="Przykładowy voucher Sky Dream">
@@ -711,7 +722,7 @@ img{height:auto}
           <h3>Lot paralotnią w tandemie</h3>
           <div class="row"><div>Dla<b>Kasi</b></div><div>Od<b>Tomka 💙</b></div><div>Miejsce<b>Tuszyn</b></div><div>Ważny do<b>12.2027</b></div></div>
         </div>
-        <div class="stub"><b>300 zł</b><span>1 lot<br>~400 m</span></div>
+        <div class="stub"><b>299 zł</b><span>1 lot<br>~400 m</span></div>
       </div>
       <div class="ticket-photo"><img src="img/wing-sky.jpg" srcset="img/wing-sky-800.jpg 800w, img/wing-sky.jpg 1280w" sizes="(max-width:1000px) 100vw, 45vw" alt="Paralotnia Sky Dream na niebie" loading="lazy" width="1280" height="852"></div>
     </div>
@@ -842,7 +853,7 @@ img{height:auto}
   <div class="wrap">
     <span class="kicker">Spełnij marzenie o locie</span>
     <h2>Z ziemi tego nie zobaczysz</h2>
-    <p>300 zł, około 5 minut i wspomnienie na całe życie. Dla siebie lub na prezent.</p>
+    <p>299 zł, około 5 minut i wspomnienie na całe życie. Dla siebie lub na prezent.</p>
     <div class="ctas">
       <a href="#rezerwacja" class="btn btn-sun" data-mode="lot">Zarezerwuj lot →</a>
       <a href="#rezerwacja" class="btn btn-line" data-mode="voucher">🎁 Kup voucher</a>
@@ -870,7 +881,7 @@ img{height:auto}
   <div class="wrap">
     <div class="facts">
       <div class="fact"><b>4,8 ★</b><span>ocena w Google, 5 opinii</span></div>
-      <div class="fact"><b>300 zł</b><span>lot w tandemie*</span></div>
+      <div class="fact"><b>299 zł</b><span>lot w tandemie*</span></div>
       <div class="fact"><b>~400 m</b><span>wysokość lotu*</span></div>
       <div class="fact"><b>A1</b><span>25 min od Łodzi*</span></div>
     </div>
@@ -1016,7 +1027,7 @@ img{height:auto}
       <h3 style="margin-top:28px">1. Sprzedawca</h3>
       <p>Sprzedawcą i organizatorem lotów jest <b>Sky Dream – Yuliia Makidon</b>, ul. Marysińska 45B/9, 91-850 Łódź, <b>NIP 7262720957</b>, e-mail: skydream.tandem@gmail.com, tel. 577 470 043. Miejsce startów: Stara Wieś, 95-080 Żeromin (gmina Tuszyn).</p>
       <h3 style="margin-top:22px">2. Przedmiot i ceny</h3>
-      <p>Przedmiotem sprzedaży jest lot paralotnią w tandemie z pilotem oraz vouchery na taki lot. Cena lotu dla jednej osoby wynosi <b>300 zł</b>. Usługi dodatkowe: film z lotu (GoPro Max 2) +50 zł, wysyłka vouchera w kopercie +25 zł. Wszystkie ceny są cenami brutto i zawierają obowiązkowe opłaty.</p>
+      <p>Przedmiotem sprzedaży jest lot paralotnią w tandemie z pilotem oraz vouchery na taki lot. Cena lotu dla jednej osoby wynosi <b>299 zł</b>. Usługi dodatkowe: film z lotu (GoPro Max 2) +50 zł, wysyłka vouchera w kopercie +25 zł. Wszystkie ceny są cenami brutto i zawierają obowiązkowe opłaty.</p>
       <h3 style="margin-top:22px">3. Płatność</h3>
       <p>Płatność odbywa się online za pośrednictwem serwisu <b>Przelewy24</b> (BLIK, karta płatnicza, przelew online). Po kliknięciu „Zapłać" Klient zostaje przekierowany na stronę Przelewy24 i wybiera wygodną metodę płatności. Operatorem płatności kartami jest PayPro SA Agent Rozliczeniowy, ul. Pastelowa 8, 60-198 Poznań, wpisana do Rejestru Przedsiębiorców KRS pod numerem 0000347935, NIP 7792369887, REGON 301345068.</p>
       <h3 style="margin-top:22px">4. Realizacja i vouchery</h3>
@@ -1194,7 +1205,7 @@ const withTimeout=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),
 function snapList(s){const d=s&&(s.docs||(Array.isArray(s)?s:null));return d?d.map(x=>x&&typeof x.data==='function'?Object.assign({_id:x.id},x.data()):x).filter(Boolean):[]}
 
 /* ===== Форма заявки ===== */
-const PRICE=300,VIDEO=50,PRINT=25;
+const PRICE=299,VIDEO=50,PRINT=25;
 const lead={mode:'lot',step:1,first:'',last:'',phone:'',weight:'',qty:1,loc:'stara-wies',video:false,vtype:'email',vfor:'',date:'',pay:'',done:false,saved:null,createdAt:null};
 const total=()=>PRICE*lead.qty+(lead.video?VIDEO*lead.qty:0)+(lead.mode==='voucher'&&lead.vtype==='print'?PRINT:0);
 async function saveLead(status){
@@ -1416,6 +1427,25 @@ setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){full();return}
  let s=null;n.textContent=0;function step(ts){if(!s)s=ts;const k=Math.min((ts-s)/2200,1),e=1-Math.pow(1-k,3);n.textContent=Math.round(400*e);g.style.background=`conic-gradient(var(--sky) 0 ${e*100}%,var(--sky-50) ${e*100}% 100%)`;if(k<1)requestAnimationFrame(step)}
  setTimeout(()=>requestAnimationFrame(step),400)})();
+
+/* ===== Lid-forma w hero ===== */
+(function(){const f=document.getElementById('heroLead');if(!f)return;const box=document.getElementById('leadbox');
+  const esc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+  f.addEventListener('submit',async e=>{e.preventDefault();
+    const name=document.getElementById('hlName').value.trim();
+    const phone=document.getElementById('hlPhone').value.trim();
+    const video=document.getElementById('hlVideo').checked;
+    const err=document.getElementById('hlErr');
+    if(name.length<2){err.textContent='Podaj imię i nazwisko';return}
+    if(phone.replace(/\D/g,'').length<9){err.textContent='Podaj numer telefonu (min. 9 cyfr)';return}
+    err.textContent='';const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Wysyłam…';
+    const sp=name.split(/\s+/);
+    const d={id:(self.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2,9)),type:'lot',firstName:sp[0]||name,lastName:sp.slice(1).join(' '),phone:phone,qty:1,weight:null,video:video,date:null,payment:null,total:299+(video?50:0),status:'submitted',lang:'pl'};
+    try{await fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)})}catch(e){}
+    box.classList.add('sent');
+    box.innerHTML='<div class="tick">✓</div><h3>Zgłoszenie przyjęte!</h3><p class="hf-sub">Dziękujemy, '+esc(name)+'! Oddzwonimy pod numer '+esc(phone)+', aby ustalić termin i szczegóły.</p><a class="btn btn-sun" href="https://wa.me/48577470043" target="_blank" rel="noopener">💬 Napisz na WhatsApp</a>';
+  });
+})();
 
 /* ===== Старт ===== */
 renderSteps();renderReviews();renderStars();
