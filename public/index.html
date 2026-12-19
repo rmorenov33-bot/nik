@@ -138,6 +138,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .hero-form .hf-err{color:var(--cta);font-weight:700;font-size:13px;margin:8px 0 0}
 .hero-form.sent{text-align:center}
 .hero-form .tick{width:58px;height:58px;border-radius:50%;background:#17652a;color:#fff;font-size:30px;display:grid;place-items:center;margin:4px auto 14px}
+.check.agree{align-items:flex-start;font-size:14px;line-height:1.45;margin:6px 0 2px}
+.check.agree a{color:var(--sky);text-decoration:underline;font-weight:700}
 .alti small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase}
 .alti b{font:800 28px/1 var(--f-display);font-variant-numeric:tabular-nums}
 .tag-price{position:absolute;right:-6px;top:56px;background:var(--sun);border-radius:20px;padding:14px 18px;box-shadow:0 18px 40px rgba(217,154,16,.35);transform:rotate(4deg)}
@@ -1206,7 +1208,7 @@ function snapList(s){const d=s&&(s.docs||(Array.isArray(s)?s:null));return d?d.m
 
 /* ===== Форма заявки ===== */
 const PRICE=299,VIDEO=50,PRINT=25;
-const lead={mode:'lot',step:1,first:'',last:'',phone:'',weight:'',qty:1,loc:'stara-wies',video:false,vtype:'email',vfor:'',date:'',pay:'',done:false,saved:null,createdAt:null};
+const lead={mode:'lot',step:1,first:'',last:'',phone:'',weight:'',qty:1,loc:'stara-wies',video:false,vtype:'email',vfor:'',date:'',pay:'',agree:false,done:false,saved:null,createdAt:null};
 const total=()=>PRICE*lead.qty+(lead.video?VIDEO*lead.qty:0)+(lead.mode==='voucher'&&lead.vtype==='print'?PRINT:0);
 async function saveLead(status){
   const now=new Date().toISOString();if(!lead.createdAt)lead.createdAt=now;
@@ -1263,6 +1265,7 @@ function renderSteps(){
     const opt=(v,t,s,ic)=>'<label class="payopt"><input type="radio" name="pay" value="'+v+'"'+(lead.pay===v?' checked':'')+'><span class="pi">'+ic+'</span><span><b>'+t+'</b><small>'+s+'</small></span></label>';
     h=prog()+'<form id="f3" novalidate><div class="field"><label>'+m('pay')+'</label>'
       +opt('transfer',m('payT'),m('payTs'),'🏦')+opt('blik',m('payB'),m('payBs'),'📱')+'</div>'
+      +'<label class="check agree"><input type="checkbox" id="fAgree"'+(lead.agree?' checked':'')+'> Akceptuję <a href="#regulamin" target="_blank" rel="noopener">regulamin</a> oraz <a href="#regulamin" target="_blank" rel="noopener">politykę prywatności</a> i zasady zamówienia.</label>'
       +'<p class="err hide" id="err"></p><div class="total"><span>'+m('total')+'</span><b>'+total()+' zł</b></div>'
       +'<div class="navrow"><button type="button" class="btn btn-line" id="back">'+m('back')+'</button><button class="btn btn-sun" type="submit">'+m('submit')+'</button></div></form>';
   }
@@ -1286,7 +1289,8 @@ function renderSteps(){
       btn.disabled=true;await saveLead('details');lead.step=3;
     }else{
       const p=(f.querySelector('input[name=pay]:checked')||{}).value;if(!p)return err(m('ePay'));
-      lead.pay=p;btn.disabled=true;await saveLead('submitted');track('lead_submitted',{type:lead.mode,value:total(),currency:'PLN'});lead.done=true;
+      if(!$('fAgree').checked)return err('Aby kontynuować, zaakceptuj regulamin i politykę prywatności.');
+      lead.agree=true;lead.pay=p;btn.disabled=true;await saveLead('submitted');track('lead_submitted',{type:lead.mode,value:total(),currency:'PLN'});lead.done=true;
     }
     renderSteps();translatePage();
     const top=$('orderForm').getBoundingClientRect().top;if(top<0)$('orderForm').scrollIntoView({behavior:'smooth',block:'start'});
