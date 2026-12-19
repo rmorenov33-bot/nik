@@ -1,7 +1,9 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta http-equiv="content-language" content="pl">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sky Dream — lot paralotnią w tandemie pod Łodzią · 299 zł</title>
 <meta name="description" content="Lot paralotnią w tandemie z pilotem. Stara Wieś (gmina Tuszyn), koło Łodzi. Start za wyciągarką, około 400 m. 299 zł. Vouchery na prezent.">
@@ -100,7 +102,17 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .navtel{font-weight:800;font-size:15px;white-space:nowrap}
 
 /* hero */
-.hero{background:linear-gradient(180deg,var(--sky-50),var(--paper) 85%);overflow:hidden;padding-block:64px 90px}
+.hero{position:relative;background:#0b3a94 url("img/tandem-air.jpg") center 32%/cover no-repeat;overflow:hidden;padding-block:72px 96px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,18,52,.5),rgba(5,18,52,.26) 34%,rgba(5,18,52,.46) 62%,rgba(5,18,52,.8));z-index:0}
+.hero .cloud{display:none}
+.hero .pill{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.28)}
+.hero .pill i{background:var(--cta);color:#fff}
+.hero h1,.hero h1 .hl{color:#fff}
+.hero h1 .sky-t{color:#9fd4ff}
+.hero .lead{color:rgba(255,255,255,.93)}
+.hero .trust>div{color:#fff}
+.hero .trust b{color:#fff}
+.hero .trust span{color:rgba(255,255,255,.86)}
 .cloud{position:absolute;border-radius:999px;background:var(--white);opacity:.85;pointer-events:none}
 .cloud::before,.cloud::after{content:"";position:absolute;background:var(--white);border-radius:50%}
 .cl1{width:220px;height:60px;top:70px;left:-40px;animation:drift 40s ease-in-out infinite}
@@ -108,7 +120,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .cl2{width:160px;height:44px;top:40px;right:38%;opacity:.6;animation:drift 55s ease-in-out infinite reverse}
 .cl2::before{width:70px;height:70px;top:-32px;left:30px}.cl2::after{width:50px;height:50px;top:-20px;left:85px}
 @keyframes drift{50%{transform:translateX(60px)}}
-.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero .wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero .hero-form{order:-1}
 .hero .wrap>*{min-width:0}
 .pill{display:inline-flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 7px;font-weight:600;font-size:14px;color:var(--ink-2);box-shadow:0 4px 14px rgba(14,34,56,.06)}
 .pill i{font-style:normal;background:var(--coral);color:var(--white);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
@@ -140,6 +153,11 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .hero-form .tick{width:58px;height:58px;border-radius:50%;background:#17652a;color:#fff;font-size:30px;display:grid;place-items:center;margin:4px auto 14px}
 .check.agree{align-items:flex-start;font-size:14px;line-height:1.45;margin:6px 0 2px}
 .check.agree a{color:var(--sky);text-decoration:underline;font-weight:700}
+.reg-meta{color:var(--ink-2);margin:-6px 0 6px;font-size:15px}
+.reg h3{margin:26px 0 6px;font-size:18px;color:var(--ink)}
+.reg ol{margin:0 0 6px;padding-left:24px}
+.reg li{margin:5px 0;color:var(--ink-2);line-height:1.55}
+.reg-sign{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-2);font-size:15px;line-height:1.7}
 .alti small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase}
 .alti b{font:800 28px/1 var(--f-display);font-variant-numeric:tabular-nums}
 .tag-price{position:absolute;right:-6px;top:56px;background:var(--sun);border-radius:20px;padding:14px 18px;box-shadow:0 18px 40px rgba(217,154,16,.35);transform:rotate(4deg)}
@@ -893,7 +911,7 @@ img{height:auto}
   <section class="inkband" id="pilot" style="margin-top:72px">
     <div class="wrap">
       <div class="head rv">
-        <div><span class="kicker">Pilot i bezpieczeństwo</span><h2>Lecisz z kimś, kto robił to <span style="color:var(--sun)">ponad 1 500 razy*</span></h2></div>
+        <div><span class="kicker">Pilot i bezpieczeństwo</span><h2>Lecisz z kimś, kto robił to <span style="color:var(--sun)">ponad 1 000 razy*</span></h2></div>
         <p>W tandemie całym lotem steruje pilot. Twoje zadanie to kilka kroków na starcie i uśmiech do kamery.</p>
       </div>
       <div class="pilot">
@@ -907,7 +925,7 @@ img{height:auto}
         <div>
           <div class="bignums rv">
             <div><b>14 lat*</b><span>w powietrzu</span></div>
-            <div><b>1 500+*</b><span>lotów tandemowych</span></div>
+            <div><b>1 000+*</b><span>lotów tandemowych</span></div>
             <div><b>100%</b><span>lotów tylko przy dobrej pogodzie</span></div>
           </div>
           <div class="creds">
@@ -1024,21 +1042,158 @@ img{height:auto}
   <div class="subbar"><div class="wrap"><a href="#top" class="back">← Strona główna</a><span>Regulamin i polityka prywatności</span></div></div>
   <section style="background:var(--white)">
     <div class="wrap" style="max-width:860px">
-      <span class="kicker">Regulamin sprzedaży</span>
-      <h2>Regulamin sprzedaży Sky Dream</h2>
-      <h3 style="margin-top:28px">1. Sprzedawca</h3>
-      <p>Sprzedawcą i organizatorem lotów jest <b>Sky Dream – Yuliia Makidon</b>, ul. Marysińska 45B/9, 91-850 Łódź, <b>NIP 7262720957</b>, e-mail: skydream.tandem@gmail.com, tel. 577 470 043. Miejsce startów: Stara Wieś, 95-080 Żeromin (gmina Tuszyn).</p>
-      <h3 style="margin-top:22px">2. Przedmiot i ceny</h3>
-      <p>Przedmiotem sprzedaży jest lot paralotnią w tandemie z pilotem oraz vouchery na taki lot. Cena lotu dla jednej osoby wynosi <b>299 zł</b>. Usługi dodatkowe: film z lotu (GoPro Max 2) +50 zł, wysyłka vouchera w kopercie +25 zł. Wszystkie ceny są cenami brutto i zawierają obowiązkowe opłaty.</p>
-      <h3 style="margin-top:22px">3. Płatność</h3>
-      <p>Płatność odbywa się online za pośrednictwem serwisu <b>Przelewy24</b> (BLIK, karta płatnicza, przelew online). Po kliknięciu „Zapłać" Klient zostaje przekierowany na stronę Przelewy24 i wybiera wygodną metodę płatności. Operatorem płatności kartami jest PayPro SA Agent Rozliczeniowy, ul. Pastelowa 8, 60-198 Poznań, wpisana do Rejestru Przedsiębiorców KRS pod numerem 0000347935, NIP 7792369887, REGON 301345068.</p>
-      <h3 style="margin-top:22px">4. Realizacja i vouchery</h3>
-      <p>Termin lotu ustalany jest indywidualnie — telefonicznie lub przez WhatsApp. Voucher jest ważny 12 miesięcy od daty zakupu i jest imienny. Voucher elektroniczny wysyłamy na e-mail w ciągu 24 godzin; voucher w kopercie wysyłamy pocztą lub do odbioru osobistego. Loty odbywają się wyłącznie w bezpiecznych warunkach pogodowych; w razie złej pogody termin przekładamy bezpłatnie.</p>
-      <h3 style="margin-top:22px">5. Odstąpienie od umowy i reklamacje</h3>
-      <p>Konsument ma prawo odstąpić od umowy w terminie 14 dni. Prawo odstąpienia nie przysługuje po pełnym wykonaniu usługi za wyraźną zgodą Klienta. Oświadczenie o odstąpieniu oraz reklamacje można przesłać na adres e-mail: skydream.tandem@gmail.com — rozpatrujemy je w ciągu 14 dni. W przypadku rezygnacji na miejscu w dniu lotu pobierana jest opłata organizacyjna 50 zł.</p>
-      <p style="margin-top:10px;color:var(--ink-2);font-size:15px">Wzór oświadczenia o odstąpieniu: „Niniejszym informuję o odstąpieniu od umowy o świadczenie usługi lotu paralotnią. Data zawarcia umowy, imię i nazwisko, adres, data, podpis."</p>
+      <span class="kicker">Regulamin</span>
+      <h2>Regulamin lotów tandemowych i sprzedaży voucherów</h2>
+      <p class="reg-meta">Sky Dream – Yuliia Makidon · Obowiązuje od dnia 10.06.2026 r.</p>
+      <div class="reg">
+        <h3>§1. Dane Organizatora i postanowienia ogólne</h3>
+        <ol>
+          <li>Organizatorem lotów tandemowych jest Sky Dream – Yuliia Makidon.</li>
+          <li>Adres: ul. Marysińska 45B/9, 91-850 Łódź; NIP: 7262720957; e-mail: skydream.tandem@gmail.com; telefon: 577 470 043.</li>
+          <li>Regulamin określa zasady zakupu, rezerwacji, realizacji i odwoływania lotów tandemowych na paralotni oraz zakupu i realizacji voucherów podarunkowych.</li>
+          <li>Loty odbywają się na paralotni w tandemie z uprawnionym pilotem, przy wykorzystaniu wyciągarki.</li>
+          <li>Miejscem wykonywania lotów jest lądowisko Żeromin – Tuszyn lub inne miejsce wskazane przez Organizatora.</li>
+          <li>Dokonanie zakupu oznacza akceptację regulaminu, z zastrzeżeniem bezwzględnie obowiązujących przepisów prawa.</li>
+        </ol>
+        <h3>§2. Zakup i płatności</h3>
+        <ol>
+          <li>Zakupu lotu lub vouchera można dokonać za pośrednictwem strony internetowej lub poprzez bezpośredni kontakt z Organizatorem.</li>
+          <li>Cena standardowego lotu tandemowego wynosi 300 zł.</li>
+          <li>Aktualna cena usług dodatkowych jest przedstawiana Klientowi przed zakupem.</li>
+          <li>Dostępne metody płatności mogą obejmować BLIK, karty płatnicze, Google Pay, Apple Pay oraz przelew bankowy.</li>
+          <li>Zamówienie zostaje przyjęte do realizacji po otrzymaniu płatności, chyba że strony uzgodnią inaczej.</li>
+          <li>Zakup lotu nie oznacza automatycznej rezerwacji konkretnego terminu. Termin należy wcześniej uzgodnić z Organizatorem.</li>
+        </ol>
+        <h3>§3. Rezerwacja terminu</h3>
+        <ol>
+          <li>Termin lotu ustalany jest indywidualnie z Klientem.</li>
+          <li>Ze względu na zależność lotów od warunków atmosferycznych zaleca się kontakt około 4 dni przed planowanym terminem.</li>
+          <li>Wstępna ocena prognozy pogody nie stanowi gwarancji realizacji lotu.</li>
+          <li>Ostateczne potwierdzenie możliwości wykonania lotu następuje zazwyczaj 1–2 dni przed planowanym terminem.</li>
+          <li>Organizator zastrzega sobie prawo do zmiany lub odwołania terminu ze względów bezpieczeństwa.</li>
+        </ol>
+        <h3>§4. Warunki uczestnictwa</h3>
+        <ol>
+          <li>Orientacyjny dopuszczalny zakres masy ciała pasażera wynosi od 40 kg do 90 kg.</li>
+          <li>Udział osób niepełnoletnich wymaga uprzedniej zgody rodzica lub opiekuna prawnego. Organizator może poprosić o okazanie dokumentu potwierdzającego tożsamość oraz uprawnienie do wyrażenia zgody.</li>
+          <li>Rodzic lub opiekun prawny powinien uczestniczyć w procesie rezerwacji i dopełnić formalności wymaganych przed lotem. Obecność rodzica lub opiekuna na miejscu może być wymagana przez Organizatora.</li>
+          <li>Możliwość udziału osoby niepełnoletniej, w tym jej minimalny wiek, jest ustalana indywidualnie z Organizatorem i pilotem, z uwzględnieniem wymagań bezpieczeństwa.</li>
+          <li>Pasażer zobowiązany jest poinformować Organizatora lub pilota o okolicznościach zdrowotnych mogących mieć wpływ na bezpieczeństwo lotu.</li>
+          <li>Do lotu nie zostanie dopuszczona osoba znajdująca się pod wpływem alkoholu, środków odurzających lub innych substancji ograniczających sprawność psychofizyczną.</li>
+          <li>Ostateczną decyzję o dopuszczeniu pasażera do lotu podejmuje pilot.</li>
+          <li>Organizator lub pilot może odmówić wykonania lotu, jeżeli istnieją uzasadnione obawy dotyczące bezpieczeństwa.</li>
+        </ol>
+        <h3>§5. Przebieg lotu</h3>
+        <ol>
+          <li>Lot tandemowy odbywa się na paralotni z pilotem, a start następuje przy wykorzystaniu wyciągarki (holowanie za pomocą wyciągarki).</li>
+          <li>Przed lotem pasażer otrzymuje instruktaż dotyczący zasad bezpieczeństwa, startu, zachowania podczas lotu i lądowania.</li>
+          <li>Pasażer zobowiązany jest do stosowania się do poleceń pilota oraz personelu obsługującego start.</li>
+          <li>Lot wykonywany jest wyłącznie w warunkach uznanych przez pilota za bezpieczne.</li>
+          <li>Orientacyjny czas lotu wynosi około 5 minut, a orientacyjna wysokość lotu około 400 metrów. Są to wartości orientacyjne, a nie gwarantowane parametry usługi.</li>
+          <li>Rzeczywista wysokość i czas lotu mogą różnić się w zależności od warunków atmosferycznych, technicznych, operacyjnych oraz decyzji pilota.</li>
+          <li>Pilot może odpowiednio skrócić lot lub zakończyć go wcześniej, jeżeli wymaga tego bezpieczeństwo.</li>
+          <li>Pasażer nie może samodzielnie ingerować w sprzęt ani wykonywać czynności niezgodnych z instrukcjami pilota.</li>
+        </ol>
+        <h3>§6. Zmiana terminu przez Klienta</h3>
+        <ol>
+          <li>Klient ma możliwość bezpłatnej zmiany zarezerwowanego terminu lotu.</li>
+          <li>Warunkiem bezpłatnej zmiany jest zgłoszenie takiej potrzeby najpóźniej 72 godziny przed planowanym terminem lotu.</li>
+          <li>Zmiana terminu jest realizowana w miarę dostępności wolnych terminów.</li>
+          <li>Zmiana terminu zgłoszona później niż 72 godziny przed lotem wymaga indywidualnego uzgodnienia z Organizatorem.</li>
+        </ol>
+        <h3>§7. Odwołanie lotu z przyczyn pogodowych lub bezpieczeństwa</h3>
+        <ol>
+          <li>Loty tandemowe są uzależnione od warunków atmosferycznych, w szczególności siły i kierunku wiatru, turbulencji, opadów i widoczności.</li>
+          <li>O możliwości wykonania lotu decyduje pilot.</li>
+          <li>Organizator lub pilot ma prawo odwołać lot w przypadku nieodpowiednich warunków pogodowych, technicznych lub innych okoliczności wpływających na bezpieczeństwo.</li>
+          <li>W przypadku odwołania lotu z przyczyn niezależnych od Klienta Klient ma prawo do bezpłatnej zmiany terminu albo zwrotu pełnej kwoty zapłaconej za niewykonaną usługę.</li>
+          <li>Wybór pomiędzy zmianą terminu a zwrotem pieniędzy należy do Klienta.</li>
+          <li>W przypadku vouchera jego ważność zostaje odpowiednio przedłużona, jeżeli realizacja lotu nie była możliwa z przyczyn leżących po stronie Organizatora.</li>
+        </ol>
+        <h3>§8. Rezygnacja i zwrot pieniędzy</h3>
+        <ol>
+          <li>Organizator umożliwia dobrowolny zwrot środków za zakupiony voucher w terminie 90 dni od daty zakupu, pod warunkiem że voucher nie został wykorzystany.</li>
+          <li>Po upływie 90 dni dobrowolny zwrot za niewykorzystany voucher nie przysługuje, z zastrzeżeniem praw Klienta wynikających z obowiązujących przepisów prawa.</li>
+          <li>Zwrot środków następuje przy użyciu pierwotnej metody płatności, chyba że Klient wyraźnie zgodzi się na inną bezpłatną metodę.</li>
+          <li>W przypadku umów zawieranych na odległość zastosowanie mają przepisy ustawy o prawach konsumenta.</li>
+          <li>W odniesieniu do usług rekreacyjnych lub sportowych realizowanych w konkretnym dniu lub okresie może mieć zastosowanie wyjątek od prawa odstąpienia od umowy określony w art. 38 ust. 1 pkt 12 ustawy o prawach konsumenta.</li>
+          <li>Postanowienia dotyczące dobrowolnego zwrotu nie ograniczają ustawowych praw konsumenta.</li>
+        </ol>
+        <h3>§9. Vouchery podarunkowe</h3>
+        <ol>
+          <li>Voucher uprawnia do skorzystania z lotu tandemowego oferowanego przez Sky Dream.</li>
+          <li>Standardowy okres ważności vouchera wynosi 12 miesięcy od dnia zakupu.</li>
+          <li>Termin realizacji vouchera należy wcześniej uzgodnić z Organizatorem.</li>
+          <li>Voucher jest wystawiany na konkretną osobę i ma charakter imienny.</li>
+          <li>Voucher nie podlega przekazaniu, odsprzedaży ani wykorzystaniu przez osoby trzecie. Z usługi może skorzystać wyłącznie osoba wskazana na voucherze.</li>
+          <li>W przypadku braku możliwości realizacji lotu z przyczyn pogodowych lub bezpieczeństwa termin ważności vouchera zostaje odpowiednio przedłużony.</li>
+          <li>Voucher nie podlega wymianie na gotówkę, z wyjątkiem sytuacji, w których zwrot wynika z przepisów prawa lub zasad dobrowolnego zwrotu określonych w §8.</li>
+        </ol>
+        <h3>§10. Rezygnacja z lotu po przybyciu na miejsce</h3>
+        <ol>
+          <li>Jeżeli Klient stawi się w miejscu realizacji usługi, potwierdzi gotowość do udziału w locie oraz podpisze wymagane dokumenty, a następnie z własnej inicjatywy zrezygnuje z lotu z przyczyn leżących po jego stronie, Organizator może naliczyć opłatę organizacyjną w wysokości 50 zł.</li>
+          <li>Opłata dotyczy sytuacji, w której termin i miejsce realizacji usługi zostały zarezerwowane dla Klienta, a Organizator poniósł uzasadnione koszty organizacyjne związane z przygotowaniem lotu.</li>
+          <li>Warunek naliczenia opłaty musi zostać przedstawiony Klientowi przed zakupem lub rezerwacją oraz zaakceptowany przed rozpoczęciem realizacji usługi. Sam podpis pod oświadczeniem dotyczącym bezpieczeństwa nie zastępuje akceptacji warunków handlowych.</li>
+          <li>Opłata nie jest naliczana, jeżeli lot nie odbywa się z powodu warunków atmosferycznych, przyczyn technicznych, decyzji Organizatora lub pilota albo odmowy dopuszczenia Klienta do lotu ze względów bezpieczeństwa.</li>
+          <li>Jeżeli Klient dokonał pełnej płatności, ewentualna opłata może zostać rozliczona z kwoty podlegającej zwrotowi wyłącznie w zakresie dopuszczalnym przez obowiązujące przepisy prawa.</li>
+          <li>Postanowienia niniejszego paragrafu nie ograniczają ustawowych praw konsumenta ani prawa do złożenia reklamacji.</li>
+        </ol>
+        <h3>§11. Spóźnienie i niestawienie się na lot</h3>
+        <ol>
+          <li>Klient zobowiązany jest stawić się w ustalonym miejscu o uzgodnionej godzinie.</li>
+          <li>Organizator przewiduje do 10 minut oczekiwania na spóźnionego Klienta, o ile harmonogram i warunki operacyjne na to pozwalają.</li>
+          <li>Spóźnienie należy niezwłocznie zgłosić telefonicznie pod numerem 577 470 043. Możliwość przyjęcia spóźnionego Klienta zależy od chwili przekazania informacji o spóźnieniu, aktualnych i prognozowanych warunków pogodowych, harmonogramu lotów oraz dostępnego czasu.</li>
+          <li>Spóźnienie wynoszące 30 minut lub więcej może zostać uznane za niestawienie się Klienta. W takim przypadku rezerwacja może zostać anulowana, a usługa uznana za niewykorzystaną z przyczyn leżących po stronie Klienta, z uwzględnieniem obowiązujących przepisów prawa.</li>
+          <li>Również przy krótszym spóźnieniu Organizator może nie być w stanie zrealizować lotu, jeżeli nie pozwalają na to warunki pogodowe, harmonogram lub względy bezpieczeństwa. Organizator poinformuje Klienta o dostępnych możliwościach.</li>
+          <li>W przypadku niestawienia się Klienta bez wcześniejszego kontaktu rezerwacja może zostać anulowana. W odniesieniu do vouchera skutki niestawienia się będą oceniane z uwzględnieniem regulaminu i obowiązujących przepisów prawa.</li>
+        </ol>
+        <h3>§12. Zdjęcia i nagrania wideo</h3>
+        <ol>
+          <li>Nagranie wideo z lotu przy użyciu kamery GoPro Max 2 jest usługą dodatkowo płatną i nie jest wliczone w cenę standardowego lotu, chyba że oferta wyraźnie stanowi inaczej.</li>
+          <li>Cena nagrania jest przedstawiana Klientowi przed zakupem usługi dodatkowej.</li>
+          <li>Materiał wideo jest przekazywany Klientowi w formie elektronicznej, za pośrednictwem linku lub innego uzgodnionego, dogodnego dla Klienta sposobu.</li>
+          <li>Organizator przechowuje nagranie przez 7 dni od dnia jego udostępnienia lub przygotowania do przekazania. Po upływie tego terminu plik może zostać usunięty i jego ponowne udostępnienie może nie być możliwe.</li>
+          <li>Przed wykonaniem nagrania Klient zapoznaje się z odrębnym oświadczeniem dotyczącym nagrywania i przekazania materiału oraz podpisuje je, jeżeli jest to wymagane.</li>
+          <li>Wykorzystanie wizerunku Klienta w materiałach reklamowych, na stronie internetowej lub w mediach społecznościowych wymaga odrębnej, dobrowolnej zgody. Zgoda na nagranie na potrzeby prywatne nie oznacza zgody na publikację wizerunku.</li>
+          <li>Brak zgody na publikację wizerunku nie wpływa na możliwość skorzystania z lotu.</li>
+        </ol>
+        <h3>§13. Bezpieczeństwo i odpowiedzialność</h3>
+        <ol>
+          <li>Bezpieczeństwo pasażera jest priorytetem podczas organizacji i realizacji lotu.</li>
+          <li>Loty wykonywane są przez pilota posiadającego wymagane uprawnienia.</li>
+          <li>Pasażer zobowiązany jest przybyć punktualnie, znajdować się w stanie umożliwiającym bezpieczny udział w locie, przekazać pilotowi istotne informacje dotyczące stanu zdrowia lub innych okoliczności mogących wpływać na bezpieczeństwo, stosować się do instruktażu i poleceń pilota oraz personelu, używać przekazanego wyposażenia ochronnego zgodnie z instrukcją i nie ingerować w sprzęt.</li>
+          <li>Pasażer nie może uczestniczyć w locie pod wpływem alkoholu, narkotyków ani innych substancji ograniczających sprawność psychofizyczną. Pasażer powinien niezwłocznie poinformować pilota o złym samopoczuciu lub zmianie stanu zdrowia przed lotem.</li>
+          <li>Pilot ma prawo odmówić dopuszczenia pasażera do lotu lub przerwać przygotowania, jeżeli pasażer nie stosuje się do poleceń, zachowuje się agresywnie, znajduje się pod wpływem alkoholu lub innych substancji, nie spełnia ograniczeń dotyczących masy ciała albo jego zachowanie lub stan stwarza uzasadnione zagrożenie dla bezpieczeństwa.</li>
+          <li>Pilot lub Organizator może odmówić wykonania lotu również z powodu nieodpowiednich warunków atmosferycznych, technicznych lub innych okoliczności wpływających na bezpieczeństwo. Finansowe skutki odmowy zależą od jej przyczyny i są określone w odpowiednich postanowieniach Regulaminu. Opłata 50 zł, o której mowa w §10, nie jest naliczana, jeżeli odmowa wynika z decyzji pilota lub Organizatora niezawinionej przez Klienta.</li>
+          <li>Pasażer zobowiązany jest korzystać ze sprzętu i wyposażenia z należytą ostrożnością. Pasażer może ponosić odpowiedzialność za szkodę w sprzęcie lub innym mieniu Organizatora, jeżeli szkoda powstała z jego winy, na zasadach określonych w obowiązujących przepisach prawa. Odpowiedzialność nie obejmuje normalnego zużycia ani zdarzeń, za które pasażer nie ponosi odpowiedzialności.</li>
+          <li>Organizator informuje, że posiadane przez niego komercyjne ubezpieczenie działalności nie obejmuje ochroną ubezpieczeniową pasażera w zakresie następstw nieszczęśliwych wypadków ani osobistej ochrony ubezpieczeniowej pasażera. Klient może rozważyć zawarcie we własnym zakresie odpowiedniego ubezpieczenia. Informacja ta nie wyłącza ani nie ogranicza odpowiedzialności Organizatora lub pilota wynikającej z bezwzględnie obowiązujących przepisów prawa.</li>
+          <li>Lot paralotnią wiąże się z ryzykiem charakterystycznym dla aktywności lotniczej. Przed lotem pasażer otrzymuje informacje o zasadach bezpieczeństwa i składa wymagane odrębne oświadczenia.</li>
+          <li>Organizator i pilot ponoszą odpowiedzialność na zasadach określonych w obowiązujących przepisach prawa. Regulamin nie wyłącza ani nie ogranicza odpowiedzialności w zakresie, w jakim takie wyłączenie lub ograniczenie byłoby niedopuszczalne na mocy prawa.</li>
+        </ol>
+        <h3>§14. Reklamacje</h3>
+        <ol>
+          <li>Klient ma prawo złożyć reklamację dotyczącą zakupu lub realizacji usługi.</li>
+          <li>Reklamacje można składać e-mailowo: skydream.tandem@gmail.com lub pisemnie na adres: ul. Marysińska 45B/9, 91-850 Łódź.</li>
+          <li>Reklamacja powinna zawierać imię i nazwisko Klienta, dane kontaktowe, numer zamówienia lub vouchera oraz opis problemu.</li>
+          <li>Organizator udziela odpowiedzi na reklamację w terminie 14 dni od jej otrzymania, o ile przepisy szczególne nie przewidują innego terminu.</li>
+          <li>Odpowiedź zostanie przekazana Klientowi drogą elektroniczną lub w inny uzgodniony sposób.</li>
+        </ol>
+        <h3>§15. Dane osobowe</h3>
+        <ol>
+          <li>Szczegółowe informacje dotyczące przetwarzania danych osobowych Klientów, w tym cele, podstawy prawne, okres przechowywania danych oraz prawa osób, których dane dotyczą, zostały określone w odrębnej informacji dotyczącej przetwarzania danych osobowych (RODO).</li>
+          <li>Klient otrzymuje lub ma możliwość zapoznania się z tą informacją przed przekazaniem danych osobowych.</li>
+        </ol>
+        <h3>§16. Postanowienia końcowe</h3>
+        <ol>
+          <li>W sprawach nieuregulowanych niniejszym regulaminem zastosowanie mają przepisy prawa polskiego, w szczególności Kodeksu cywilnego oraz ustawy o prawach konsumenta.</li>
+          <li>Żadne postanowienie regulaminu nie ogranicza praw konsumenta wynikających z bezwzględnie obowiązujących przepisów prawa.</li>
+          <li>Organizator zastrzega sobie prawo do zmiany regulaminu, przy czym zmiany nie naruszają praw nabytych Klientów ani warunków już zawartych umów.</li>
+          <li>Regulamin jest udostępniany Klientowi przed dokonaniem zakupu w sposób umożliwiający jego zapisanie i odtworzenie.</li>
+        </ol>
+      </div>
+      <p class="reg-sign">Sky Dream – Yuliia Makidon<br>ul. Marysińska 45B/9, 91-850 Łódź<br>NIP: 7262720957<br>skydream.tandem@gmail.com · 577 470 043</p>
 
-      <span class="kicker" id="polityka" style="margin-top:48px;display:inline-block">Polityka prywatności</span>
+            <span class="kicker" id="polityka" style="margin-top:48px;display:inline-block">Polityka prywatności</span>
       <h2>Polityka prywatności (RODO)</h2>
       <p>Administratorem danych osobowych jest Sky Dream – Yuliia Makidon, ul. Marysińska 45B/9, 91-850 Łódź, NIP 7262720957, e-mail: skydream.tandem@gmail.com.</p>
       <h3 style="margin-top:22px">Cele i podstawy przetwarzania</h3>

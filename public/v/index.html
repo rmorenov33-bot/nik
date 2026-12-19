@@ -1,7 +1,9 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta http-equiv="content-language" content="pl">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sky Dream — zarezerwuj lot paralotnią · 299 zł</title>
 <meta name="description" content="Lot paralotnią w tandemie nad Tuszynem. Zarezerwuj w 3 krokach — 299 zł. Płatność online Przelewy24.">
@@ -28,13 +30,17 @@ header.nav{background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .logo img{width:40px;height:40px}.logo b{font-family:'Unbounded',sans-serif;font-size:17px}.logo small{display:block;color:var(--ink-2);font-size:11px;font-weight:600}
 .tel{font-weight:800;color:var(--ink);text-decoration:none;font-size:15px}
-.hero{padding:26px 0 8px;text-align:center}
-.hero .pic{border-radius:20px;overflow:hidden;margin:16px 0;box-shadow:0 14px 40px rgba(11,58,148,.18);aspect-ratio:16/10;background:var(--sky-100)}
-.hero .pic img{width:100%;height:100%;object-fit:cover}
+.hero{position:relative;padding:34px 0 84px;text-align:center;background:#0b3a94 url(/img/tandem-air.jpg) center 30%/cover no-repeat;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,18,52,.5),rgba(5,18,52,.3) 42%,rgba(5,18,52,.64));z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{color:#fff}
+.hero h1 .sky-t{color:#9fd4ff}
+.hero .lead{color:rgba(255,255,255,.93)}
+.hero .badge{background:rgba(255,255,255,.2);color:#fff}
 .lead{color:var(--ink-2);font-size:17px;margin:0 auto 6px;max-width:460px}
 .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
 .badge{background:var(--sky-50);color:var(--sky-deep);border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px}
-.card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:20px;margin:18px 0 30px;box-shadow:0 10px 34px rgba(11,58,148,.08)}
+.card{position:relative;z-index:2;background:var(--white);border:1px solid var(--line);border-radius:22px;padding:22px;margin:-48px 0 30px;box-shadow:0 18px 46px rgba(11,58,148,.18)}
 .prog{display:flex;gap:6px;margin-bottom:6px}.prog i{height:6px;border-radius:4px;flex:1;background:var(--sky-100)}.prog i.on{background:var(--sky)}.prog i.cur{background:var(--sun)}
 .steplbl{font-weight:700;color:var(--ink-2);font-size:14px;margin-bottom:14px}
 label.fl{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
@@ -74,8 +80,7 @@ small.pm{display:block;color:var(--ink-2);font-size:12px;margin-top:8px;text-ali
 <section class="hero"><div class="wrap">
   <h1>Poleć <span class="hl">400 m</span> nad Tuszynem. <span class="sky-t">Za 299 zł.</span></h1>
   <p class="lead">Lot paralotnią w tandemie z pilotem, 25 minut od Łodzi. Start za wyciągarką — Ty podziwiasz widoki, pilot robi resztę.</p>
-  <div class="pic"><img src="/img/tandem-air.jpg" alt="Lot tandemowy Sky Dream" width="1280" height="852" fetchpriority="high"></div>
-  <div class="badges"><span class="badge">★ 4,8 w Google</span><span class="badge">🛡️ OC + NNW</span><span class="badge">🎁 Voucher 12 m-cy</span></div>
+  <div class="badges"><span class="badge">★ 4,8 w Google</span><span class="badge">🎁 Voucher 12 m-cy</span></div>
 </div></section>
 
 <div class="wrap">
