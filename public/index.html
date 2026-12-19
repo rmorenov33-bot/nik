@@ -103,8 +103,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .navtel{font-weight:800;font-size:15px;white-space:nowrap}
 
 /* hero */
-.hero{position:relative;background:#0b3a94 url("img/hero-tandem.jpg") center 38%/cover no-repeat;overflow:hidden;padding-block:72px 96px}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,18,52,.5),rgba(5,18,52,.26) 34%,rgba(5,18,52,.46) 62%,rgba(5,18,52,.8));z-index:0}
+.hero{position:relative;background:#0b3a94 url("img/hero-tandem.jpg") right 36%/cover no-repeat;overflow:hidden;padding-block:60px 80px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,18,52,.9),rgba(5,18,52,.66) 40%,rgba(5,18,52,.26) 64%,rgba(5,18,52,0) 90%);z-index:0}
 .hero .cloud{display:none}
 .hero .pill{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.28)}
 .hero .pill i{background:var(--cta);color:#fff}
@@ -113,9 +113,15 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .hero .lead{color:rgba(255,255,255,.93)}
 .hero .trust>div{color:#fff}
 .hero .trust b{color:#fff}
-.hero .trust span{color:rgba(255,255,255,.86)}
-.hero-copy{background:linear-gradient(180deg,rgba(5,18,52,.38),rgba(5,18,52,.24));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border-radius:26px;padding:30px 32px}
-@media(max-width:720px){.hero-copy{padding:22px 20px;border-radius:20px}}
+.hero .trust span{color:rgba(255,255,255,.9)}
+.hero .trust{gap:34px;margin-top:22px}
+.hero .trust div{font-size:16px}
+.hero .trust b{font-size:21px}
+.hero .trust .stars{font-size:22px}
+.hero .trust .em{font-size:32px}
+.hero-copy{margin-bottom:22px;text-shadow:0 2px 16px rgba(5,18,52,.55)}
+.hero-col{max-width:560px;position:relative;z-index:1}
+@media(max-width:720px){.hero-col{max-width:none}.hero .trust b{font-size:19px}}
 .cookiebar{position:fixed;left:16px;right:16px;bottom:16px;z-index:85;background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(6,28,77,.22);padding:16px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;max-width:1000px;margin:0 auto}
 .cookiebar p{margin:0;font-size:14px;color:var(--ink-2);flex:1;min-width:240px}
 .cookiebar a{color:var(--sky);font-weight:700}
@@ -130,8 +136,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .cl2{width:160px;height:44px;top:40px;right:38%;opacity:.6;animation:drift 55s ease-in-out infinite reverse}
 .cl2::before{width:70px;height:70px;top:-32px;left:30px}.cl2::after{width:50px;height:50px;top:-20px;left:85px}
 @keyframes drift{50%{transform:translateX(60px)}}
-.hero .wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:60px;align-items:center;position:relative;z-index:1}
-.hero .hero-form{order:-1}
+.hero .wrap{position:relative;z-index:1}
 .hero .wrap>*{min-width:0}
 .pill{display:inline-flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 7px;font-weight:600;font-size:14px;color:var(--ink-2);box-shadow:0 4px 14px rgba(14,34,56,.06)}
 .pill i{font-style:normal;background:var(--coral);color:var(--white);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
@@ -624,6 +629,7 @@ img{height:auto}
 <header class="hero" id="top">
   <div class="cloud cl1"></div><div class="cloud cl2"></div>
   <div class="wrap">
+    <div class="hero-col">
     <div class="hero-copy">
       <span class="pill"><i>Bez kursu</i> Pierwszy lot? Nie trzeba doświadczenia</span>
       <h1>Lot paralotnią <span class="hl">w tandemie</span>. <span class="sky-t">Już od 299 zł.</span></h1>
@@ -643,6 +649,7 @@ img{height:auto}
         <div id="steps" aria-live="polite"></div>
       </div>
     </aside>
+    </div>
   </div>
 </header>
 
