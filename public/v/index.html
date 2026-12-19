@@ -20,27 +20,38 @@
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:var(--sky)}
-.wrap{max-width:560px;margin:0 auto;padding:0 18px}
-h1{font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(26px,6vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1{font-family:'Unbounded',sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0 0 14px}
 h2{font-family:'Unbounded',sans-serif;font-weight:700;font-size:20px;margin:0 0 10px}
 .sky-t{color:var(--sky)}.hl{background:linear-gradient(transparent 60%,var(--sun) 60%,var(--sun) 92%,transparent 92%);padding:0 .08em}
-.top{background:var(--sun);color:var(--ink);text-align:center;padding:9px 14px;font-weight:700;font-size:14px}
 header.nav{background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .logo img{width:40px;height:40px}.logo b{font-family:'Unbounded',sans-serif;font-size:17px}.logo small{display:block;color:var(--ink-2);font-size:11px;font-weight:600}
 .tel{font-weight:800;color:var(--ink);text-decoration:none;font-size:15px}
-.hero{position:relative;padding:34px 0 84px;text-align:center;background:#0b3a94 url(/img/hero-tandem.jpg) center 36%/cover no-repeat;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,18,52,.5),rgba(5,18,52,.3) 42%,rgba(5,18,52,.64));z-index:0}
+
+/* ===== HERO (jak na stronie głównej) ===== */
+.hero{position:relative;background:#0b3a94 url(/img/hero-tandem.jpg) center 34%/cover no-repeat;overflow:hidden;padding:56px 0 64px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,18,52,.5),rgba(5,18,52,.26) 34%,rgba(5,18,52,.46) 62%,rgba(5,18,52,.8));z-index:0}
 .hero .wrap{position:relative;z-index:1}
-.hero h1{color:#fff}
-.hero h1 .sky-t{color:#9fd4ff}
-.hero .lead{color:rgba(255,255,255,.93)}
-.hero .badge{background:rgba(255,255,255,.2);color:#fff}
-.lead{color:var(--ink-2);font-size:17px;margin:0 auto 6px;max-width:460px}
-.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
-.badge{background:var(--sky-50);color:var(--sky-deep);border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px}
-.card{position:relative;z-index:2;background:var(--white);border:1px solid var(--line);border-radius:22px;padding:22px;margin:-48px 0 30px;box-shadow:0 18px 46px rgba(11,58,148,.18)}
+.hero-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center}
+.formcol{position:relative;z-index:2;background:var(--white);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 22px 56px rgba(11,58,148,.22)}
+.form-h{font-family:'Unbounded',sans-serif;font-weight:700;font-size:22px;margin:0 0 6px;color:var(--ink)}
+.form-sub{color:var(--ink-2);font-size:14.5px;line-height:1.5;margin:0 0 16px}
+.hero-copy{background:linear-gradient(180deg,rgba(5,18,52,.38),rgba(5,18,52,.24));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border-radius:26px;padding:30px 32px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;margin-bottom:16px}
+.pill b{background:var(--cta);color:#fff;border-radius:999px;padding:3px 9px;font-size:12px}
+.hero-copy h1{color:#fff;font-size:clamp(30px,4.2vw,50px)}
+.hero-copy h1 .sky-t{color:#9fd4ff}
+.hero-copy .lead{color:rgba(255,255,255,.93);font-size:17px;margin:0 0 20px}
+.trust{display:flex;gap:26px;flex-wrap:wrap}
+.trust>div{display:flex;align-items:center;gap:10px;color:#fff}
+.trust .st{color:#f5b300;letter-spacing:1px;font-size:15px}
+.trust .em{font-size:22px}
+.trust b{display:block;font-size:15px}
+.trust small{color:rgba(255,255,255,.82);font-size:13px}
+
+/* ===== formularz ===== */
 .prog{display:flex;gap:6px;margin-bottom:6px}.prog i{height:6px;border-radius:4px;flex:1;background:var(--sky-100)}.prog i.on{background:var(--sky)}.prog i.cur{background:var(--sun)}
 .steplbl{font-weight:700;color:var(--ink-2);font-size:14px;margin-bottom:14px}
 label.fl{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
@@ -65,28 +76,73 @@ input:focus{outline:none;border-color:var(--sky)}
 .done{text-align:center;padding:14px 4px}
 .done .tick{width:62px;height:62px;border-radius:50%;background:var(--ok);color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
 .wa{display:inline-block;margin-top:14px;background:#25d366;color:#fff;border-radius:12px;padding:13px 18px;font-weight:800;text-decoration:none}
-.foot{color:var(--ink-2);font-size:12px;text-align:center;padding:10px 0 34px;line-height:1.5}
-.soc{display:flex;gap:16px;justify-content:center;margin:4px 0 10px;font-weight:700}
 small.pm{display:block;color:var(--ink-2);font-size:12px;margin-top:8px;text-align:center}
+
+/* ===== opinie ===== */
+.reviews{background:var(--white);padding:56px 0}
+.rev-head{text-align:center;margin-bottom:28px}
+.kick{display:inline-block;color:var(--sky);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.rev-head h2{font-size:28px;margin:8px 0 10px}
+.rev-rate{color:var(--ink-2);font-size:15px;margin:0}
+.rev-rate b{color:var(--ink)}
+.stars5{color:#f5b300;letter-spacing:1px}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.rev{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}
+.rev .rtop{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.av{width:42px;height:42px;border-radius:50%;color:#fff;font-weight:800;display:grid;place-items:center;font-size:18px;flex:none}
+.rev .rtop b{display:block;line-height:1.2}
+.rev .rtop .src{color:var(--ink-2);font-size:13px}
+.rev .stars5{display:block;margin-bottom:6px}
+.off{color:var(--line)}
+.rev p{margin:0;font-size:15px;line-height:1.55}
+.reply{margin-top:10px;background:var(--sky-50);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--ink-2)}
+.reply b{color:var(--ink)}
+
+.tail{padding:26px 0 36px}
+.soc{display:flex;gap:16px;justify-content:center;margin:4px 0 14px;font-weight:700}
+.foot{color:var(--ink-2);font-size:12px;text-align:center;padding:0 0 10px;line-height:1.5}
+
+@media(max-width:860px){
+  .hero{padding:34px 0 40px}
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  .hero-copy{order:2;padding:22px 20px;border-radius:20px}
+  .formcol{order:1}
+}
 </style>
 </head>
 <body>
-<div class="top">🪂 Lot paralotnią nad Tuszynem — zarezerwuj w 3 krokach</div>
 <header class="nav"><div class="wrap">
   <a class="logo" href="/"><img src="/logo.svg" alt="Sky Dream"><span><b>SkyDream</b><small>Loty w tandemie · Tuszyn</small></span></a>
   <a class="tel" href="tel:+48577470043">577 470 043</a>
 </div></header>
 
-<section class="hero"><div class="wrap">
-  <h1>Poleć <span class="hl">400 m</span> nad Tuszynem. <span class="sky-t">Za 299 zł.</span></h1>
-  <p class="lead">Lot paralotnią w tandemie z pilotem, 25 minut od Łodzi. Start za wyciągarką — Ty podziwiasz widoki, pilot robi resztę.</p>
-  <div class="badges"><span class="badge">★ 4,8 w Google</span><span class="badge">🎁 Voucher 12 m-cy</span></div>
-</div></section>
-
-<div class="wrap">
-  <div class="card">
+<section class="hero"><div class="wrap hero-grid">
+  <div class="formcol">
+    <h3 class="form-h">Zarezerwuj lot</h3>
+    <p class="form-sub">Trzy krótkie kroki. Zgłoszenie zapisuje się od razu — jeśli nie dokończysz, oddzwonimy.</p>
     <div id="steps" aria-live="polite"></div>
   </div>
+  <div class="hero-copy">
+    <span class="pill"><b>Bez kursu</b> Pierwszy lot? Nie trzeba doświadczenia</span>
+    <h1>Lot paralotnią <span class="hl">w tandemie</span>. <span class="sky-t">Już od 299 zł.</span></h1>
+    <p class="lead">Latamy w okolicach Łodzi — start za wyciągarką, bez skoków z góry. Zostaw kontakt, a oddzwonimy i ustalimy termin.</p>
+    <div class="trust">
+      <div><span class="st">★★★★★</span><span><b>4,8 w Google</b><small>5 ocen</small></span></div>
+      <div><span class="em">🪂</span><span><b>1 000 lotów*</b><small>każdego roku</small></span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="reviews"><div class="wrap">
+  <div class="rev-head">
+    <span class="kick">Opinie</span>
+    <h2>Co mówią o nas po locie</h2>
+    <p class="rev-rate"><span class="stars5">★★★★★</span> <b>4,8 / 5</b> w Google · <a href="https://www.google.com/maps/search/Sky+Dream+paralotnia+Tuszyn" target="_blank" rel="noopener">zobacz w Google Maps →</a></p>
+  </div>
+  <div id="revs" class="revs"></div>
+</div></section>
+
+<div class="tail"><div class="wrap">
   <div class="soc">
     <a href="https://www.tiktok.com/@_sky_dream_pl" target="_blank" rel="noopener">TikTok</a>
     <a href="https://www.facebook.com/share/1CbcC6WWJC/" target="_blank" rel="noopener">Facebook</a>
@@ -94,7 +150,7 @@ small.pm{display:block;color:var(--ink-2);font-size:12px;margin-top:8px;text-ali
   </div>
   <p class="foot">Sky Dream – Yuliia Makidon · NIP 7262720957 · Stara Wieś, 95-080 Żeromin (gmina Tuszyn)<br>
   <a href="/#regulamin">Regulamin</a> · <a href="/#polityka">Polityka prywatności</a> · Płatności: Przelewy24 (BLIK, karta, Google Pay, Apple Pay)</p>
-</div>
+</div></div>
 
 <script>
 const API='';
@@ -120,7 +176,7 @@ function render(){
   const b=$('steps');
   if(S.done){
     b.innerHTML='<div class="done"><div class="tick">✓</div><h2>Zgłoszenie przyjęte!</h2>'
-      +'<p class="lead">Dziękujemy, '+esc(S.first)+'! Skontaktujemy się pod numerem <b>'+esc(S.phone)+'</b>, aby potwierdzić termin. '
+      +'<p class="hint" style="font-size:15px">Dziękujemy, '+esc(S.first)+'! Skontaktujemy się pod numerem <b>'+esc(S.phone)+'</b>, aby potwierdzić termin. '
       +'Po potwierdzeniu otrzymasz link do płatności online (Przelewy24).</p>'
       +'<a class="wa" href="'+waLink()+'" target="_blank" rel="noopener">💬 Napisz do nas na WhatsApp</a></div>';
     return;
@@ -169,6 +225,27 @@ function render(){
   }
 }
 render();
+
+/* ===== opinie ===== */
+const BASE_REVIEWS=[
+  {name:'Slawomir M.',rating:5,when:'2 miesiące temu',text:'Świetne miejsce na loty z instruktorem, wrażenia z lotu są niesamowite, a widoki zapierają dech. Z całego serca polecam każdemu. Instruktor i ekipa to prawdziwi profesjonaliści.'},
+  {name:'Wasyl C.',rating:5,when:'2 miesiące temu',text:'Rewelacja!!! Niesamowite wrażenia!!! Polecam!!!'},
+  {name:'Arek Ł.',rating:4,when:'2 miesiące temu',text:'Atmosfera 5+, ludzie 5+, miejsce 5+, kierunek wiatru 3+ ☺️',reply:'Dziękujemy za opinię ❤️ Atmosfera i ludzie zawsze na najwyższym poziomie ❤️, a z kierunkiem wiatru czasem trudno dyskutować 🙂🪂'},
+  {name:'Paweł O.',rating:5,when:'2 miesiące temu',text:'Od czasu do czasu korzystam z ich usług — holują mnie na paralotni. Zawsze robią to sprawnie i w miłej atmosferze. Polecam.',reply:'Dziękujemy za opinię i zaufanie ❤️ Cieszymy się, że wszystko przebiega sprawnie i w dobrej atmosferze 🪂 Do zobaczenia na kolejnych lotach!'}
+];
+const AV=['#1c63c4','#d32f2f','#0b3a94','#c98a00','#3d8b6e','#6f5fe0'];
+function renderRevs(extra){
+  const box=$('revs');if(!box)return;
+  const all=(extra||[]).map(r=>Object.assign({src:'site'},r)).concat(BASE_REVIEWS);
+  box.innerHTML=all.map(function(r,i){
+    const k=Math.max(0,Math.min(5,r.rating|0));
+    return '<div class="rev"><div class="rtop"><span class="av" style="background:'+AV[i%AV.length]+'">'+esc(String(r.name).trim().charAt(0).toUpperCase())+'</span><div><b>'+esc(r.name)+'</b><span class="src">'+(r.src==='site'?'Opinia ze strony':'Google')+(r.when?' · '+esc(r.when):'')+'</span></div></div>'
+      +'<div class="stars5">'+'★'.repeat(k)+'<span class="off">'+'★'.repeat(5-k)+'</span></div><p>'+esc(r.text)+'</p>'
+      +(r.reply?'<div class="reply"><b>Sky Dream:</b> '+esc(r.reply)+'</div>':'')+'</div>';
+  }).join('');
+}
+renderRevs();
+fetch('/api/reviews').then(function(r){return r.json()}).then(function(a){if(Array.isArray(a)&&a.length)renderRevs(a.filter(function(r){return r.name&&r.text}))}).catch(function(){});
 </script>
 </body>
 </html>

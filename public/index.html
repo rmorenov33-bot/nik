@@ -628,7 +628,6 @@ img{height:auto}
     </div>
     <aside class="hero-form" id="leadbox">
       <h3>Zarezerwuj lot</h3>
-      <p class="hf-sub">Trzy krótkie kroki. Zgłoszenie zapisuje się od razu — jeśli nie dokończysz, oddzwonimy.</p>
       <div class="form" id="orderForm">
         <div class="tabs" role="tablist">
           <button type="button" class="on" data-tab="lot" role="tab" aria-selected="true">🪂 Lot dla siebie</button>
@@ -1395,7 +1394,7 @@ function renderSteps(){
       +'<div class="field"><label for="fPhone">'+m('phone')+'</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+48 …" value="'+esc(lead.phone)+'"></div>'
       +'<p class="hint">'+m('phoneHint')+'</p><p class="err hide" id="err"></p>'
       +'<div class="total"><span>'+m('total')+'</span><b>'+total()+' zł</b></div>'
-      +'<button class="btn btn-sun" type="submit" id="go1">'+(lead.mode==='voucher'?m('go1v'):m('go1'))+'</button><small>'+m('nothingNow')+'</small></form>';
+      +'<button class="btn btn-sun" type="submit" id="go1">'+(lead.mode==='voucher'?m('go1v'):m('go1'))+'</button></form>';
   }else if(lead.step===2){
     h=prog()+'<form id="f2" novalidate><div class="row2">'
       +'<div class="field"><label for="fW">'+(lead.mode==='voucher'?m('weightV'):m('weight'))+'</label><input id="fW" type="number" inputmode="numeric" min="20" max="200" value="'+esc(lead.weight)+'"></div>'
@@ -1407,20 +1406,20 @@ function renderSteps(){
          +'<div class="field"><label for="fVf">'+m('vfor')+'</label><input id="fVf" placeholder="'+esc(m('vforPh'))+'" value="'+esc(lead.vfor)+'"></div></div>'
         :'<div class="field"><label for="fDate">'+m('date')+'</label><input id="fDate" type="date" value="'+esc(lead.date)+'"></div>')
       +'<label class="check"><input type="checkbox" id="fVid"'+(lead.video?' checked':'')+'> '+m('video')+'</label>'
+      +'<label class="check agree"><input type="checkbox" id="fAgree"'+(lead.agree?' checked':'')+'> Akceptuję <a href="#regulamin" target="_blank" rel="noopener">regulamin</a> i <a href="#regulamin" target="_blank" rel="noopener">politykę prywatności</a>.</label>'
       +'<p class="err hide" id="err"></p><div class="total"><span>'+m('total')+'</span><b id="sum">'+total()+' zł</b></div>'
-      +'<div class="navrow"><button type="button" class="btn btn-line" id="back">'+m('back')+'</button><button class="btn btn-sun" type="submit">'+m('next')+'</button></div></form>';
+      +'<div class="navrow"><button type="button" class="btn btn-line" id="back">'+m('back')+'</button><button class="btn btn-sun" type="submit">'+m('submit')+'</button></div></form>';
   }else{
     const opt=(v,t,s,ic)=>'<label class="payopt"><input type="radio" name="pay" value="'+v+'"'+(lead.pay===v?' checked':'')+'><span class="pi">'+ic+'</span><span><b>'+t+'</b><small>'+s+'</small></span></label>';
     h=prog()+'<form id="f3" novalidate><div class="field"><label>'+m('pay')+'</label>'
       +opt('transfer',m('payT'),m('payTs'),'🏦')+opt('blik',m('payB'),m('payBs'),'📱')+'</div>'
-      +'<label class="check agree"><input type="checkbox" id="fAgree"'+(lead.agree?' checked':'')+'> Akceptuję <a href="#regulamin" target="_blank" rel="noopener">regulamin</a> oraz <a href="#regulamin" target="_blank" rel="noopener">politykę prywatności</a> i zasady zamówienia.</label>'
       +'<p class="err hide" id="err"></p><div class="total"><span>'+m('total')+'</span><b>'+total()+' zł</b></div>'
       +'<div class="navrow"><button type="button" class="btn btn-line" id="back">'+m('back')+'</button><button class="btn btn-sun" type="submit">'+m('submit')+'</button></div></form>';
   }
   box.innerHTML=h;
   const err=t=>{const e=$('err');e.textContent=t;e.classList.toggle('hide',!t)};
   const back=$('back');if(back)back.onclick=()=>{collect2();lead.step--;renderSteps();translatePage()};
-  function collect2(){if(lead.step!==2)return;lead.weight=$('fW').value;lead.qty=+$('fQty').value;lead.loc=$('fLoc').value;lead.video=$('fVid').checked;
+  function collect2(){if(lead.step!==2)return;lead.weight=$('fW').value;lead.qty=+$('fQty').value;lead.loc=$('fLoc').value;lead.video=$('fVid').checked;var _ag=$('fAgree');if(_ag)lead.agree=_ag.checked;
     if(lead.mode==='voucher'){lead.vtype=$('fVt').value;lead.vfor=$('fVf').value.trim()}else lead.date=$('fDate').value}
   if(lead.step===2){['fQty','fVid','fVt'].forEach(id=>{const e=$(id);if(e)e.addEventListener('change',()=>{collect2();$('sum').textContent=total()+' zł'})})}
   const f=box.querySelector('form');
@@ -1434,11 +1433,11 @@ function renderSteps(){
     }else if(lead.step===2){
       collect2();const w=parseInt(lead.weight,10);
       if(lead.mode!=='voucher'||lead.weight){if(!(w>=20&&w<=200))return err(m('eWeight'))}
-      btn.disabled=true;await saveLead('details');lead.step=3;
+      if(!$('fAgree').checked)return err('Zaakceptuj regulamin i politykę prywatności, aby kontynuować');
+      lead.agree=true;btn.disabled=true;await saveLead('submitted');track('lead_submitted',{type:lead.mode,value:total(),currency:'PLN'});lead.done=true;
     }else{
       const p=(f.querySelector('input[name=pay]:checked')||{}).value;if(!p)return err(m('ePay'));
-      if(!$('fAgree').checked)return err('Aby kontynuować, zaakceptuj regulamin i politykę prywatności.');
-      lead.agree=true;lead.pay=p;btn.disabled=true;await saveLead('submitted');track('lead_submitted',{type:lead.mode,value:total(),currency:'PLN'});lead.done=true;
+      lead.pay=p;btn.disabled=true;await saveLead('submitted');lead.done=true;
     }
     renderSteps();translatePage();
     const top=$('orderForm').getBoundingClientRect().top;if(top<0)$('orderForm').scrollIntoView({behavior:'smooth',block:'start'});
