@@ -24,11 +24,21 @@ a{color:var(--sky)}
 h1{font-family:'Unbounded',sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0 0 14px}
 h2{font-family:'Unbounded',sans-serif;font-weight:700;font-size:20px;margin:0 0 10px}
 .sky-t{color:var(--sky)}.hl{background:linear-gradient(transparent 60%,var(--sun) 60%,var(--sun) 92%,transparent 92%);padding:0 .08em}
-header.nav{background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.logo img{width:40px;height:40px}.logo b{font-family:'Unbounded',sans-serif;font-size:17px}.logo small{display:block;color:var(--ink-2);font-size:11px;font-weight:600}
-.tel{font-weight:800;color:var(--ink);text-decoration:none;font-size:15px}
+.site-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.logo img{width:46px;height:46px;flex:none}
+.logo b{font-family:'Unbounded',sans-serif;font-weight:800;font-size:18px;line-height:1}
+.logo b span{color:var(--sky)}
+.logo small{display:block;color:var(--ink-2);font-size:11px;font-weight:700;margin-top:3px}
+.navlinks{display:flex;gap:24px;font-weight:600;font-size:15px}
+.navlinks a{color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.navlinks a:hover{color:var(--sky)}
+.navcta{display:flex;align-items:center;gap:16px}
+.navtel{font-weight:800;color:var(--ink);text-decoration:none;font-size:15px}
+.navbook{display:inline-block;width:auto;padding:11px 18px;font-size:15px;border-radius:12px}
+@media(max-width:900px){.navlinks{display:none}}
+@media(max-width:560px){.navtel{display:none}.logo small{display:none}.site-nav .wrap{height:62px}}
 
 /* ===== HERO (jak na stronie głównej) ===== */
 .hero{position:relative;background:#0b3a94 url(/img/hero-tandem.jpg) center 34%/cover no-repeat;overflow:hidden;padding:56px 0 64px}
@@ -77,6 +87,12 @@ input:focus{outline:none;border-color:var(--sky)}
 .done .tick{width:62px;height:62px;border-radius:50%;background:var(--ok);color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
 .wa{display:inline-block;margin-top:14px;background:#25d366;color:#fff;border-radius:12px;padding:13px 18px;font-weight:800;text-decoration:none}
 small.pm{display:block;color:var(--ink-2);font-size:12px;margin-top:8px;text-align:center}
+.cookiebar{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(6,28,77,.22);padding:16px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;max-width:1000px;margin:0 auto}
+.cookiebar p{margin:0;font-size:14px;color:var(--ink-2);flex:1;min-width:240px}
+.cookiebar a{color:var(--sky);font-weight:700}
+.cookiebar .cb-btns{display:flex;gap:10px;flex:none}
+.cookiebar .cb-btns .btn{display:inline-block;width:auto;padding:11px 20px}
+@media(max-width:560px){.cookiebar{flex-direction:column;align-items:stretch;left:10px;right:10px;bottom:10px}.cookiebar .cb-btns,.cookiebar .cb-btns .btn{width:100%}}
 
 /* ===== opinie ===== */
 .reviews{background:var(--white);padding:56px 0}
@@ -111,13 +127,17 @@ small.pm{display:block;color:var(--ink-2);font-size:12px;margin-top:8px;text-ali
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap">
-  <a class="logo" href="/"><img src="/logo.svg" alt="Sky Dream"><span><b>SkyDream</b><small>Loty w tandemie · Tuszyn</small></span></a>
-  <a class="tel" href="tel:+48577470043">577 470 043</a>
-</div></header>
+<nav class="site-nav"><div class="wrap">
+  <a href="/" class="logo"><img src="/logo.svg" alt="" width="46" height="46"><span><b>Sky<span>Dream</span></b><small>Loty w tandemie · Tuszyn</small></span></a>
+  <div class="navlinks"><a href="/">Strona główna</a><a href="/#about">O nas</a><a href="/#faq">FAQ</a><a href="/#regulamin">Regulamin</a><a href="/#kontakt">Kontakt</a></div>
+  <div class="navcta">
+    <a class="navtel" href="tel:+48577470043">577 470 043</a>
+    <a href="#form" class="btn btn-cta navbook">Zarezerwuj</a>
+  </div>
+</div></nav>
 
 <section class="hero"><div class="wrap hero-grid">
-  <div class="formcol">
+  <div class="formcol" id="form">
     <h3 class="form-h">Zarezerwuj lot</h3>
     <p class="form-sub">Trzy krótkie kroki. Zgłoszenie zapisuje się od razu — jeśli nie dokończysz, oddzwonimy.</p>
     <div id="steps" aria-live="polite"></div>
@@ -151,6 +171,11 @@ small.pm{display:block;color:var(--ink-2);font-size:12px;margin-top:8px;text-ali
   <p class="foot">Sky Dream – Yuliia Makidon · NIP 7262720957 · Stara Wieś, 95-080 Żeromin (gmina Tuszyn)<br>
   <a href="/#regulamin">Regulamin</a> · <a href="/#polityka">Polityka prywatności</a> · Płatności: Przelewy24 (BLIK, karta, Google Pay, Apple Pay)</p>
 </div></div>
+
+<div id="cookiebar" class="cookiebar" hidden>
+  <p>Używamy plików cookie, aby strona działała poprawnie. Korzystając z witryny, zgadzasz się na ich wykorzystanie. Więcej w <a href="/#regulamin">Polityce prywatności</a>.</p>
+  <div class="cb-btns"><button type="button" id="cbOk" class="btn btn-cta">Akceptuję</button></div>
+</div>
 
 <script>
 const API='';
@@ -246,6 +271,8 @@ function renderRevs(extra){
 }
 renderRevs();
 fetch('/api/reviews').then(function(r){return r.json()}).then(function(a){if(Array.isArray(a)&&a.length)renderRevs(a.filter(function(r){return r.name&&r.text}))}).catch(function(){});
+
+(function(){var bar=document.getElementById('cookiebar');if(!bar)return;var ok=false;try{ok=localStorage.getItem('sd_cookie')==='1'}catch(e){}if(!ok)bar.hidden=false;var b=document.getElementById('cbOk');if(b)b.onclick=function(){try{localStorage.setItem('sd_cookie','1')}catch(e){}bar.hidden=true}})();
 </script>
 </body>
 </html>

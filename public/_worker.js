@@ -36,8 +36,37 @@ async function body(req) {
   return JSON.parse(t || '{}');
 }
 
+// Отправка заявки на почту через Resend (ключ: Secret RESEND_API_KEY). Без ключа — тихо пропускаем.
+async function sendLeadMail(env, lead) {
+  try {
+    const keyR = env.RESEND_API_KEY;
+    if (!keyR) return;
+    const to = env.LEAD_EMAIL || 'skydream.tandem@gmail.com';
+    const from = env.LEAD_FROM || 'Sky Dream <onboarding@resend.dev>';
+    const safe = (s) => String(s == null || s === '' ? '—' : s).replace(/[<>&]/g, '');
+    const rows = [
+      ['Imię i nazwisko', (lead.firstName || '') + ' ' + (lead.lastName || '')],
+      ['Telefon', lead.phone], ['E-mail', lead.email], ['Typ', lead.type === 'voucher' ? 'Voucher' : 'Lot'],
+      ['Osoby', lead.qty], ['Waga', lead.weight], ['Film GoPro', lead.video ? 'tak' : 'nie'],
+      ['Data', lead.date], ['Kwota', (lead.total || '') + ' zł'], ['Status', lead.status],
+      ['Zgoda RODO', lead.consent ? 'tak' : 'nie'],
+    ];
+    const html = '<h2>Nowe zgłoszenie — Sky Dream</h2><table cellpadding="6" style="border-collapse:collapse;font-family:sans-serif">'
+      + rows.map((r) => '<tr><td style="color:#555"><b>' + safe(r[0]) + '</b></td><td>' + safe(r[1]) + '</td></tr>').join('')
+      + '</table><p style="color:#888;font-size:12px">myskydream.pl · panel: /admin</p>';
+    const subject = 'Nowe zgłoszenie: ' + safe((lead.firstName || '') + ' ' + (lead.lastName || '')) + ' (' + safe(lead.phone) + ')';
+    const payload = { from, to, subject, html };
+    if (lead.email) payload.reply_to = lead.email;
+    await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { authorization: 'Bearer ' + keyR, 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+  } catch (e) {}
+}
+
 const API = {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const p = url.pathname.replace(/\/+$/, '') || '/';
     const H = cors(req, env);
@@ -56,12 +85,14 @@ const API = {
         const now = new Date().toISOString();
         const lead = {
           id, type: clip(b.type, 10), firstName: clip(b.firstName, 60), lastName: clip(b.lastName, 60), phone: clip(b.phone, 30),
+          email: clip(b.email, 120) || (old && old.email) || null, consent: !!b.consent || !!(old && old.consent),
           weight: clip(b.weight, 5), qty: Math.min(20, Math.max(1, parseInt(b.qty, 10) || 1)), location: clip(b.location, 30),
           video: !!b.video, voucherForm: clip(b.voucherForm, 10), voucherFor: clip(b.voucherFor, 120), date: clip(b.date, 20),
           payment: clip(b.payment, 20), total: parseInt(b.total, 10) || null, status: clip(b.status, 20), lang: clip(b.lang, 5),
           createdAt: (old && old.createdAt) || now, updatedAt: now, called: (old && old.called) || false,
         };
         await env.DB.put(key, JSON.stringify(lead));
+        if (!old) { const mt = sendLeadMail(env, lead); if (ctx && ctx.waitUntil) ctx.waitUntil(mt); else await mt; }
         return json({ ok: true }, 200, H);
       }
       if (p === '/api/review' && req.method === 'POST') {
@@ -179,7 +210,7 @@ async function leads(){app.innerHTML=shell('<p class="meta">Загрузка…<
  const list=a.filter(l=>FILTER==='all'||(FILTER==='call'&&l.status!=='submitted'&&!l.called)||(FILTER==='done'&&l.status==='submitted'));
  const f='<div class="row filters">'+[['all','Все ('+a.length+')'],['call','Перезвонить'],['done','Отправленные']].map(x=>'<button class="btn '+(FILTER===x[0]?'gold':'')+'" data-f="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>';
  app.innerHTML=shell(f+(list.length?list.map(l=>{const s=ST[l.status]||[l.status,''];return '<div class="card"><span class="badge '+s[1]+'">'+esc(s[0])+'</span> '+(l.called?'<span class="badge ok">Перезвонили</span> ':'')+'<span class="meta">'+esc((l.updatedAt||'').replace('T',' ').slice(0,16))+'</span>'
-  +'<div style="font-weight:700;margin-top:6px">'+esc(l.firstName)+' '+esc(l.lastName)+' · <a href="tel:'+esc(String(l.phone||'').replace(/[^\\d+]/g,''))+'">'+esc(l.phone)+'</a></div>'
+  +'<div style="font-weight:700;margin-top:6px">'+esc(l.firstName)+' '+esc(l.lastName)+' · <a href="tel:'+esc(String(l.phone||'').replace(/[^\\d+]/g,''))+'">'+esc(l.phone)+'</a>'+(l.email?' · <a href="mailto:'+esc(l.email)+'">'+esc(l.email)+'</a>':'')+'</div>'
   +'<div class="meta">'+(l.type==='voucher'?'🎁 Ваучер':'🪂 Полёт')+' · людей: '+esc(l.qty)+' · вес: '+esc(l.weight||'—')+' · место: '+esc(l.location||'—')+' · видео: '+(l.video?'да':'нет')+' · дата: '+esc(l.date||'—')+' · оплата: '+esc(l.payment||'—')+' · сумма: '+esc(l.total||'—')+' zł · язык: '+esc(l.lang||'')+(l.voucherFor?' · для: '+esc(l.voucherFor):'')+'</div>'
   +'<div class="row"><button class="btn" data-call="'+esc(l.id)+'" data-v="'+(l.called?0:1)+'">'+(l.called?'Снять отметку':'✓ Перезвонили')+'</button><button class="btn" data-del="'+esc(l.id)+'">Удалить</button></div></div>'}).join(''):'<p class="meta">Заявок нет.</p>'));bind();
  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{FILTER=b.dataset.f;leads()});

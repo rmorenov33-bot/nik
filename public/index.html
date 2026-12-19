@@ -116,6 +116,12 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .hero .trust span{color:rgba(255,255,255,.86)}
 .hero-copy{background:linear-gradient(180deg,rgba(5,18,52,.38),rgba(5,18,52,.24));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border-radius:26px;padding:30px 32px}
 @media(max-width:720px){.hero-copy{padding:22px 20px;border-radius:20px}}
+.cookiebar{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(6,28,77,.22);padding:16px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;max-width:1000px;margin:0 auto}
+.cookiebar p{margin:0;font-size:14px;color:var(--ink-2);flex:1;min-width:240px}
+.cookiebar a{color:var(--sky);font-weight:700}
+.cookiebar .cb-btns{display:flex;gap:10px;flex:none}
+.cookiebar .btn{padding:11px 20px}
+@media(max-width:560px){.cookiebar{flex-direction:column;align-items:stretch;left:10px;right:10px;bottom:10px}.cookiebar .cb-btns,.cookiebar .cb-btns .btn{width:100%}}
 .cloud{position:absolute;border-radius:999px;background:var(--white);opacity:.85;pointer-events:none}
 .cloud::before,.cloud::after{content:"";position:absolute;background:var(--white);border-radius:50%}
 .cl1{width:220px;height:60px;top:70px;left:-40px;animation:drift 40s ease-in-out infinite}
@@ -1219,6 +1225,10 @@ img{height:auto}
   </div>
 </footer>
 
+<div id="cookiebar" class="cookiebar" hidden>
+  <p>Używamy plików cookie, aby strona działała poprawnie i była wygodniejsza w użyciu. Korzystając z witryny, zgadzasz się na ich wykorzystanie. Więcej w <a href="#regulamin">Polityce prywatności</a>.</p>
+  <div class="cb-btns"><button type="button" id="cbOk" class="btn btn-sun">Akceptuję</button></div>
+</div>
 <div class="fab">
   <a class="wa" href="https://wa.me/48577470043" target="_blank" rel="noopener" data-ev="click_whatsapp" aria-label="Napisz na WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg></a>
   <a class="tel" href="tel:+48577470043" data-ev="click_call" aria-label="Zadzwoń"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
@@ -1355,11 +1365,11 @@ function snapList(s){const d=s&&(s.docs||(Array.isArray(s)?s:null));return d?d.m
 
 /* ===== Форма заявки ===== */
 const PRICE=299,VIDEO=50,PRINT=25;
-const lead={mode:'lot',step:1,first:'',last:'',phone:'',weight:'',qty:1,loc:'stara-wies',video:false,vtype:'email',vfor:'',date:'',pay:'',agree:false,done:false,saved:null,createdAt:null};
+const lead={mode:'lot',step:1,first:'',last:'',phone:'',email:'',consent:false,weight:'',qty:1,loc:'stara-wies',video:false,vtype:'email',vfor:'',date:'',pay:'',agree:false,done:false,saved:null,createdAt:null};
 const total=()=>PRICE*lead.qty+(lead.video?VIDEO*lead.qty:0)+(lead.mode==='voucher'&&lead.vtype==='print'?PRINT:0);
 async function saveLead(status){
   const now=new Date().toISOString();if(!lead.createdAt)lead.createdAt=now;
-  const d={type:lead.mode,firstName:lead.first,lastName:lead.last,phone:lead.phone,weight:lead.weight||null,qty:lead.qty,location:lead.loc,video:lead.video,
+  const d={type:lead.mode,firstName:lead.first,lastName:lead.last,phone:lead.phone,email:lead.email||null,consent:!!lead.consent,weight:lead.weight||null,qty:lead.qty,location:lead.loc,video:lead.video,
     voucherForm:lead.mode==='voucher'?lead.vtype:null,voucherFor:lead.vfor||null,date:lead.date||null,payment:lead.pay||null,total:total(),status,lang:LANG,createdAt:lead.createdAt,updatedAt:now,called:false};
   if(API_BASE){if(!lead.id)lead.id=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2,10));
     try{await api('/api/lead',{method:'POST',body:JSON.stringify(Object.assign({id:lead.id},d))});lead.saved=true}catch(e){lead.saved=false}return}
@@ -1392,6 +1402,8 @@ function renderSteps(){
       +'<div class="field"><label for="fFirst">'+m('first')+'</label><input id="fFirst" autocomplete="given-name" value="'+esc(lead.first)+'"></div>'
       +'<div class="field"><label for="fLast">'+m('last')+'</label><input id="fLast" autocomplete="family-name" value="'+esc(lead.last)+'"></div></div>'
       +'<div class="field"><label for="fPhone">'+m('phone')+'</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+48 …" value="'+esc(lead.phone)+'"></div>'
+      +'<div class="field"><label for="fEmail">E-mail</label><input id="fEmail" type="email" inputmode="email" autocomplete="email" placeholder="np. jan@gmail.com" value="'+esc(lead.email)+'"></div>'
+      +'<label class="check agree"><input type="checkbox" id="fConsent"'+(lead.consent?' checked':'')+'> Wyrażam zgodę na przetwarzanie moich danych osobowych w celu obsługi zgłoszenia, zgodnie z <a href="#regulamin" target="_blank" rel="noopener">polityką prywatności</a>.</label>'
       +'<p class="hint">'+m('phoneHint')+'</p><p class="err hide" id="err"></p>'
       +'<div class="total"><span>'+m('total')+'</span><b>'+total()+' zł</b></div>'
       +'<button class="btn btn-sun" type="submit" id="go1">'+(lead.mode==='voucher'?m('go1v'):m('go1'))+'</button></form>';
@@ -1426,9 +1438,11 @@ function renderSteps(){
   f.addEventListener('submit',async ev=>{
     ev.preventDefault();const btn=f.querySelector('[type=submit]');
     if(lead.step===1){
-      const a=$('fFirst').value.trim(),b=$('fLast').value.trim(),p=$('fPhone').value.trim();
+      const a=$('fFirst').value.trim(),b=$('fLast').value.trim(),p=$('fPhone').value.trim(),em=$('fEmail')?$('fEmail').value.trim():'';
       if(!a||!b)return err(m('eName'));if(p.replace(/\D/g,'').length<9)return err(m('ePhone'));
-      Object.assign(lead,{first:a,last:b,phone:p});btn.disabled=true;track('lead_started',{type:lead.mode});
+      if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return err('Podaj poprawny adres e-mail');
+      if(!$('fConsent').checked)return err('Zaznacz zgodę na przetwarzanie danych osobowych');
+      Object.assign(lead,{first:a,last:b,phone:p,email:em,consent:true});btn.disabled=true;track('lead_started',{type:lead.mode});
       await saveLead('started');lead.step=2;
     }else if(lead.step===2){
       collect2();const w=parseInt(lead.weight,10);
@@ -1604,6 +1618,7 @@ let saved='ru';try{saved=localStorage.getItem('sd_lang')||'ru'}catch(e){}
 if(saved!=='ru'&&Object.keys(I18N[saved]||{}).length)setLang(saved);else translatePage();
 route();
 if(location.hash==='#edit')setTimeout(edLogin,API_BASE?0:1200);
+(function(){var bar=document.getElementById('cookiebar');if(!bar)return;var ok=false;try{ok=localStorage.getItem('sd_cookie')==='1'}catch(e){}if(!ok)bar.hidden=false;var b=document.getElementById('cbOk');if(b)b.onclick=function(){try{localStorage.setItem('sd_cookie','1')}catch(e){}bar.hidden=true}})();
 </script>
 </body>
 </html>
