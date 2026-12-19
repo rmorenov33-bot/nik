@@ -1214,8 +1214,7 @@ function waText(){
   L.push('Film: '+(lead.video?'tak':'nie'),'Płatność: '+(lead.pay==='blik'?'BLIK':'przelew')+' (Przelewy24)','Kwota: '+total()+' zł');
   return 'https://wa.me/48577470043?text='+encodeURIComponent(L.join('\n'));
 }
-function prog(){const n=lead.step,t=n===1?m('s1'):n===2?(lead.mode==='voucher'?m('s2v'):m('s2')):m('s3');
-  return '<div class="prog" aria-hidden="true">'+[1,2,3].map(i=>'<i class="'+(i<n?'on':i===n?'cur':'')+'"></i>').join('')+'</div><div class="steplbl">'+m('step')+' '+n+' '+m('of')+' 3 · '+t+'</div>'}
+function prog(){return ''} /* kroki ukryte: formularz nie pokazuje, że ma 3 etapy */
 function renderSteps(){
   const box=$('steps');if(!box)return;let h='';
   const qtyOpts=[1,2,3,4,5,6].map(q=>'<option value="'+q+'"'+(q===lead.qty?' selected':'')+'>'+q+' '+m('person')+'</option>').join('');

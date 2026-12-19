@@ -110,8 +110,7 @@ function waLink(){
   L.push('Film GoPro: '+(S.video?'tak (+50 zł)':'nie'),'Płatność: '+(S.pay||'-'),'Kwota: '+total()+' zł');
   return 'https://wa.me/48577470043?text='+encodeURIComponent(L.join('\n'));
 }
-function prog(){const n=S.step,t=['Kontakt','Szczegóły lotu','Płatność'][n-1];
-  return '<div class="prog">'+[1,2,3].map(i=>'<i class="'+(i<n?'on':i===n?'cur':'')+'"></i>').join('')+'</div><div class="steplbl">Krok '+n+' z 3 · '+t+'</div>'}
+function prog(){return ''} /* kroki ukryte */
 function render(){
   const b=$('steps');
   if(S.done){
