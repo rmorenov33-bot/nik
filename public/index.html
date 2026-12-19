@@ -54,6 +54,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--f-bod
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap.wide{max-width:none;padding-left:clamp(20px,4vw,56px);padding-right:clamp(20px,4vw,56px)}
 h1,h2,h3{font-family:var(--f-display);margin:0;letter-spacing:-.02em;text-wrap:balance}
 h2{font-size:clamp(28px,3.8vw,46px);line-height:1.08;font-weight:700;margin:12px 0 16px}
 h3{font-size:19px;line-height:1.25;font-weight:600}
@@ -166,13 +167,13 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .tag-live{position:absolute;right:20px;bottom:0;background:var(--ink);color:var(--white);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center}
 .tag-live::before{content:"";width:8px;height:8px;border-radius:50%;background:#45d38a;box-shadow:0 0 0 4px rgba(69,211,138,.25)}
 
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-40px;position:relative;z-index:2}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-40px;position:relative;z-index:2}
 .fact{background:var(--white);border-radius:var(--r);padding:24px;box-shadow:0 10px 30px rgba(14,34,56,.07)}
 .fact b{display:block;font:800 30px/1 var(--f-display);color:var(--sky-deep);font-variant-numeric:tabular-nums}
 .fact span{display:block;margin-top:8px;color:var(--ink-2);font-size:15px}
 
 /* reels */
-.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .reel{position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;box-shadow:0 20px 40px rgba(14,34,56,.14);color:var(--white);display:block;max-width:100%}
 .reel .scene,.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,34,56,0) 45%,rgba(14,34,56,.75))}
@@ -639,7 +640,7 @@ img{height:auto}
   </div>
 </header>
 
-<div class="wrap">
+<div class="wrap wide">
   <div class="facts">
     <div class="fact rv"><b>~400 m n.p.m.</b><span>wysokość lotu*</span></div>
     <div class="fact rv"><b>4–15 min</b><span>czas lotu w powietrzu*</span></div>
@@ -649,7 +650,7 @@ img{height:auto}
 
 <!-- REELS -->
 <section id="filmy">
-  <div class="wrap">
+  <div class="wrap wide">
     <div class="head rv">
       <div><span class="kicker">Zobacz, zanim polecisz</span><h2>Zobacz nasze loty <span class="sky-t">na filmach</span></h2></div>
       <p>Start, cisza na 400 metrach i pierwsze słowa po lądowaniu. Filmy z lotów zobaczysz na naszym <a href="https://www.tiktok.com/@_sky_dream_pl" target="_blank" rel="noopener" style="color:var(--sky);font-weight:800">TikTok</a> — taki film może mieć też każdy z Was.</p>
