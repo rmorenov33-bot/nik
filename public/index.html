@@ -103,25 +103,23 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .navtel{font-weight:800;font-size:15px;white-space:nowrap}
 
 /* hero */
-.hero{position:relative;background:#0b3a94 url("img/hero-tandem.jpg") right 36%/cover no-repeat;overflow:hidden;padding-block:60px 80px}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,18,52,.9),rgba(5,18,52,.66) 40%,rgba(5,18,52,.26) 64%,rgba(5,18,52,0) 90%);z-index:0}
+.hero{position:relative;background:linear-gradient(180deg,var(--sky-50),var(--paper) 92%);overflow:hidden;padding-block:36px 44px}
 .hero .cloud{display:none}
-.hero .pill{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.28)}
-.hero .pill i{background:var(--cta);color:#fff}
-.hero h1,.hero h1 .hl{color:#fff}
-.hero h1 .sky-t{color:#9fd4ff}
-.hero .lead{color:rgba(255,255,255,.93)}
-.hero .trust>div{color:#fff}
-.hero .trust b{color:#fff}
-.hero .trust span{color:rgba(255,255,255,.9)}
-.hero .trust{gap:34px;margin-top:22px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start;position:relative;z-index:1}
+.hero-story{min-width:0}
+.hero .trust{gap:30px;margin-top:20px}
 .hero .trust div{font-size:16px}
 .hero .trust b{font-size:21px}
 .hero .trust .stars{font-size:22px}
-.hero .trust .em{font-size:32px}
-.hero-copy{margin-bottom:22px;text-shadow:0 2px 16px rgba(5,18,52,.55)}
-.hero-col{max-width:560px;position:relative;z-index:1}
-@media(max-width:720px){.hero-col{max-width:none}.hero .trust b{font-size:19px}}
+.hero .trust .em{font-size:30px}
+.hero-photo{position:relative;margin:24px 0 0;border-radius:24px;overflow:hidden;box-shadow:0 26px 60px rgba(11,58,148,.2);aspect-ratio:16/10;background:var(--sky-100)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hp-pill{position:absolute;top:14px;left:14px;margin:0;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border-radius:999px;padding:9px 15px;font-weight:700;font-size:13px;color:var(--ink);box-shadow:0 6px 18px rgba(6,28,77,.18)}
+.hp-cap{position:absolute;left:14px;right:14px;bottom:14px;margin:0;background:var(--cta);color:#fff;border-radius:16px;padding:13px 18px;box-shadow:0 10px 26px rgba(158,28,28,.3)}
+.hp-cap b{display:block;font-family:'Unbounded',sans-serif;font-weight:700;font-size:20px;line-height:1.1}
+.hp-cap span{font-size:13px;opacity:.92}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:26px}.hero-form{order:-1}}
+@media(max-width:720px){.hero .trust b{font-size:19px}}
 .cookiebar{position:fixed;left:16px;right:16px;bottom:16px;z-index:85;background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(6,28,77,.22);padding:16px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;max-width:1000px;margin:0 auto}
 .cookiebar p{margin:0;font-size:14px;color:var(--ink-2);flex:1;min-width:240px}
 .cookiebar a{color:var(--sky);font-weight:700}
@@ -140,8 +138,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .hero .wrap>*{min-width:0}
 .pill{display:inline-flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 7px;font-weight:600;font-size:14px;color:var(--ink-2);box-shadow:0 4px 14px rgba(14,34,56,.06)}
 .pill i{font-style:normal;background:var(--coral);color:var(--white);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
-.hero h1{font-size:clamp(36px,5.2vw,66px);line-height:1.03;font-weight:800;margin:22px 0}
-.hero .lead{margin-bottom:32px}
+.hero h1{font-size:clamp(30px,3.6vw,46px);line-height:1.06;font-weight:800;margin:14px 0 12px}
+.hero .lead{margin-bottom:0;max-width:560px}
 .ctas{display:flex;gap:14px;flex-wrap:wrap}
 .trust{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;align-items:center}
 .trust div{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-2);line-height:1.3}
@@ -627,28 +625,32 @@ img{height:auto}
 <div class="view" id="v-main">
 
 <header class="hero" id="top">
-  <div class="cloud cl1"></div><div class="cloud cl2"></div>
   <div class="wrap">
-    <div class="hero-col">
-    <div class="hero-copy">
-      <span class="pill"><i>Bez kursu</i> Pierwszy lot? Nie trzeba doświadczenia</span>
-      <h1>Lot paralotnią <span class="hl">w tandemie</span>. <span class="sky-t">Już od 299 zł.</span></h1>
-      <p class="lead">Latamy w okolicach Łodzi — start za wyciągarką, bez skoków z góry. Zostaw kontakt, a oddzwonimy i ustalimy termin.</p>
-      <div class="trust">
-        <div><span class="stars">★★★★★</span><span><b>4,8 w Google</b>5 ocen</span></div>
-        <div><span class="em">🪂</span><span><b>1 000 lotów*</b>każdego roku</span></div>
-      </div>
-    </div>
-    <aside class="hero-form" id="leadbox">
-      <h3>Zarezerwuj lot</h3>
-      <div class="form" id="orderForm">
-        <div class="tabs" role="tablist">
-          <button type="button" class="on" data-tab="lot" role="tab" aria-selected="true">🪂 Lot dla siebie</button>
-          <button type="button" data-tab="voucher" role="tab" aria-selected="false">🎁 Voucher</button>
+    <div class="hero-grid">
+      <div class="hero-story">
+        <span class="pill"><i>Bez kursu</i> Pierwszy lot? Nie trzeba doświadczenia</span>
+        <h1>Lot paralotnią <span class="hl">w tandemie</span>. <span class="sky-t">Już od 299 zł.</span></h1>
+        <p class="lead">Latamy w okolicach Łodzi — start za wyciągarką, bez skoków z góry. Zostaw kontakt, a oddzwonimy i ustalimy termin.</p>
+        <div class="trust">
+          <div><span class="stars">★★★★★</span><span><b>4,8 w Google</b>5 ocen</span></div>
+          <div><span class="em">🪂</span><span><b>1 000 lotów*</b>każdego roku</span></div>
         </div>
-        <div id="steps" aria-live="polite"></div>
+        <figure class="hero-photo">
+          <img src="img/hero-tandem.jpg" alt="Lot paralotnią w tandemie nad Tuszynem" width="1280" height="720">
+          <figcaption class="hp-pill">🪂 Loty w tandemie · Tuszyn</figcaption>
+          <figcaption class="hp-cap"><b>Lot już od 299 zł</b><span>Start za wyciągarką · ~400 m n.p.m.</span></figcaption>
+        </figure>
       </div>
-    </aside>
+      <aside class="hero-form" id="leadbox">
+        <h3>Zarezerwuj lot</h3>
+        <div class="form" id="orderForm">
+          <div class="tabs" role="tablist">
+            <button type="button" class="on" data-tab="lot" role="tab" aria-selected="true">🪂 Lot dla siebie</button>
+            <button type="button" data-tab="voucher" role="tab" aria-selected="false">🎁 Voucher</button>
+          </div>
+          <div id="steps" aria-live="polite"></div>
+        </div>
+      </aside>
     </div>
   </div>
 </header>
