@@ -114,6 +114,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .hero .trust>div{color:#fff}
 .hero .trust b{color:#fff}
 .hero .trust span{color:rgba(255,255,255,.86)}
+.hero-copy{background:linear-gradient(180deg,rgba(5,18,52,.38),rgba(5,18,52,.24));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border-radius:26px;padding:30px 32px}
+@media(max-width:720px){.hero-copy{padding:22px 20px;border-radius:20px}}
 .cloud{position:absolute;border-radius:999px;background:var(--white);opacity:.85;pointer-events:none}
 .cloud::before,.cloud::after{content:"";position:absolute;background:var(--white);border-radius:50%}
 .cl1{width:220px;height:60px;top:70px;left:-40px;animation:drift 40s ease-in-out infinite}
@@ -615,7 +617,7 @@ img{height:auto}
 <header class="hero" id="top">
   <div class="cloud cl1"></div><div class="cloud cl2"></div>
   <div class="wrap">
-    <div>
+    <div class="hero-copy">
       <span class="pill"><i>Bez kursu</i> Pierwszy lot? Nie trzeba doświadczenia</span>
       <h1>Lot paralotnią <span class="hl">w tandemie</span>. <span class="sky-t">Już od 299 zł.</span></h1>
       <p class="lead">Latamy w okolicach Łodzi — start za wyciągarką, bez skoków z góry. Zostaw kontakt, a oddzwonimy i ustalimy termin.</p>
@@ -626,15 +628,14 @@ img{height:auto}
     </div>
     <aside class="hero-form" id="leadbox">
       <h3>Zarezerwuj lot</h3>
-      <p class="hf-sub">Lot w tandemie — już od <b>299 zł</b>. Zostaw kontakt, a oddzwonimy i ustalimy termin.</p>
-      <form id="heroLead" novalidate>
-        <input id="hlName" type="text" autocomplete="name" placeholder="Imię i nazwisko">
-        <input id="hlPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Numer telefonu">
-        <label class="hf-opt"><input type="checkbox" id="hlVideo"> Nagranie z lotu (GoPro Max 2) +50 zł</label>
-        <button class="btn btn-sun" type="submit">Zarezerwuj lot →</button>
-        <p class="hf-note">Teraz nic nie płacisz. Oddzwonimy, aby ustalić termin.</p>
-        <p class="hf-err" id="hlErr" aria-live="polite"></p>
-      </form>
+      <p class="hf-sub">Trzy krótkie kroki. Zgłoszenie zapisuje się od razu — jeśli nie dokończysz, oddzwonimy.</p>
+      <div class="form" id="orderForm">
+        <div class="tabs" role="tablist">
+          <button type="button" class="on" data-tab="lot" role="tab" aria-selected="true">🪂 Lot dla siebie</button>
+          <button type="button" data-tab="voucher" role="tab" aria-selected="false">🎁 Voucher</button>
+        </div>
+        <div id="steps" aria-live="polite"></div>
+      </div>
     </aside>
   </div>
 </header>
@@ -652,7 +653,7 @@ img{height:auto}
   <div class="wrap wide">
     <div class="head rv">
       <div><span class="kicker">Zobacz, zanim polecisz</span><h2>Zobacz nasze loty <span class="sky-t">na filmach</span></h2></div>
-      <p>Start, cisza na 400 metrach i pierwsze słowa po lądowaniu. Filmy z lotów zobaczysz na naszym <a href="https://www.tiktok.com/@_sky_dream_pl" target="_blank" rel="noopener" style="color:var(--sky);font-weight:800">TikTok</a> — taki film może mieć też każdy z Was.</p>
+      <p>Start, cisza na 400 metrach i pierwsze słowa po lądowaniu. Filmy z lotów zobaczysz na naszych stronach — taki film może mieć też każdy z Was.</p>
     </div>
     <div class="reels">
       <a class="reel rv" href="https://vt.tiktok.com/ZSGP2F8ev" target="_blank" rel="noopener"><img src="img/flight-launch-800.jpg" alt="Film z lotu Sky Dream na TikTok" loading="lazy" style="object-position:58% 50%" width="800" height="532"><span class="dur">TikTok</span><span class="play"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#061c4d"/></svg></span><span class="cap"><b>Lot nad Tuszynem</b><span>Zobacz na TikTok →</span></span></a>
@@ -829,13 +830,6 @@ img{height:auto}
         <a href="tel:+48577470043" data-ev="click_call">📞 577 470 043<span>Rezerwacja (Julia)</span></a>
         <a href="tel:+48790868531" data-ev="click_call">📞 790 868 531<span>Pilot (zapasowy)</span></a>
       </div>
-    </div>
-    <div class="form rv" id="orderForm">
-      <div class="tabs" role="tablist">
-        <button type="button" class="on" data-tab="lot" role="tab" aria-selected="true">🪂 Lot dla siebie</button>
-        <button type="button" data-tab="voucher" role="tab" aria-selected="false">🎁 Voucher</button>
-      </div>
-      <div id="steps" aria-live="polite"></div>
     </div>
   </div>
 </section>
