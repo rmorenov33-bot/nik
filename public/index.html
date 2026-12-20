@@ -104,20 +104,20 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .navtel{font-weight:800;font-size:17px;white-space:nowrap}
 
 /* hero */
-.hero{position:relative;background:#cfe3f8 url("img/hero-tandem.jpg") center/cover no-repeat;overflow:hidden;padding-block:18px 22px}
+.hero{position:relative;background:#cfe3f8 url("img/hero-tandem.jpg") center/cover no-repeat;overflow:hidden;padding-block:12px 14px}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,250,253,.52),rgba(246,250,253,.68));-webkit-backdrop-filter:blur(15px) saturate(1.1);backdrop-filter:blur(15px) saturate(1.1);z-index:0}
 .hero .cloud{display:none}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:stretch;position:relative;z-index:1;min-height:560px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:stretch;position:relative;z-index:1;min-height:auto}
 .hero-story{min-width:0;display:flex;flex-direction:column}
-.hero .trust{gap:30px;margin-top:12px}
+.hero .trust{gap:22px;margin-top:10px}
 .hero .trust div{font-size:17px}
 .hero .trust b{font-size:21px}
 .hero .trust .stars{font-size:22px}
 .hero .trust .em{font-size:30px}
-.hero-photo{position:relative;margin:12px 0 0;border-radius:22px;overflow:hidden;box-shadow:0 22px 52px rgba(11,58,148,.22);flex:1 1 auto;min-height:190px;background:var(--sky-100)}
+.hero-photo{position:relative;margin:8px 0 0;border-radius:22px;overflow:hidden;box-shadow:0 22px 52px rgba(11,58,148,.22);flex:1 1 auto;min-height:150px;background:var(--sky-100)}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .hp-pill{position:absolute;top:14px;left:14px;margin:0;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border-radius:999px;padding:9px 15px;font-weight:700;font-size:17px;color:var(--ink);box-shadow:0 6px 18px rgba(6,28,77,.18)}
-.hp-cap{position:absolute;left:18px;right:18px;bottom:20px;margin:0;background:var(--cta);color:#fff;border-radius:16px;padding:16px 18px;text-align:center;box-shadow:0 8px 22px rgba(158,28,28,.32)}
+.hp-cap{position:absolute;left:18px;right:18px;bottom:16px;margin:0;background:var(--cta);color:#fff;border-radius:16px;padding:13px 18px;text-align:center;box-shadow:0 6px 0 var(--cta-deep),0 14px 30px rgba(211,47,47,.28)}
 .hp-cap b{display:block;font-family:'Unbounded',sans-serif;font-weight:800;font-size:17px;line-height:1.1}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:26px;min-height:auto}.hero-form{order:-1}}
 @media(max-width:720px){.hero .trust b{font-size:19px}}
@@ -164,11 +164,11 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .hero .wrap>*{min-width:0}
 .pill{display:inline-flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 7px;font-weight:600;font-size:17px;color:var(--ink-2);box-shadow:0 4px 14px rgba(14,34,56,.06)}
 .pill i{font-style:normal;background:var(--coral);color:var(--white);border-radius:999px;padding:4px 10px;font-size:17px;font-weight:800}
-.hero h1{font-size:clamp(30px,3.4vw,44px);line-height:1.04;font-weight:800;margin:6px 0 6px}
+.hero h1{font-size:clamp(28px,3vw,38px);line-height:1.05;font-weight:800;margin:2px 0 4px}
 .hero .lead{margin-bottom:0;max-width:560px;color:var(--ink);font-weight:500}
-.price-anchor{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 2px}
+.price-anchor{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:2px 0 2px}
 .price-anchor s{font:700 22px/1 var(--f-display);color:var(--ink-3);text-decoration-thickness:3px}
-.price-anchor b{font:800 36px/1 var(--f-display);color:var(--cta)}
+.price-anchor b{font:800 32px/1 var(--f-display);color:var(--cta)}
 .price-anchor span{color:var(--ink-2);font-weight:600;font-size:17px}
 .ctas{display:flex;gap:14px;flex-wrap:wrap}
 .trust{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;align-items:center}
@@ -182,23 +182,23 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .alti{position:absolute;left:-18px;bottom:60px;background:var(--white);border-radius:20px;padding:16px 18px;box-shadow:0 18px 40px rgba(14,34,56,.16);display:flex;gap:14px;align-items:center}
 .gauge{width:56px;height:56px;border-radius:50%;background:conic-gradient(var(--sky) 0 0%,var(--sky-50) 0% 100%);display:grid;place-items:center}
 .gauge::after{content:"";width:40px;height:40px;border-radius:50%;background:var(--white)}
-.hero-form{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:20px 22px;box-shadow:0 22px 56px rgba(11,58,148,.16);display:flex;flex-direction:column}
+.hero-form{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:14px 18px;box-shadow:0 22px 56px rgba(11,58,148,.16);display:flex;flex-direction:column}
 .hero-form .form{flex:1;display:flex;flex-direction:column;min-height:0}
 .hero-form #steps{flex:1;display:flex;flex-direction:column;min-height:0}
 .hero-form #steps>form{flex:1;display:flex;flex-direction:column;min-height:0}
 .hero-form .total{margin-top:auto}
-.hero-form h3{font-family:'Unbounded',sans-serif;font-weight:700;font-size:22px;margin:0 0 6px;color:var(--ink)}
+.hero-form h3{font-family:'Unbounded',sans-serif;font-weight:700;font-size:22px;margin:0 0 4px;color:var(--ink)}
 .hero-form .hf-sub{color:var(--ink-2);font-size:17px;line-height:1.5;margin:0 0 18px}
-.hero-form input[type=text],.hero-form input[type=tel]{width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:13px 14px;background:#fbfdff;margin-bottom:10px;color:var(--ink)}
+.hero-form input[type=text],.hero-form input[type=tel]{width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:#fbfdff;margin-bottom:7px;color:var(--ink)}
 .hero-form input:focus{outline:none;border-color:var(--sky)}
 .hero-form .hf-opt{display:flex;gap:9px;align-items:center;font-size:17px;color:var(--ink-2);margin:2px 0 15px;cursor:pointer}
 .hero-form .hf-opt input{width:18px;height:18px;margin:0;flex:none}
-.hero-form .btn{width:100%;padding:14px}
+.hero-form .btn{width:100%;padding:12px}
 .hero-form .hf-note{text-align:center;color:var(--ink-3);font-size:17px;margin:11px 0 0}
 .hero-form .hf-err{color:var(--cta);font-weight:700;font-size:17px;margin:8px 0 0}
 .hero-form.sent{text-align:center}
 .hero-form .tick{width:58px;height:58px;border-radius:50%;background:#17652a;color:#fff;font-size:30px;display:grid;place-items:center;margin:4px auto 14px}
-.check.agree{align-items:flex-start;font-size:17px;line-height:1.5;margin:8px 0 2px}
+.check.agree{align-items:flex-start;font-size:17px;line-height:1.4;margin:4px 0 2px}
 .check.agree a{color:var(--sky);text-decoration:underline;font-weight:700}
 .check.agree input{margin-top:2px}
 .reg-meta{color:var(--ink-2);margin:-6px 0 6px;font-size:17px}
@@ -214,7 +214,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .tag-live{position:absolute;right:20px;bottom:0;background:var(--ink);color:var(--white);border-radius:14px;padding:10px 14px;font-size:17px;font-weight:700;display:flex;gap:8px;align-items:center}
 .tag-live::before{content:"";width:8px;height:8px;border-radius:50%;background:#45d38a;box-shadow:0 0 0 4px rgba(69,211,138,.25)}
 
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px;position:relative;z-index:2}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;position:relative;z-index:2}
 .fact{background:var(--white);border-radius:var(--r);padding:24px;box-shadow:0 10px 30px rgba(14,34,56,.07)}
 .fact b{display:block;font:800 30px/1 var(--f-display);color:var(--sky-deep);font-variant-numeric:tabular-nums}
 .fact span{display:block;margin-top:8px;color:var(--ink-2);font-size:17px;font-weight:500}
@@ -412,7 +412,7 @@ details p{color:var(--ink-2);padding-bottom:20px;margin-top:-4px}
 .row2>*{min-width:0}
 .check{display:flex;gap:10px;align-items:center;color:var(--ink-2);font-size:17px;margin:2px 0 10px;cursor:pointer}
 .check input{width:20px;height:20px;accent-color:var(--sky);flex:none}
-.total{display:flex;justify-content:space-between;align-items:center;background:var(--sun-soft);border-radius:16px;padding:12px 18px;margin-bottom:12px}
+.total{display:flex;justify-content:space-between;align-items:center;background:var(--sun-soft);border-radius:16px;padding:10px 18px;margin-bottom:8px}
 .total span{font-weight:800}
 .total b{font:800 30px/1 var(--f-display);font-variant-numeric:tabular-nums}
 .form .btn{width:100%}
@@ -513,7 +513,7 @@ body.lock{overflow:hidden}
 .prog i.on{background:var(--sky)}
 .prog i.cur{background:var(--cta)}
 .steplbl{font:800 17px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:18px}
-.hint{font-size:17px;color:var(--ink-3);margin:8px 0 14px}
+.hint{font-size:17px;color:var(--ink-3);margin:6px 0 8px}
 .field textarea{width:100%;min-height:120px;resize:vertical;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);font:17px var(--f-body);outline:none}
 .field textarea:focus{border-color:var(--sky);background:var(--white)}
 .navrow{display:grid;grid-template-columns:auto 1fr;gap:10px}
@@ -1406,7 +1406,7 @@ function toast(m){let t=$('toast');if(!t){t=document.createElement('div');t.id='
 /* Тексты, которые рисует скрипт */
 const MSG={
   step:'Krok', of:'z', s1:'Kontakt', s2:'Szczegóły lotu', s2v:'Szczegóły vouchera', s3:'Płatność',
-  first:'Imię', last:'Nazwisko', phone:'Numer telefonu', phoneHint:'Oddzwonimy, aby ustalić termin. Zgłoszenie zapisze się od razu.',
+  first:'Imię', last:'Nazwisko', phone:'Numer telefonu', phoneHint:'Oddzwonimy, aby ustalić termin lotu.',
   go1:'Zarezerwuj lot', go1v:'Zamów voucher',
   weight:'Waga, kg', weightV:'Waga pasażera, kg (jeśli znasz)', weightHint:'Potrzebna pilotowi do doboru skrzydła. Dopuszczalne 40–90 kg*.',
   qty:'Liczba osób', loc:'Miejsce lotu', loc1:'Stara Wieś, Żeromin (główne miejsce)', loc2:'Inne miejsce — ustalimy telefonicznie',
@@ -1478,7 +1478,7 @@ function renderSteps(){
       +'<div class="field"><label for="fLast">'+m('last')+'</label><input id="fLast" autocomplete="family-name" value="'+esc(lead.last)+'"></div></div>'
       +'<div class="field"><label for="fPhone">'+m('phone')+'</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+48 …" value="'+esc(lead.phone)+'"></div>'
       +'<div class="field"><label for="fEmail">E-mail</label><input id="fEmail" type="email" inputmode="email" autocomplete="email" placeholder="np. jan@gmail.com" value="'+esc(lead.email)+'"></div>'
-      +'<label class="check agree"><input type="checkbox" id="fConsent"'+(lead.consent?' checked':'')+'><span>Wyrażam zgodę na przetwarzanie moich danych osobowych w celu obsługi zgłoszenia, zgodnie z <a href="#regulamin" target="_blank" rel="noopener">polityką prywatności</a>.</span></label>'
+      +'<label class="check agree"><input type="checkbox" id="fConsent"'+(lead.consent?' checked':'')+'><span>Zgoda na przetwarzanie danych w celu obsługi zgłoszenia (<a href="#regulamin" target="_blank" rel="noopener">polityka prywatności</a>).</span></label>'
       +'<label class="check agree"><input type="checkbox" id="fAgree"'+(lead.agree?' checked':'')+'><span>Akceptuję <a href="#regulamin" target="_blank" rel="noopener">regulamin</a> świadczenia usług.</span></label>'
       +'<p class="hint">'+m('phoneHint')+'</p><p class="err hide" id="err"></p>'
       +'<div class="total"><span>'+m('total')+'</span><b>'+total()+' zł</b></div>'
