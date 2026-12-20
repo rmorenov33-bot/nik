@@ -143,6 +143,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .pill i{font-style:normal;background:var(--coral);color:var(--white);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
 .hero h1{font-size:clamp(30px,3.6vw,46px);line-height:1.06;font-weight:800;margin:14px 0 12px}
 .hero .lead{margin-bottom:0;max-width:560px;color:var(--ink);font-weight:500}
+.price-anchor{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:14px 0 2px}
+.price-anchor s{font:700 26px/1 var(--f-display);color:var(--ink-3);text-decoration-thickness:3px}
+.price-anchor b{font:800 42px/1 var(--f-display);color:var(--cta)}
+.price-anchor span{color:var(--ink-2);font-weight:600;font-size:16px}
 .ctas{display:flex;gap:14px;flex-wrap:wrap}
 .trust{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;align-items:center}
 .trust div{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-2);line-height:1.3}
@@ -632,7 +636,8 @@ img{height:auto}
     <div class="hero-grid">
       <div class="hero-story">
         <span class="pill"><i>Bez kursu</i> Pierwszy lot? Nie trzeba doświadczenia</span>
-        <h1>Lot paralotnią <span class="hl">w tandemie</span>. <span class="sky-t">Już od 299 zł.</span></h1>
+        <h1>Lot paralotnią <span class="hl">w tandemie</span>.</h1>
+        <p class="price-anchor"><s>500 zł</s><b>299 zł</b><span>za osobę</span></p>
         <p class="lead">Latamy w okolicach Łodzi — start za wyciągarką, bez skoków z góry. Zostaw kontakt, a oddzwonimy i ustalimy termin.</p>
         <div class="trust">
           <div><span class="stars">★★★★★</span><span><b>4,8 w Google</b>5 ocen</span></div>
@@ -1416,7 +1421,8 @@ function renderSteps(){
       +'<div class="field"><label for="fLast">'+m('last')+'</label><input id="fLast" autocomplete="family-name" value="'+esc(lead.last)+'"></div></div>'
       +'<div class="field"><label for="fPhone">'+m('phone')+'</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+48 …" value="'+esc(lead.phone)+'"></div>'
       +'<div class="field"><label for="fEmail">E-mail</label><input id="fEmail" type="email" inputmode="email" autocomplete="email" placeholder="np. jan@gmail.com" value="'+esc(lead.email)+'"></div>'
-      +'<label class="check agree"><input type="checkbox" id="fConsent"'+(lead.consent?' checked':'')+'> Wyrażam zgodę na przetwarzanie moich danych osobowych w celu obsługi zgłoszenia, zgodnie z <a href="#regulamin" target="_blank" rel="noopener">polityką prywatności</a>.</label>'
+      +'<label class="check agree"><input type="checkbox" id="fConsent"'+(lead.consent?' checked':'')+'><span>Wyrażam zgodę na przetwarzanie moich danych osobowych w celu obsługi zgłoszenia, zgodnie z <a href="#regulamin" target="_blank" rel="noopener">polityką prywatności</a>.</span></label>'
+      +'<label class="check agree"><input type="checkbox" id="fAgree"'+(lead.agree?' checked':'')+'><span>Akceptuję <a href="#regulamin" target="_blank" rel="noopener">regulamin</a> świadczenia usług.</span></label>'
       +'<p class="hint">'+m('phoneHint')+'</p><p class="err hide" id="err"></p>'
       +'<div class="total"><span>'+m('total')+'</span><b>'+total()+' zł</b></div>'
       +'<button class="btn btn-sun" type="submit" id="go1">'+(lead.mode==='voucher'?m('go1v'):m('go1'))+'</button></form>';
@@ -1431,7 +1437,6 @@ function renderSteps(){
          +'<div class="field"><label for="fVf">'+m('vfor')+'</label><input id="fVf" placeholder="'+esc(m('vforPh'))+'" value="'+esc(lead.vfor)+'"></div></div>'
         :'<div class="field"><label for="fDate">'+m('date')+'</label><input id="fDate" type="date" value="'+esc(lead.date)+'"></div>')
       +'<label class="check"><input type="checkbox" id="fVid"'+(lead.video?' checked':'')+'> '+m('video')+'</label>'
-      +'<label class="check agree"><input type="checkbox" id="fAgree"'+(lead.agree?' checked':'')+'> Akceptuję <a href="#regulamin" target="_blank" rel="noopener">regulamin</a> i <a href="#regulamin" target="_blank" rel="noopener">politykę prywatności</a>.</label>'
       +'<p class="err hide" id="err"></p><div class="total"><span>'+m('total')+'</span><b id="sum">'+total()+' zł</b></div>'
       +'<div class="navrow"><button type="button" class="btn btn-line" id="back">'+m('back')+'</button><button class="btn btn-sun" type="submit">'+m('submit')+'</button></div></form>';
   }else{
@@ -1455,13 +1460,13 @@ function renderSteps(){
       if(!a||!b)return err(m('eName'));if(p.replace(/\D/g,'').length<9)return err(m('ePhone'));
       if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return err('Podaj poprawny adres e-mail');
       if(!$('fConsent').checked)return err('Zaznacz zgodę na przetwarzanie danych osobowych');
-      Object.assign(lead,{first:a,last:b,phone:p,email:em,consent:true});btn.disabled=true;track('lead_started',{type:lead.mode});
+      if(!$('fAgree').checked)return err('Zaakceptuj regulamin, aby kontynuować');
+      Object.assign(lead,{first:a,last:b,phone:p,email:em,consent:true,agree:true});btn.disabled=true;track('lead_started',{type:lead.mode});
       await saveLead('started');lead.step=2;
     }else if(lead.step===2){
       collect2();const w=parseInt(lead.weight,10);
       if(lead.mode!=='voucher'||lead.weight){if(!(w>=20&&w<=200))return err(m('eWeight'))}
-      if(!$('fAgree').checked)return err('Zaakceptuj regulamin i politykę prywatności, aby kontynuować');
-      lead.agree=true;btn.disabled=true;await saveLead('submitted');track('lead_submitted',{type:lead.mode,value:total(),currency:'PLN'});lead.done=true;
+      btn.disabled=true;await saveLead('submitted');track('lead_submitted',{type:lead.mode,value:total(),currency:'PLN'});lead.done=true;
     }else{
       const p=(f.querySelector('input[name=pay]:checked')||{}).value;if(!p)return err(m('ePay'));
       lead.pay=p;btn.disabled=true;await saveLead('submitted');lead.done=true;
