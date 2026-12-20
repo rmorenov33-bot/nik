@@ -482,15 +482,22 @@ footer a:hover{color:var(--white)}
 .lang button{border:0;background:none;color:var(--ink-2);font:800 17px/1 var(--f-body);padding:9px 9px;border-radius:9px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--white);color:var(--ink);box-shadow:0 2px 8px rgba(6,28,77,.12)}
 .burger{width:46px;height:46px;flex:none;border:0;border-radius:13px;background:var(--ink);cursor:pointer;display:none;place-content:center;gap:5px}
-.burger i{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--white)}
+.burger i{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--white);transition:transform .25s ease,opacity .2s ease}
+.burger.open i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger.open i:nth-child(2){opacity:0}
+.burger.open i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
 body.lock{overflow:hidden}
 .menu{position:fixed;inset:0;z-index:90;background:rgba(6,28,77,.55);backdrop-filter:blur(4px);display:flex;justify-content:flex-end}
 .menu[hidden]{display:none}
 .menu-in{width:min(380px,100%);height:100%;overflow:auto;background:var(--ink);color:var(--white);padding:calc(18px + env(safe-area-inset-top,0px)) 26px calc(26px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
 .menu-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
 .menu-x{width:46px;height:46px;border:0;border-radius:13px;background:rgba(255,255,255,.12);color:var(--white);font-size:28px;line-height:1;cursor:pointer}
-.menu .mi{font:700 21px/1.2 var(--f-display);padding:15px 0;border-bottom:1px solid var(--ink-line)}
-.menu .mi:hover{color:var(--sun)}
+.menu .mi{font:700 21px/1.2 var(--f-display);padding:15px 2px;border-bottom:1px solid var(--ink-line);transition:color .2s ease,padding-left .2s ease}
+.menu .mi:hover,.menu .mi:active{color:var(--sun);padding-left:9px}
+.menu:not([hidden]){animation:mfade .2s ease}
+.menu:not([hidden]) .menu-in{animation:mslide .3s cubic-bezier(.22,.61,.36,1)}
+@keyframes mfade{from{opacity:0}to{opacity:1}}
+@keyframes mslide{from{transform:translateX(100%)}to{transform:none}}
 .menu-soc{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;font-weight:800;color:var(--sun)}
 .menu-ph{margin-top:14px;color:var(--ink-soft);font-size:17px}
 .subbar{background:var(--white);border-bottom:1px solid var(--line)}
@@ -1634,8 +1641,8 @@ window.addEventListener('click',e=>{if(!EDIT||e.target.closest('#edbar,#edlogin'
 /* ===== Меню и подстраницы ===== */
 const VIEWS={about:'v-about',how:'v-how',faq:'v-faq',regulamin:'v-regulamin',leads:'v-leads'};
 const menu=$('menu'),burger=$('burger');
-function openMenu(){menu.hidden=false;document.body.classList.add('lock');burger.setAttribute('aria-expanded','true');$('menuClose').focus()}
-function closeMenu(){if(menu.hidden)return;menu.hidden=true;document.body.classList.remove('lock');burger.setAttribute('aria-expanded','false')}
+function openMenu(){menu.hidden=false;document.body.classList.add('lock');burger.classList.add('open');burger.setAttribute('aria-expanded','true');$('menuClose').focus()}
+function closeMenu(){if(menu.hidden)return;menu.hidden=true;document.body.classList.remove('lock');burger.classList.remove('open');burger.setAttribute('aria-expanded','false')}
 burger.addEventListener('click',openMenu);$('menuClose').addEventListener('click',closeMenu);
 menu.addEventListener('click',e=>{if(e.target===menu||e.target.closest('a'))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
