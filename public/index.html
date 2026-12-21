@@ -107,7 +107,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .hero{position:relative;background:#cfe3f8 url("img/hero-tandem.jpg") center/cover no-repeat;overflow:hidden;padding-block:12px 14px}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,250,253,.52),rgba(246,250,253,.68));-webkit-backdrop-filter:blur(15px) saturate(1.1);backdrop-filter:blur(15px) saturate(1.1);z-index:0}
 .hero .cloud{display:none}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:flex-start;position:relative;z-index:1;min-height:auto}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:stretch;position:relative;z-index:1;min-height:auto}
 .hero-story{min-width:0;display:flex;flex-direction:column}
 .hero .trust{gap:22px;margin-top:10px}
 .hero .trust div{font-size:17px}
@@ -117,6 +117,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .hero-photo{position:relative;margin:8px 0 0;border-radius:22px;overflow:hidden;box-shadow:0 22px 52px rgba(11,58,148,.22);flex:1 1 auto;min-height:300px;background:var(--sky-100)}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .hp-pill{position:absolute;top:14px;left:14px;margin:0;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border-radius:999px;padding:9px 15px;font-weight:700;font-size:17px;color:var(--ink);box-shadow:0 6px 18px rgba(6,28,77,.18)}
+.hp-price{left:auto;right:14px;font-weight:800;color:var(--cta)}
 .hp-cap{position:absolute;left:18px;right:18px;bottom:16px;margin:0;background:var(--cta);color:#fff;border-radius:16px;padding:13px 18px;text-align:center;box-shadow:0 6px 0 var(--cta-deep),0 14px 30px rgba(211,47,47,.28)}
 .hp-cap b{display:block;font-family:'Unbounded',sans-serif;font-weight:800;font-size:17px;line-height:1.1}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:26px;min-height:auto}.hero-form{order:-1}}
@@ -214,7 +215,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .tag-live{position:absolute;right:20px;bottom:0;background:var(--ink);color:var(--white);border-radius:14px;padding:10px 14px;font-size:17px;font-weight:700;display:flex;gap:8px;align-items:center}
 .tag-live::before{content:"";width:8px;height:8px;border-radius:50%;background:#45d38a;box-shadow:0 0 0 4px rgba(69,211,138,.25)}
 
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;position:relative;z-index:2}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px;position:relative;z-index:2}
 .fact{background:var(--white);border-radius:var(--r);padding:24px;box-shadow:0 10px 30px rgba(14,34,56,.07)}
 .fact b{display:block;font:800 30px/1 var(--f-display);color:var(--sky-deep);font-variant-numeric:tabular-nums}
 .fact span{display:block;margin-top:8px;color:var(--ink-2);font-size:17px;font-weight:500}
@@ -690,7 +691,7 @@ img{height:auto}
         <figure class="hero-photo">
           <img src="img/hero-tandem.jpg" alt="Lot paralotnią w tandemie nad Tuszynem" width="1280" height="720">
           <figcaption class="hp-pill">🪂 Loty w tandemie · Tuszyn</figcaption>
-          <figcaption class="hp-cap"><b>Lot już od 299 zł</b></figcaption>
+          <figcaption class="hp-pill hp-price">Lot już od 299 zł</figcaption>
         </figure>
       </div>
       <aside class="hero-form" id="leadbox">
@@ -1647,17 +1648,7 @@ burger.addEventListener('click',openMenu);$('menuClose').addEventListener('click
 menu.addEventListener('click',e=>{if(e.target===menu||e.target.closest('a'))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 /* Низ красного баннера на фото === низ кнопки формы (одинаковая высота плашек) */
-function syncHero(){try{
-  const grid=document.querySelector('.hero-grid'),fig=document.querySelector('.hero-photo'),box=document.getElementById('leadbox');
-  if(!grid||!fig||!box)return;
-  fig.style.height='';
-  if(getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length<2)return;
-  const btn=box.querySelector('[type=submit]')||box.querySelector('.navrow .btn-sun')||box.querySelector('.btn');
-  if(!btn)return;
-  const figTop=fig.getBoundingClientRect().top,btnB=btn.getBoundingClientRect().bottom;
-  const h=Math.round(btnB+16-figTop);
-  if(h>180)fig.style.height=h+'px';
-}catch(e){}}
+function syncHero(){const fig=document.querySelector('.hero-photo');if(fig)fig.style.height='';}
 window.addEventListener('load',syncHero);
 let _shT;window.addEventListener('resize',()=>{clearTimeout(_shT);_shT=setTimeout(syncHero,120)});
 function currentView(){const h=location.hash.slice(1);return VIEWS[h]?h:'main'}
